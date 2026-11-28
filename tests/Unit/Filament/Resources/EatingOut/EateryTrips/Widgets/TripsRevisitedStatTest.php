@@ -66,6 +66,6 @@ class TripsRevisitedStatTest extends TestCase
 
         $this->assertInstanceOf(TripsRevisitedStat::class, $widget);
 
-        return (fn (): Stat => $this->stat())->call($widget);
+        return ($this->stat(...))->call($widget);
     }
 }

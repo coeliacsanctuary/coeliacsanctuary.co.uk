@@ -131,6 +131,6 @@ class TripsPlannedStatTest extends TestCase
 
         $this->assertInstanceOf(TripsPlannedStat::class, $widget);
 
-        return (fn (): Stat => $this->stat())->call($widget);
+        return ($this->stat(...))->call($widget);
     }
 }

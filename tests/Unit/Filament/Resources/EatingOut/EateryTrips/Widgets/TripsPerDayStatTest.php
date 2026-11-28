@@ -75,6 +75,6 @@ class TripsPerDayStatTest extends TestCase
 
         $this->assertInstanceOf(TripsPerDayStat::class, $widget);
 
-        return (fn (): Stat => $this->stat())->call($widget);
+        return ($this->stat(...))->call($widget);
     }
 }
