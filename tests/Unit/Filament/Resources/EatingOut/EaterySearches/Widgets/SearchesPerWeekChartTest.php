@@ -89,6 +89,6 @@ class SearchesPerWeekChartTest extends TestCase
 
         $this->assertInstanceOf(SearchesPerWeekChart::class, $chart);
 
-        return (fn (): array => $this->getData())->call($chart);
+        return ($this->getData(...))->call($chart);
     }
 }
