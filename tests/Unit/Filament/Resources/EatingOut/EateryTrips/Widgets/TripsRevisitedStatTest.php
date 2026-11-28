@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionMethod;
 use Tests\TestCase;
 
 class TripsRevisitedStatTest extends TestCase
@@ -66,6 +67,6 @@ class TripsRevisitedStatTest extends TestCase
 
         $this->assertInstanceOf(TripsRevisitedStat::class, $widget);
 
-        return ($this->stat(...))->call($widget);
+        return (new ReflectionMethod($widget, 'stat'))->invoke($widget);
     }
 }

@@ -11,6 +11,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionMethod;
 use Tests\TestCase;
 
 class TripsPlannedStatTest extends TestCase
@@ -131,6 +132,6 @@ class TripsPlannedStatTest extends TestCase
 
         $this->assertInstanceOf(TripsPlannedStat::class, $widget);
 
-        return ($this->stat(...))->call($widget);
+        return (new ReflectionMethod($widget, 'stat'))->invoke($widget);
     }
 }
