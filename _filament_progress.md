@@ -21,8 +21,6 @@ Eatery Alerts
 Eatery Reports
 Suggested Edits
 Place recomendations
+eatery searaches
 
 ## In progress
-Still to do with their own resources
-- Recommendation to eatery flow
-- Suggested edits resource (table exists, used by the eatery panel)
