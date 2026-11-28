@@ -132,6 +132,6 @@ class TripsPlannedStatTest extends TestCase
 
         $this->assertInstanceOf(TripsPlannedStat::class, $widget);
 
-        return (new ReflectionMethod($widget, 'stat'))->invoke($widget);
+        return new ReflectionMethod($widget, 'stat')->invoke($widget);
     }
 }
