@@ -19,6 +19,7 @@ use App\Filament\Resources\EatingOut\EateryReviews\EateryReviewResource;
 use App\Filament\Resources\EatingOut\EaterySearches\EaterySearchResource;
 use App\Filament\Resources\EatingOut\EaterySuggestedEdits\EaterySuggestedEditResource;
 use App\Filament\Resources\EatingOut\EateryTowns\EateryTownResource;
+use App\Filament\Resources\EatingOut\EateryTrips\EateryTripResource;
 use App\Filament\Resources\MainSite\Announcements\AnnouncementResource;
 use App\Filament\Resources\MainSite\Blogs\BlogResource;
 use App\Filament\Resources\MainSite\Collections\CollectionResource;
@@ -88,6 +89,11 @@ class Menu
             NavigationGroup::make('Eating Out Search')
                 ->items([
                     ...EaterySearchResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Trip Planner')
+                ->items([
+                    ...EateryTripResource::getNavigationItems(),
                 ]),
         ]);
     }
