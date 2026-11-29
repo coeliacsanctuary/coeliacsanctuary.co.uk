@@ -34,7 +34,7 @@ class SearchHistoryRelationManagerTest extends TestCase
     #[Test]
     public function itShowsTheUsersLocationAndGeocodedAddress(): void
     {
-        $history = $this->create(SearchHistory::class, ['search_id' => $this->search->id, 'lat' => '53.1', 'lng' => '-2.4']);
+        $this->create(SearchHistory::class, ['search_id' => $this->search->id, 'lat' => '53.1', 'lng' => '-2.4']);
 
         Geocoder::shouldReceive('getAddressForCoordinates')
             ->once()
