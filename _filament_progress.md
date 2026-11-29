@@ -24,6 +24,6 @@ Place recomendations
 eatery searaches
 trip
 eatery ai descriptions
-
+nationwide import
 
 ## In progress
