@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament;
 
+use App\Filament\Pages\NationwideBranchImport;
 use App\Filament\Pages\RefreshAdsTxt;
 use App\Filament\Resources\AskSealiac\AskSealiacChats\AskSealiacChatResource;
 use App\Filament\Resources\EatingOut\Eateries\EateryResource;
@@ -100,6 +101,11 @@ class Menu
             NavigationGroup::make('Misc')
                 ->items([
                     ...EateryAiDescriptionResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Imports')
+                ->items([
+                    ...NationwideBranchImport::getNavigationItems(),
                 ]),
         ]);
     }
