@@ -22,6 +22,8 @@ Eatery Reports
 Suggested Edits
 Place recomendations
 eatery searaches
-trips
+trip
+eatery ai descriptions
+
 
 ## In progress

@@ -7,6 +7,7 @@ namespace App\Filament;
 use App\Filament\Pages\RefreshAdsTxt;
 use App\Filament\Resources\AskSealiac\AskSealiacChats\AskSealiacChatResource;
 use App\Filament\Resources\EatingOut\Eateries\EateryResource;
+use App\Filament\Resources\EatingOut\EateryAiDescriptions\EateryAiDescriptionResource;
 use App\Filament\Resources\EatingOut\EateryAlerts\EateryAlertResource;
 use App\Filament\Resources\EatingOut\EateryAreas\EateryAreaResource;
 use App\Filament\Resources\EatingOut\EateryBoroughs\EateryBoroughResource;
@@ -94,6 +95,11 @@ class Menu
             NavigationGroup::make('Trip Planner')
                 ->items([
                     ...EateryTripResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Misc')
+                ->items([
+                    ...EateryAiDescriptionResource::getNavigationItems(),
                 ]),
         ]);
     }
