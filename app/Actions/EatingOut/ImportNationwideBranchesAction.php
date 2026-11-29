@@ -26,13 +26,13 @@ class ImportNationwideBranchesAction
         $errors = [];
 
         $items
-            ->reject(fn (array $item) => $item['error'])
+            ->reject(fn (array $item): mixed => $item['error'])
             ->each(function (array $item) use (&$added, &$processed, &$errors, &$ids): void {
                 $processed++;
 
                 try {
                     if (data_get($item, 'county.id') === 'NEW') {
-                        $county = EateryCounty::withoutGlobalScopes()
+                        $county = EateryCounty::query()->withoutGlobalScopes()
                             ->firstOrCreate([
                                 'county' => data_get($item, 'county.name'),
                                 'country_id' => data_get($item, 'country.id'),
@@ -42,7 +42,7 @@ class ImportNationwideBranchesAction
                     }
 
                     if (data_get($item, 'town.id') === 'NEW') {
-                        $town = EateryTown::withoutGlobalScopes()
+                        $town = EateryTown::query()->withoutGlobalScopes()
                             ->firstOrCreate([
                                 'town' => data_get($item, 'town.name'),
                                 'county_id' => data_get($item, 'county.id'),
@@ -52,7 +52,7 @@ class ImportNationwideBranchesAction
                     }
 
                     if (data_get($item, 'area.id') === 'NEW') {
-                        $area = EateryArea::withoutGlobalScopes()
+                        $area = EateryArea::query()->withoutGlobalScopes()
                             ->firstOrCreate([
                                 'area' => data_get($item, 'area.name'),
                                 'town_id' => data_get($item, 'town.id'),

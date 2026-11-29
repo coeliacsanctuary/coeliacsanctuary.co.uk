@@ -186,6 +186,6 @@ class WteNationwideImportTest extends TestCase
             ...$overrides,
         ]);
 
-        return (new WteNationwideImport())->collection(collect([$row]))->first();
+        return new WteNationwideImport()->collection(collect([$row]))->first();
     }
 }
