@@ -39,7 +39,7 @@ class ItemsRelationManager extends RelationManager
             ->defaultPaginationPageOption(10)
             ->columns([
                 ImageColumn::make('image')
-                    ->getStateUsing(fn (ShopOrderItem $record): ?string => $record->product?->main_image)
+                    ->getStateUsing(fn (ShopOrderItem $record): string => $record->product->main_image)
                     ->imageSize(92),
 
                 TextColumn::make('product.title')->label('Product'),
