@@ -30,6 +30,7 @@ use App\Filament\Resources\MainSite\Popups\PopupResource;
 use App\Filament\Resources\MainSite\Recipes\RecipeResource;
 use App\Filament\Resources\MainSite\Redirects\RedirectResource;
 use App\Filament\Resources\MainSite\SealiacOverviews\SealiacOverviewResource;
+use App\Filament\Resources\Search\Searches\SearchResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
 
@@ -106,6 +107,11 @@ class Menu
             NavigationGroup::make('Imports')
                 ->items([
                     ...NationwideBranchImport::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Search')
+                ->items([
+                    ...SearchResource::getNavigationItems(),
                 ]),
         ]);
     }

@@ -25,5 +25,6 @@ eatery searaches
 trip
 eatery ai descriptions
 nationwide import
+search terms
 
 ## In progress
