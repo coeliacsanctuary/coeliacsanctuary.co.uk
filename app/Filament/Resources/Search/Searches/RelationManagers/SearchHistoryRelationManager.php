@@ -35,7 +35,7 @@ class SearchHistoryRelationManager extends RelationManager
                             return null;
                         }
 
-                        return Arr::get(Geocoder::getAddressForCoordinates($record->lat, $record->lng), 'formatted_address');
+                        return Arr::get(Geocoder::getAddressForCoordinates((float) $record->lat, (float) $record->lng), 'formatted_address');
                     }),
 
                 TextColumn::make('created_at')->dateTime(),

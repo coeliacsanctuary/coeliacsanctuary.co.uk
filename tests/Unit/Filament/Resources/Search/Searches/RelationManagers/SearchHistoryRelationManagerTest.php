@@ -38,7 +38,7 @@ class SearchHistoryRelationManagerTest extends TestCase
 
         Geocoder::shouldReceive('getAddressForCoordinates')
             ->once()
-            ->with('53.1', '-2.4')
+            ->with(53.1, -2.4)
             ->andReturn(['formatted_address' => 'Crewe, UK']);
 
         $this->relationManager()
