@@ -290,7 +290,7 @@ class Recipe extends Model implements Collectable, HasComments, HasFaqs, HasMedi
             'description' => $this->description,
             'ingredients' => $this->ingredients,
             'metaTags' => $this->meta_tags,
-            'updated_at' => $this->updated_at,
+            'updated_at' => $this->updated_at->timestamp,
             'freefrom' => $this->allergens()->get()->map(fn (RecipeAllergen $allergen) => $allergen->allergen)->join(', '),
             'features' => $this->features()->get()->map(fn (RecipeFeature $feature) => $feature->feature)->join(', '),
         ];

@@ -195,7 +195,7 @@ class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia,
             'description' => $this->description,
             'metas' => $this->meta_tags,
             'tags' => $this->tags->pluck('tag'),
-            'updated_at' => $this->updated_at,
+            'updated_at' => $this->updated_at->timestamp,
         ];
     }
 

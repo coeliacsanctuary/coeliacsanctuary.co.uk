@@ -10,6 +10,7 @@ use App\Models\EatingOut\EaterySearchTerm;
 use Carbon\Carbon;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionMethod;
 use Tests\TestCase;
 
 class SearchesPerWeekChartTest extends TestCase
@@ -89,6 +90,6 @@ class SearchesPerWeekChartTest extends TestCase
 
         $this->assertInstanceOf(SearchesPerWeekChart::class, $chart);
 
-        return ($this->getData(...))->call($chart);
+        return new ReflectionMethod($chart, 'getData')->invoke($chart);
     }
 }

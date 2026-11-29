@@ -15,6 +15,7 @@ use Carbon\Carbon;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionMethod;
 use Tests\TestCase;
 
 class BlogMetricChartTest extends TestCase
@@ -198,7 +199,9 @@ class BlogMetricChartTest extends TestCase
      */
     protected function chartData(string $chart, ?string $filter = null): array
     {
-        return ($this->getData(...))->call($this->chart($chart, $filter));
+        $instance = $this->chart($chart, $filter);
+
+        return new ReflectionMethod($instance, 'getData')->invoke($instance);
     }
 
     /**
@@ -207,7 +210,9 @@ class BlogMetricChartTest extends TestCase
      */
     protected function chartOptions(string $chart): array
     {
-        return ($this->getOptions(...))->call($this->chart($chart));
+        $instance = $this->chart($chart);
+
+        return new ReflectionMethod($instance, 'getOptions')->invoke($instance);
     }
 
     protected function createMetric(string $date, array $attributes = []): BlogMetric

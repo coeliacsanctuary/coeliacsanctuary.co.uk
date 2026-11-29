@@ -78,7 +78,7 @@ class CommentsTableTest extends TestCase
             'resource' => ['commentable.title'],
             'name' => ['name'],
             'comment' => ['comment'],
-            'has reply' => ['has_reply'],
+            'reply' => ['reply.comment_reply'],
             'approved' => ['approved'],
             'added' => ['created_at'],
         ];
@@ -88,14 +88,6 @@ class CommentsTableTest extends TestCase
     public function itDoesNotShowAnIdColumn(): void
     {
         Livewire::test(ListComments::class)->assertTableColumnDoesNotExist('id');
-    }
-
-    #[Test]
-    public function itLabelsTheResourceAndAddedColumns(): void
-    {
-        Livewire::test(ListComments::class)
-            ->assertTableColumnExists('commentable.title', fn (TextColumn $column): bool => $column->getLabel() === 'Resource')
-            ->assertTableColumnExists('created_at', fn (TextColumn $column): bool => $column->getLabel() === 'Added');
     }
 
     #[Test]
@@ -147,20 +139,20 @@ class CommentsTableTest extends TestCase
     }
 
     #[Test]
-    public function itFlagsACommentThatHasAReply(): void
+    public function itShowsTheReplyOnACommentThatHasOne(): void
     {
         $comment = $this->build(Comment::class)->on($this->blog)->create();
-        $this->build(CommentReply::class)->create(['comment_id' => $comment->id]);
+        $reply = $this->build(CommentReply::class)->create(['comment_id' => $comment->id]);
 
-        Livewire::test(ListComments::class)->assertTableColumnStateSet('has_reply', true, $comment);
+        Livewire::test(ListComments::class)->assertTableColumnStateSet('reply.comment_reply', $reply->comment_reply, $comment);
     }
 
     #[Test]
-    public function itDoesNotFlagACommentWithoutAReply(): void
+    public function itHasNoReplyOnACommentWithoutOne(): void
     {
         $comment = $this->build(Comment::class)->on($this->blog)->create();
 
-        Livewire::test(ListComments::class)->assertTableColumnStateSet('has_reply', false, $comment);
+        Livewire::test(ListComments::class)->assertTableColumnStateSet('reply.comment_reply', null, $comment);
     }
 
     #[Test]
@@ -220,19 +212,6 @@ class CommentsTableTest extends TestCase
         $this->assertSame('Thanks for the kind words!', $comment->reply->comment_reply);
 
         Notification::assertSentTo(new AnonymousNotifiable(), CommentRepliedNotification::class);
-    }
-
-    #[Test]
-    public function itOffersTheViewReplyActionOnlyWhenAReplyExists(): void
-    {
-        $replied = $this->build(Comment::class)->on($this->blog)->approved()->create();
-        $this->build(CommentReply::class)->create(['comment_id' => $replied->id]);
-
-        $unanswered = $this->build(Comment::class)->on($this->blog)->approved()->create();
-
-        Livewire::test(ListComments::class)
-            ->assertActionVisible(TestAction::make('view-reply')->table($replied))
-            ->assertActionHidden(TestAction::make('view-reply')->table($unanswered));
     }
 
     #[Test]

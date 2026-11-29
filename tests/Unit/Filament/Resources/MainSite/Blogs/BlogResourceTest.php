@@ -27,9 +27,9 @@ class BlogResourceTest extends TestCase
     #[Test]
     public function itListsTheNewestBlogsFirst(): void
     {
-        $this->create(Blog::class, 3);
+        $blogs = $this->create(Blog::class, 3);
 
-        $this->assertSame([3, 2, 1], BlogResource::getEloquentQuery()->pluck('id')->all());
+        $this->assertSame($blogs->pluck('id')->reverse()->values()->all(), BlogResource::getEloquentQuery()->pluck('id')->all());
     }
 
     #[Test]

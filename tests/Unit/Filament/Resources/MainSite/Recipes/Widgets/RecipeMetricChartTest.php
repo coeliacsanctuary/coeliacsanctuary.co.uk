@@ -15,6 +15,7 @@ use Carbon\Carbon;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionMethod;
 use Tests\TestCase;
 
 class RecipeMetricChartTest extends TestCase
@@ -158,7 +159,9 @@ class RecipeMetricChartTest extends TestCase
      */
     protected function chartData(string $chart, ?string $filter = null): array
     {
-        return ($this->getData(...))->call($this->chart($chart, $filter));
+        $instance = $this->chart($chart, $filter);
+
+        return new ReflectionMethod($instance, 'getData')->invoke($instance);
     }
 
     protected function createMetric(string $date, array $attributes = []): RecipeMetric
