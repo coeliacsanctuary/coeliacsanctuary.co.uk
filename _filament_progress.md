@@ -26,5 +26,6 @@ trip
 eatery ai descriptions
 nationwide import
 search terms
+shop baskets
 
 ## In progress
