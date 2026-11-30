@@ -86,7 +86,7 @@ class RefundOrderAction
                 ->default('full')
                 ->selectablePlaceholder(false)
                 ->live()
-                ->afterStateUpdated(fn (?string $state, Set $set) => $set('amount', match ($state) {
+                ->afterStateUpdated(fn (?string $state, Set $set): mixed => $set('amount', match ($state) {
                     'no_postage' => $totals['subtotal'],
                     'physical' => $totals['physical'],
                     'physical_plus_postage' => number_format((float) $totals['physical'] + (float) $totals['postage'], 2, '.', ''),

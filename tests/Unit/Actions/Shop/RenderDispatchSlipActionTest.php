@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Actions\Shop;
 
+use Illuminate\Database\Eloquent\Collection;
 use App\Actions\Shop\GetDispatchSlipOrdersAction;
 use App\Actions\Shop\RenderDispatchSlipAction;
 use App\Models\Shop\ShopOrder;
@@ -40,7 +41,7 @@ class RenderDispatchSlipActionTest extends TestCase
         $this->assertSame([5 => 0], $data['overrides']->all());
     }
 
-    protected function orders(): \Illuminate\Database\Eloquent\Collection
+    protected function orders(): Collection
     {
         $order = $this->build(ShopOrder::class)->asPaid()->create();
 

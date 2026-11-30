@@ -141,7 +141,7 @@ class RefundOrderActionTest extends TestCase
             fn (ShopOrder $argument, RefundOrderDto $dto): bool => $argument->is($order)
                 && $dto->amount === 500
                 && $dto->note === 'Damaged'
-                && $dto->cancelOrder === true
+                && $dto->cancelOrder
                 && $dto->notifyCustomer === false
                 && $dto->reason === null,
         ]);

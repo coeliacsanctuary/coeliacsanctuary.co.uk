@@ -46,12 +46,12 @@ class OrdersTable
                         /** @var Builder<ShopOrder> $query */
                         return $query->where(fn (Builder $query) => $query
                             ->where('id', $search)
-                            ->orWhere('order_key', 'like', "%{$search}%")
+                            ->orWhereLike('order_key', "%{$search}%")
                             ->orWhereRelation('customer', 'name', 'like', "%{$search}%")
                             ->orWhereHas('address', fn (Builder $query) => $query
-                                ->where('line_1', 'like', "%{$search}%")
-                                ->orWhere('town', 'like', "%{$search}%")
-                                ->orWhere('postcode', 'like', "%{$search}%")));
+                                ->whereLike('line_1', "%{$search}%")
+                                ->orWhereLike('town', "%{$search}%")
+                                ->orWhereLike('postcode', "%{$search}%")));
                     }),
 
                 TextColumn::make('payment.created_at')->label('Order Date')->dateTime(),
