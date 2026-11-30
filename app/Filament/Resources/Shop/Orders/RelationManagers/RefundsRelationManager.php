@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Resources\Shop\Orders\RelationManagers;
+
+use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+class RefundsRelationManager extends RelationManager
+{
+    protected static string $relationship = 'refunds';
+
+    protected static ?string $title = 'Refunds';
+
+    public function isReadOnly(): bool
+    {
+        return true;
+    }
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->paginated([5])
+            ->defaultPaginationPageOption(5)
+            ->columns([
+                TextColumn::make('amount')->label('Amount')->money('GBP', divideBy: 100),
+
+                TextColumn::make('note')->label('Note'),
+
+                TextColumn::make('created_at')->label('Refund Date')->dateTime(),
+            ]);
+    }
+}

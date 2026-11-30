@@ -27,5 +27,6 @@ eatery ai descriptions
 nationwide import
 search terms
 shop baskets
+shop orders
 
 ## In progress

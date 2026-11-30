@@ -7,6 +7,7 @@ namespace App\Providers\Filament;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use App\Filament\Menu;
 use App\Filament\Support\EditRecordPageClassGenerator;
+use App\Http\Controllers\Filament\Shop\DispatchSlip\ShowController as DispatchSlipShowController;
 use Filament\Commands\FileGenerators\Resources\Pages\ResourceEditRecordPageClassGenerator;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Http\Middleware\Authenticate;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
@@ -78,7 +80,10 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->authenticatedRoutes(function (): void {
+                Route::get('shop/dispatch-slip/pdf/{ids}', DispatchSlipShowController::class)->name('shop.dispatch-slip.pdf');
+            });
     }
 
     public function boot(): void
