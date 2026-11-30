@@ -34,7 +34,10 @@ class ReviewsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('name')
                     ->label('Name')
-                    ->searchable(query: fn (Builder $query, string $search): Builder => $query->where('id', $search)),
+                    ->searchable(query: function (Builder $query, string $search): Builder {
+                        /** @var Builder<ShopOrderReview> $query */
+                        return $query->where('id', $search);
+                    }),
 
                 ViewColumn::make('reviewed_products')
                     ->label('Reviewed Products')

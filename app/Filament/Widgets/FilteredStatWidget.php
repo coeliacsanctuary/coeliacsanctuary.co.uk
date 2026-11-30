@@ -30,7 +30,7 @@ abstract class FilteredStatWidget extends StatsOverviewWidget
         return [$this->stat()];
     }
 
-    /** @return array{filters: array<int, string>} */
+    /** @return array{filters: array<int|string, string>} */
     protected function getViewData(): array
     {
         return [

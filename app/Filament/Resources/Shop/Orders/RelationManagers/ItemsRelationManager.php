@@ -105,7 +105,7 @@ class ItemsRelationManager extends RelationManager
                         $product = ShopProduct::query()->withoutGlobalScopes()->findOrFail($data['product_id']);
 
                         $variant = isset($data['product_variant_id'])
-                            ? ShopProductVariant::query()->withoutGlobalScopes()->find($data['product_variant_id'])
+                            ? ShopProductVariant::query()->withoutGlobalScopes()->find((int) $data['product_variant_id'])
                             : null;
 
                         $updateOrderItemAction->handle($record, $product, $variant);

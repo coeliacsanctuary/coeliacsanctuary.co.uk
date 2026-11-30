@@ -37,7 +37,7 @@ class OrderIncomeStat extends FilteredStatWidget
             ->key('order-income');
     }
 
-    /** @return array{filters: array<string, string>} */
+    /** @return array{filters: array<int|string, string>} */
     protected function getViewData(): array
     {
         return [

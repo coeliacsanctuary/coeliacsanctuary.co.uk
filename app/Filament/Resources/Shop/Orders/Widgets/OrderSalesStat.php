@@ -31,7 +31,7 @@ class OrderSalesStat extends FilteredStatWidget
             ->key('order-sales');
     }
 
-    /** @return array{filters: array<string, string>} */
+    /** @return array{filters: array<int, string>} */
     protected function getViewData(): array
     {
         return [
