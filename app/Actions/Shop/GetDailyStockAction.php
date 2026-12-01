@@ -29,7 +29,7 @@ class GetDailyStockAction
             ])
             ->get()
             ->toBase()
-            ->groupBy(fn (ShopOrderItem $item): string => $item->product->categories->sortBy('id')->first()->title)
+            ->groupBy(fn (ShopOrderItem $item): string => $item->product->categories->sortBy('id')->firstOrFail()->title)
             ->sortKeys()
             ->map(fn (Collection $items): Collection => $items
                 ->map(fn (ShopOrderItem $item): array => [

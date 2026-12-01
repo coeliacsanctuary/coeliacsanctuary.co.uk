@@ -13,6 +13,7 @@ use Illuminate\Support\Collection;
 /**
  * @property ShopOrder $order
  * @property ShopProduct $product
+ * @property ShopProductVariant $variant
  * @property Collection<int, ShopOrderDigitalItem> $digitalBundles
  */
 class ShopOrderItem extends Model
