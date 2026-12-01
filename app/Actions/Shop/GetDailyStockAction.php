@@ -33,7 +33,7 @@ class GetDailyStockAction
             ->sortKeys()
             ->map(fn (Collection $items): Collection => $items
                 ->map(fn (ShopOrderItem $item): array => [
-                    'title' => $item->variant->title ? "{$item->product->title} ({$item->variant->title})" : $item->product->title,
+                    'title' => $item->variant?->title ? "{$item->product->title} ({$item->variant->title})" : $item->product->title,
                     'quantity' => (int) $item->quantity,
                 ])
                 ->sortBy('title')

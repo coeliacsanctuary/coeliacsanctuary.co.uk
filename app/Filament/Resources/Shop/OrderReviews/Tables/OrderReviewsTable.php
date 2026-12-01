@@ -6,6 +6,7 @@ namespace App\Filament\Resources\Shop\OrderReviews\Tables;
 
 use App\Filament\Resources\Shop\Orders\OrderResource;
 use App\Models\Shop\ShopOrderReview;
+use App\Models\Shop\ShopOrderReviewItem;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
@@ -69,11 +70,17 @@ class OrderReviewsTable
             ->filters([
                 Filter::make('low_rating')
                     ->label('3 stars or fewer')
-                    ->query(fn (Builder $query): Builder => $query->whereHas('products', fn (Builder $query) => $query->where('rating', '<=', 3))),
+                    ->query(fn (Builder $query): Builder => $query->whereHas('products', function (Builder $query): Builder {
+                        /** @var Builder<ShopOrderReviewItem> $query */
+                        return $query->where('rating', '<=', 3);
+                    })),
 
                 Filter::make('has_written_review')
                     ->label('Has written review')
-                    ->query(fn (Builder $query): Builder => $query->whereHas('products', fn (Builder $query) => $query->whereNotNull('review')->where('review', '!=', ''))),
+                    ->query(fn (Builder $query): Builder => $query->whereHas('products', function (Builder $query): Builder {
+                        /** @var Builder<ShopOrderReviewItem> $query */
+                        return $query->whereNotNull('review')->where('review', '!=', '');
+                    })),
             ]);
     }
 }
