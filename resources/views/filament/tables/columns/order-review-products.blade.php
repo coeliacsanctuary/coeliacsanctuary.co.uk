@@ -17,7 +17,7 @@
         >{{ $item->rating }} stars</span>
 
         <span @class(['inline-block border-b border-gray-300 pb-2 mb-2' => ! $loop->last])>
-            {{ \Illuminate\Support\Str::limit($item->review, 150) }}
+            {{ $item->review }}
         </span>
     @endforeach
 </div>

@@ -55,7 +55,8 @@ class ReadOnlyRelationManagersTest extends TestCase
             ->assertSee('Travel Card')
             ->assertSee('5 stars')
             ->assertSeeHtml('text-green-700')
-            ->assertSee('Great card');
+            ->assertSee('Great card')
+            ->assertTableColumnHidden('order.order_key');
     }
 
     #[Test]
