@@ -36,8 +36,8 @@ class OrderReviewsTable
             ->searchUsing(function (Builder $query, string $search): Builder {
                 /** @var Builder<ShopOrderReview> $query */
                 return $query->where(fn (Builder $query) => $query
-                    ->where('name', 'like', "%{$search}%")
-                    ->orWhereHas('order', fn (Builder $query) => $query->where('order_key', 'like', "%{$search}%")));
+                    ->whereLike('name', "%{$search}%")
+                    ->orWhereHas('order', fn (Builder $query) => $query->whereLike('order_key', "%{$search}%")));
             })
             ->columns([
                 Stack::make([
