@@ -29,5 +29,7 @@ search terms
 shop baskets
 shop orders
 digital orders
+daily stock
+
 
 ## In progress

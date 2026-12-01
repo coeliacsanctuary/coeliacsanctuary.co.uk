@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament;
 
+use App\Filament\Pages\DailyStock;
 use App\Filament\Pages\NationwideBranchImport;
 use App\Filament\Pages\RefreshAdsTxt;
 use App\Filament\Resources\AskSealiac\AskSealiacChats\AskSealiacChatResource;
@@ -122,6 +123,7 @@ class Menu
                     ...BasketResource::getNavigationItems(),
                     ...OrderResource::getNavigationItems(),
                     ...DigitalOrderResource::getNavigationItems(),
+                    ...DailyStock::getNavigationItems(),
                 ]),
         ]);
     }
