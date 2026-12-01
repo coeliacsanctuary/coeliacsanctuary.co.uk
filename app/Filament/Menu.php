@@ -32,6 +32,7 @@ use App\Filament\Resources\MainSite\Redirects\RedirectResource;
 use App\Filament\Resources\MainSite\SealiacOverviews\SealiacOverviewResource;
 use App\Filament\Resources\Search\Searches\SearchResource;
 use App\Filament\Resources\Shop\Baskets\BasketResource;
+use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
@@ -120,6 +121,7 @@ class Menu
                 ->items([
                     ...BasketResource::getNavigationItems(),
                     ...OrderResource::getNavigationItems(),
+                    ...DigitalOrderResource::getNavigationItems(),
                 ]),
         ]);
     }

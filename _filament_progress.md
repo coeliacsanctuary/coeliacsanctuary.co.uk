@@ -28,5 +28,6 @@ nationwide import
 search terms
 shop baskets
 shop orders
+digital orders
 
 ## In progress

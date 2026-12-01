@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Shop\Orders;
 
 use App\Enums\Shop\OrderState;
+use App\Filament\RelationManagers\Shop\DigitalItemsRelationManager;
+use App\Filament\RelationManagers\Shop\RefundsRelationManager;
 use App\Filament\Resources\BaseResource;
 use App\Filament\Resources\Shop\Orders\Pages\ListOrders;
 use App\Filament\Resources\Shop\Orders\Pages\OrderDispatchSlip;
 use App\Filament\Resources\Shop\Orders\Pages\ViewOrder;
-use App\Filament\Resources\Shop\Orders\RelationManagers\DigitalItemsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\ItemsRelationManager;
-use App\Filament\Resources\Shop\Orders\RelationManagers\RefundsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\ReviewsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\SourcesRelationManager;
 use App\Filament\Resources\Shop\Orders\Schemas\OrderInfolist;

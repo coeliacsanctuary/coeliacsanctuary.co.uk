@@ -2,19 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\Filament\Resources\Shop\Orders\Widgets;
+namespace App\Filament\Widgets;
 
 use App\Enums\Shop\OrderState;
-use App\Filament\Widgets\FilteredStatWidget;
 use App\Models\Shop\ShopOrder;
 use Carbon\CarbonInterface;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 
-class OrderSalesStat extends FilteredStatWidget
+class ShopSalesStat extends FilteredStatWidget
 {
+    #[Locked]
+    public bool $digitalOnly = false;
+
     #[On('orders-updated')]
     public function refreshStat(): void
     {
@@ -55,11 +58,13 @@ class OrderSalesStat extends FilteredStatWidget
     {
         $start = today()->subDays($this->days() - 1);
 
+        $orderType = $this->digitalOnly ? 'digital' : 'physical';
+
         /** @var array<string, int> */
-        return Cache::remember("filament-order-sales-{$this->days()}", now()->addMinutes(5), function () use ($start): array {
+        return Cache::remember("filament-shop-sales-{$orderType}-{$this->days()}", now()->addMinutes(5), function () use ($start): array {
             $sales = ShopOrder::query()
                 ->whereIn('state_id', [OrderState::PAID, OrderState::READY, OrderState::SHIPPED])
-                ->where('is_digital_only', false)
+                ->where('is_digital_only', $this->digitalOnly)
                 ->where('created_at', '>=', $start)
                 ->groupBy('day')
                 ->select([

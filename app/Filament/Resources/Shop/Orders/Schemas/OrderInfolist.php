@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Shop\Orders\Schemas;
 
-use App\Enums\Shop\DiscountCodeType;
 use App\Filament\Infolists\Entries\CountryEntry;
+use App\Filament\RelationManagers\Shop\DigitalItemsRelationManager;
+use App\Filament\RelationManagers\Shop\RefundsRelationManager;
 use App\Filament\Resources\Shop\Orders\Actions\ViewDispatchSlipAction;
 use App\Filament\Resources\Shop\Orders\Pages\ViewOrder;
-use App\Filament\Resources\Shop\Orders\RelationManagers\DigitalItemsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\ItemsRelationManager;
-use App\Filament\Resources\Shop\Orders\RelationManagers\RefundsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\ReviewsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\SourcesRelationManager;
-use App\Models\Shop\ShopCustomer;
-use App\Models\Shop\ShopDiscountCode;
+use App\Filament\Schemas\Components\CustomerSection;
+use App\Filament\Schemas\Components\DiscountCodeSection;
+use App\Filament\Schemas\Components\PaymentSection;
 use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopShippingAddress;
 use Filament\Actions\Action;
@@ -60,13 +60,13 @@ class OrderInfolist
 
             self::relationManager(DigitalItemsRelationManager::class),
 
-            self::customer(),
+            CustomerSection::make(),
 
             self::address(),
 
-            self::discountCode(),
+            DiscountCodeSection::make(),
 
-            self::payment(),
+            PaymentSection::make(),
 
             self::relationManager(ReviewsRelationManager::class),
 
@@ -85,44 +85,6 @@ class OrderInfolist
         ])
             ->key(class_basename($relationManager))
             ->columnSpanFull();
-    }
-
-    protected static function customer(): Section
-    {
-        return Section::make('Customer')
-            ->key('customer-section')
-            ->columnSpanFull()
-            ->columns(3)
-            ->afterHeader([
-                Action::make('editCustomer')
-                    ->label('Edit Customer')
-                    ->icon(Heroicon::OutlinedPencilSquare)
-                    ->iconButton()
-                    ->visible(fn (ShopOrder $record): bool => $record->customer !== null)
-                    ->fillForm(fn (ShopOrder $record): array => $record->customer?->only(['name', 'email', 'phone']) ?? [])
-                    ->schema([
-                        TextInput::make('name')->label('Name'),
-
-                        TextInput::make('email')->label('Email'),
-
-                        TextInput::make('phone')->label('Phone'),
-                    ])
-                    ->action(function (ShopOrder $record, array $data): void {
-                        /** @var ShopCustomer $customer */
-                        $customer = $record->customer;
-
-                        $customer->update($data);
-
-                        Notification::make()->title('Customer updated')->success()->send();
-                    }),
-            ])
-            ->schema([
-                TextEntry::make('customer.name')->label('Name'),
-
-                TextEntry::make('customer.email')->label('Email'),
-
-                TextEntry::make('customer.phone')->label('Phone'),
-            ]);
     }
 
     protected static function address(): Section
@@ -172,64 +134,6 @@ class OrderInfolist
                 TextEntry::make('address.county')->label('County'),
 
                 TextEntry::make('address.postcode')->label('Postcode'),
-            ]);
-    }
-
-    protected static function discountCode(): Section
-    {
-        return Section::make('Discount Code')
-            ->columnSpanFull()
-            ->columns(4)
-            ->visible(fn (ShopOrder $record): bool => $record->discountCode !== null)
-            ->schema([
-                TextEntry::make('discountCode.name')->label('Name'),
-
-                TextEntry::make('discountCode.code')->label('Code'),
-
-                TextEntry::make('discountCode.start_at')->label('Start At')->dateTime(),
-
-                TextEntry::make('discountCode.end_at')->label('End At')->dateTime(),
-
-                TextEntry::make('discountCode.type_id')
-                    ->label('Type')
-                    ->formatStateUsing(fn (DiscountCodeType $state): string => $state === DiscountCodeType::PERCENTAGE ? 'Percentage' : 'Money Deduction'),
-
-                TextEntry::make('discountCode.deduction')
-                    ->label('Deduction')
-                    ->formatStateUsing(function (int $state, ShopOrder $record): string {
-                        /** @var ShopDiscountCode $discountCode */
-                        $discountCode = $record->discountCode;
-
-                        if ($discountCode->type_id === DiscountCodeType::PERCENTAGE) {
-                            return "{$state}%";
-                        }
-
-                        return '£' . number_format($state / 100, 2);
-                    }),
-
-                TextEntry::make('discountCode.min_spend')
-                    ->label('Min Spend')
-                    ->formatStateUsing(fn (int $state): string => $state === 0 ? 'None' : '£' . number_format($state / 100, 2)),
-            ]);
-    }
-
-    protected static function payment(): Section
-    {
-        return Section::make('Payment')
-            ->columnSpanFull()
-            ->columns(6)
-            ->schema([
-                TextEntry::make('payment.subtotal')->label('Subtotal')->money('GBP', divideBy: 100),
-
-                TextEntry::make('payment.discount')->label('Discount')->money('GBP', divideBy: 100),
-
-                TextEntry::make('payment.postage')->label('Postage')->money('GBP', divideBy: 100),
-
-                TextEntry::make('payment.total')->label('Total')->money('GBP', divideBy: 100),
-
-                TextEntry::make('payment.fee')->label('Fee')->money('GBP', divideBy: 100),
-
-                TextEntry::make('payment.payment_type_id')->label('Payment Type'),
             ]);
     }
 }

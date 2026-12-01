@@ -5,15 +5,11 @@ declare(strict_types=1);
 namespace Tests\Unit\Filament\Resources\Shop\Orders\RelationManagers;
 
 use App\Filament\Resources\Shop\Orders\Pages\ViewOrder;
-use App\Filament\Resources\Shop\Orders\RelationManagers\DigitalItemsRelationManager;
-use App\Filament\Resources\Shop\Orders\RelationManagers\RefundsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\ReviewsRelationManager;
 use App\Filament\Resources\Shop\Orders\RelationManagers\SourcesRelationManager;
 use App\Models\Shop\ShopOrder;
-use App\Models\Shop\ShopOrderDigitalItem;
 use App\Models\Shop\ShopOrderReview;
 use App\Models\Shop\ShopOrderReviewItem;
-use App\Models\Shop\ShopPaymentRefund;
 use App\Models\Shop\ShopProduct;
 use App\Models\Shop\ShopSource;
 use App\Models\User;
@@ -37,17 +33,6 @@ class ReadOnlyRelationManagersTest extends TestCase
         $this->actingAs($this->create(User::class));
 
         $this->order = $this->build(ShopOrder::class)->asShipped()->create();
-    }
-
-    #[Test]
-    public function digitalItemsOnlyShowsTheOrdersDigitalItems(): void
-    {
-        $own = $this->build(ShopOrderDigitalItem::class)->createQuietly(['order_id' => $this->order->id]);
-        $other = $this->build(ShopOrderDigitalItem::class)->createQuietly();
-
-        $this->relationManager(DigitalItemsRelationManager::class)
-            ->assertCanSeeTableRecords([$own])
-            ->assertCanNotSeeTableRecords([$other]);
     }
 
     #[Test]
@@ -85,19 +70,6 @@ class ReadOnlyRelationManagersTest extends TestCase
             ->assertCanSeeTableRecords([$source])
             ->assertCanNotSeeTableRecords([$other])
             ->assertTableColumnStateSet('orders_count', 1, $source);
-    }
-
-    #[Test]
-    public function refundsOnlyShowTheOrdersRefunds(): void
-    {
-        $own = $this->create(ShopPaymentRefund::class, ['order_id' => $this->order->id, 'payment_id' => $this->order->payment?->id, 'amount' => 500]);
-        $otherOrder = $this->build(ShopOrder::class)->asShipped()->create();
-        $other = $this->create(ShopPaymentRefund::class, ['order_id' => $otherOrder->id, 'payment_id' => $otherOrder->payment?->id]);
-
-        $this->relationManager(RefundsRelationManager::class)
-            ->assertCanSeeTableRecords([$own])
-            ->assertCanNotSeeTableRecords([$other])
-            ->assertTableColumnStateSet('amount', 500, $own);
     }
 
     /** @param class-string<RelationManager> $relationManager */

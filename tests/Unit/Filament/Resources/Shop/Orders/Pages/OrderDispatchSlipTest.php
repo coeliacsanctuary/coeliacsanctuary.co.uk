@@ -8,6 +8,7 @@ use App\Actions\Shop\MarkOrdersAsPrintedAction;
 use App\Filament\Resources\Shop\Orders\Pages\OrderDispatchSlip;
 use App\Models\User;
 use Filament\Facades\Filament;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -26,10 +27,14 @@ class OrderDispatchSlipTest extends TestCase
     #[Test]
     public function itShowsTheWarningAndPrintButton(): void
     {
-        Livewire::test(OrderDispatchSlip::class, ['ids' => 'all'])
+        $page = Livewire::test(OrderDispatchSlip::class, ['ids' => 'all'])
             ->assertSee('Order Dispatch Slip')
-            ->assertSee('Do NOT use any normal print methods, use the big button below to print the dispatch slips!! Do NOT press print until the red box below disappears!!')
             ->assertSee('Print');
+
+        $this->assertStringContainsString(
+            'Do NOT use any normal print methods, use the big button below to print the dispatch slips!! Do NOT press print until the red box below disappears!!',
+            Str::squish(strip_tags($page->html())),
+        );
     }
 
     #[Test]

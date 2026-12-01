@@ -6,8 +6,8 @@ namespace App\Filament\Resources\Shop\Orders\Pages;
 
 use App\Actions\Shop\ResetOrderPrintStatusAction;
 use App\Filament\Resources\Shop\Orders\OrderResource;
-use App\Filament\Resources\Shop\Orders\Widgets\OrderIncomeStat;
-use App\Filament\Resources\Shop\Orders\Widgets\OrderSalesStat;
+use App\Filament\Widgets\ShopIncomeStat;
+use App\Filament\Widgets\ShopSalesStat;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
@@ -54,8 +54,8 @@ class ListOrders extends ListRecords
     protected function getHeaderWidgets(): array
     {
         return [
-            OrderSalesStat::class,
-            OrderIncomeStat::class,
+            ShopSalesStat::class,
+            ShopIncomeStat::class,
         ];
     }
 
