@@ -154,6 +154,15 @@ class CreateProductTest extends TestCase
     }
 
     #[Test]
+    public function itPreselectsTheCategoryFromTheCategoryPage(): void
+    {
+        $category = $this->create(ShopCategory::class);
+
+        Livewire::withQueryParams(['category' => $category->id])->test(CreateProduct::class)
+            ->assertSchemaComponentStateSet('categories', [$category->id]);
+    }
+
+    #[Test]
     public function itRejectsASlugAnotherProductAlreadyUses(): void
     {
         $this->create(ShopProduct::class, ['slug' => 'spanish-coeliac-travel-card']);

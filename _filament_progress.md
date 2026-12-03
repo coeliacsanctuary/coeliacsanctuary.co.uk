@@ -31,6 +31,7 @@ shop orders
 digital orders
 daily stock
 order reviews
+shop categories
 shop products
 
 ## In progress

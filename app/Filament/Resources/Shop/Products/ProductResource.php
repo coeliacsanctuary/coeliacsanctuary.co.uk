@@ -61,6 +61,15 @@ class ProductResource extends BaseResource
         /** @var Builder<ShopProduct> $query */
         $query = parent::getEloquentQuery();
 
+        return static::withListData($query);
+    }
+
+    /**
+     * @param  Builder<ShopProduct>  $query
+     * @return Builder<ShopProduct>
+     */
+    public static function withListData(Builder $query): Builder
+    {
         $withoutScopes = fn ($query) => $query->withoutGlobalScopes();
 
         return $query
