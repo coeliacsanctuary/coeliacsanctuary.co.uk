@@ -89,7 +89,7 @@ class ProductResource extends BaseResource
                 ->when($lastMonth, fn (Builder $relation) => $relation->where('created_at', '>', now()->subMonth())));
     }
 
-    /** @return array<int, 'current'|'sale'|'was'|'upcoming'> */
+    /** @return array<int, string> */
     public static function priceStatuses(ShopProduct $product): array
     {
         $product->load('prices');

@@ -40,6 +40,7 @@ class ProductSalesStats extends StatsOverviewWidget
             ->withoutGlobalScopes()
             ->whereKey($this->record->getKey())
             ->select(['total' => ProductResource::soldQuery('product_id', 'shop_products.id', $lastMonth)])
+            ->toBase()
             ->value('total');
     }
 }

@@ -72,8 +72,8 @@ class ProductsTable
                     ->trueLabel('Live')
                     ->falseLabel('Not Live')
                     ->queries(
-                        true: fn (Builder $query): Builder => $query->whereHas('variants', fn (Builder $query): Builder => $query->withoutGlobalScopes()->where('live', true)),
-                        false: fn (Builder $query): Builder => $query->whereHas('variants', fn (Builder $query): Builder => $query->withoutGlobalScopes()->where('live', false)),
+                        true: fn (Builder $query): Builder => static::whereHasVariantLive($query, true),
+                        false: fn (Builder $query): Builder => static::whereHasVariantLive($query, false),
                         blank: fn (Builder $query): Builder => $query,
                     ),
 
@@ -88,5 +88,17 @@ class ProductsTable
                         fn (Builder $query, string|int $value): Builder => $query->whereRelation('variants', 'quantity', '<', (int) $value),
                     )),
             ]);
+    }
+
+    /**
+     * @param  Builder<ShopProduct>  $query
+     * @return Builder<ShopProduct>
+     */
+    protected static function whereHasVariantLive(Builder $query, bool $live): Builder
+    {
+        return $query->whereHas('variants', function (Builder $query) use ($live): Builder {
+            /** @var Builder<ShopProductVariant> $query */
+            return $query->withoutGlobalScopes()->where('live', $live);
+        });
     }
 }

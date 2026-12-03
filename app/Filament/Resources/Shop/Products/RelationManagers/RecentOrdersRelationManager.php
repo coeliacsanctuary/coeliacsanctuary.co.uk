@@ -45,7 +45,7 @@ class RecentOrdersRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('order.order_key')
                     ->label('Order')
-                    ->url(fn (ShopOrderItem $record): ?string => $record->order ? OrderResource::getUrl('view', ['record' => $record->order]) : null),
+                    ->url(fn (ShopOrderItem $record): string => OrderResource::getUrl('view', ['record' => $record->order])),
 
                 TextColumn::make('order.customer.name')->label('Customer'),
 

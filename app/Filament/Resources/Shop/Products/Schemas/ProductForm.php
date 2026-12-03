@@ -125,8 +125,7 @@ class ProductForm
                 ->schema([
                     Repeater::make('prices')
                         ->hiddenLabel()
-                        ->relationship(modifyQueryUsing: fn (Builder $query, ?ShopProduct $record): Builder => $query
-                            ->when($record, fn (Builder $query) => $query->whereIn('id', array_keys(ProductResource::priceStatuses($record))))
+                        ->relationship(modifyQueryUsing: fn (Builder $query, ?ShopProduct $record): Builder => ($record instanceof ShopProduct ? $query->whereIn('id', array_keys(ProductResource::priceStatuses($record))) : $query)
                             ->reorder()
                             ->orderByDesc('start_at')
                             ->orderByDesc('id'))

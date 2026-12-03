@@ -31,7 +31,7 @@ class ProductSalesChart extends ChartWidget
         return 'line';
     }
 
-    /** @return array<string, string> */
+    /** @return array<int, string> */
     protected function getFilters(): ?array
     {
         return [
