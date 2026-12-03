@@ -36,6 +36,7 @@ use App\Filament\Resources\Shop\Baskets\BasketResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
+use App\Filament\Resources\Shop\Products\ProductResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
 
@@ -126,6 +127,11 @@ class Menu
                     ...DigitalOrderResource::getNavigationItems(),
                     ...DailyStock::getNavigationItems(),
                     ...OrderReviewResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Shop Physical Inventory')
+                ->items([
+                    ...ProductResource::getNavigationItems(),
                 ]),
         ]);
     }

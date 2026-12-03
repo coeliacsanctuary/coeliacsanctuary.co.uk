@@ -124,6 +124,12 @@ class ShopProduct extends Model implements HasFaqs, HasMedia, IsSearchable
         return $this->hasMany(ShopProductVariant::class, 'product_id');
     }
 
+    /** @return HasMany<ShopOrderItem, $this> */
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(ShopOrderItem::class, 'product_id');
+    }
+
     /** @return HasMany<ShopFeedback, $this> */
     public function feedback(): HasMany
     {

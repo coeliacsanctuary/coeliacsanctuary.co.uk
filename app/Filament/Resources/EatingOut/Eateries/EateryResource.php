@@ -12,7 +12,7 @@ use App\Filament\Resources\EatingOut\Eateries\Pages\ViewEatery;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\BranchesRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReportsRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReviewsRelationManager;
-use App\Filament\Resources\EatingOut\Eateries\RelationManagers\SealiacOverviewsRelationManager;
+use App\Filament\RelationManagers\SealiacOverviewsRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\SuggestedEditsRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\Schemas\EateryForm;
 use App\Filament\Resources\EatingOut\Eateries\Schemas\EateryInfolist;

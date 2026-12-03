@@ -8,7 +8,7 @@ use App\Filament\Resources\EatingOut\Eateries\Pages\EditEatery;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\BranchesRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReportsRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReviewsRelationManager;
-use App\Filament\Resources\EatingOut\Eateries\RelationManagers\SealiacOverviewsRelationManager;
+use App\Filament\RelationManagers\SealiacOverviewsRelationManager;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryReport;
 use App\Models\EatingOut\EateryReview;

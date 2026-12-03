@@ -7,7 +7,7 @@ namespace App\Filament\Resources\EatingOut\Eateries\Schemas;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\BranchesRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReportsRelationManager;
 use App\Filament\Resources\EatingOut\Eateries\RelationManagers\ReviewsRelationManager;
-use App\Filament\Resources\EatingOut\Eateries\RelationManagers\SealiacOverviewsRelationManager;
+use App\Filament\RelationManagers\SealiacOverviewsRelationManager;
 use App\Models\EatingOut\NationwideBranch;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;

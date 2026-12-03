@@ -4,17 +4,7 @@
     @foreach ($items as $item)
         <span class="font-bold">{{ $item->product?->title }}</span>
 
-        @php($rating = (int) $item->rating)
-
-        <span
-            @class([
-                'text-green-700' => $rating === 5,
-                'text-yellow-500' => $rating === 4,
-                'text-blue-700' => $rating === 3,
-                'text-gray-800' => $rating === 2,
-                'text-red-700' => $rating < 2,
-            ])
-        >{{ $item->rating }} stars</span>
+        @include('filament.components.review-rating', ['rating' => $item->rating])
 
         <span @class(['inline-block border-b border-gray-300 pb-2 mb-2' => ! $loop->last])> {{ $item->review }} </span>
     @endforeach

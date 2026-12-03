@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Filament\Resources\EatingOut\Eateries\RelationManagers;
+namespace Tests\Unit\Filament\RelationManagers;
 
 use App\Filament\Resources\EatingOut\Eateries\Pages\EditEatery;
 use App\Filament\Resources\EatingOut\Eateries\Pages\ViewEatery;
-use App\Filament\Resources\EatingOut\Eateries\RelationManagers\SealiacOverviewsRelationManager;
+use App\Filament\RelationManagers\SealiacOverviewsRelationManager;
 use App\Models\EatingOut\Eatery;
 use App\Models\SealiacOverview;
 use App\Models\User;
