@@ -154,7 +154,7 @@ class ProductForm
 
     protected static function priceStatusBadge(string $key, ?ShopProduct $record): ?HtmlString
     {
-        if ( ! $record || ! str_starts_with($key, 'record-')) {
+        if ( ! $record instanceof ShopProduct || ! str_starts_with($key, 'record-')) {
             return null;
         }
 

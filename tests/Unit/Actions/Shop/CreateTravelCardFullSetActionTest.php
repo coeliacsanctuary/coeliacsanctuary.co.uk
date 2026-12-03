@@ -60,8 +60,8 @@ class CreateTravelCardFullSetActionTest extends TestCase
             $this->callAction(CreateTravelCardFullSetAction::class, 3);
 
             $this->fail('Expected an exception');
-        } catch (RuntimeException $exception) {
-            $this->assertStringContainsString('does not have enough quantity to create 3 full sets.', $exception->getMessage());
+        } catch (RuntimeException $runtimeException) {
+            $this->assertStringContainsString('does not have enough quantity to create 3 full sets.', $runtimeException->getMessage());
         }
 
         $this->assertSame(5, $this->fullSet->refresh()->quantity);

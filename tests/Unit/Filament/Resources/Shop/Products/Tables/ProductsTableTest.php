@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Filament\Resources\Shop\Products\Tables;
 
-use App\Enums\Shop\OrderState;
 use App\Filament\Resources\Shop\Products\Pages\ListProducts;
 use App\Filament\Resources\Shop\Products\ProductResource;
 use App\Models\Shop\ShopCategory;

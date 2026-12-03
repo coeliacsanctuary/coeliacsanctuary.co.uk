@@ -170,10 +170,8 @@ class EditProductTest extends TestCase
 
         $page = $this->editPage();
 
-        $page->assertSchemaComponentExists('prices', checkComponentUsing: function (Repeater $repeater) use ($sale): bool {
-            return str_contains((string) $repeater->getItemLabel("record-{$sale->id}"), 'Sale')
-                && str_contains((string) $repeater->getItemLabel("record-{$this->price->id}"), 'Was');
-        });
+        $page->assertSchemaComponentExists('prices', checkComponentUsing: fn (Repeater $repeater): bool => str_contains((string) $repeater->getItemLabel("record-{$sale->id}"), 'Sale')
+            && str_contains((string) $repeater->getItemLabel("record-{$this->price->id}"), 'Was'));
     }
 
     #[Test]
