@@ -176,7 +176,7 @@ class Recipe extends Model implements Collectable, HasComments, HasFaqs, HasMedi
             'recipes_related_recipes',
             'recipe_id',
             'related_recipe_id'
-        )->withTimestamps();
+        )->withPivot('position')->orderByPivot('position')->withTimestamps();
     }
 
     /** @return Attribute<string, never-return> */
@@ -285,15 +285,15 @@ class Recipe extends Model implements Collectable, HasComments, HasFaqs, HasMedi
 
     public function toSearchableArray(): array
     {
-        return $this->transform([
+        return [
             'title' => $this->title,
             'description' => $this->description,
             'ingredients' => $this->ingredients,
             'metaTags' => $this->meta_tags,
-            'updated_at' => $this->updated_at,
+            'updated_at' => $this->updated_at->timestamp,
             'freefrom' => $this->allergens()->get()->map(fn (RecipeAllergen $allergen) => $allergen->allergen)->join(', '),
             'features' => $this->features()->get()->map(fn (RecipeFeature $feature) => $feature->feature)->join(', '),
-        ]);
+        ];
     }
 
     public function shouldBeSearchable(): bool

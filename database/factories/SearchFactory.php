@@ -17,7 +17,7 @@ class SearchFactory extends Factory
     public function definition(): array
     {
         return [
-            'term' => $this->faker->word(),
+            'term' => $this->faker->unique()->words(3, true),
         ];
     }
 }
