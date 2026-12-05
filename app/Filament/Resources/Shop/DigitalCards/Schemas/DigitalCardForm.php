@@ -198,7 +198,7 @@ class DigitalCardForm
         $type = ShopDigitalCardType::query()->withoutGlobalScopes()->findOrFail((int) $typeId);
 
         return $query
-            ->whereRelation('categories', fn (Builder $relation) => $relation->where('category_id', $type->category_id))
+            ->whereRelation('categories', fn (Builder $relation) => $relation->whereKey($type->category_id))
             ->whereHas('variants', fn (Builder $relation) => $relation->where('live', true));
     }
 
