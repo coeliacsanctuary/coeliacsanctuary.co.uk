@@ -34,6 +34,7 @@ use App\Filament\Resources\MainSite\SealiacOverviews\SealiacOverviewResource;
 use App\Filament\Resources\Search\Searches\SearchResource;
 use App\Filament\Resources\Shop\Baskets\BasketResource;
 use App\Filament\Resources\Shop\Categories\CategoryResource;
+use App\Filament\Resources\Shop\DigitalCards\DigitalCardResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
@@ -134,6 +135,11 @@ class Menu
                 ->items([
                     ...CategoryResource::getNavigationItems(),
                     ...ProductResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Shop Digital Products')
+                ->items([
+                    ...DigitalCardResource::getNavigationItems(),
                 ]),
         ]);
     }

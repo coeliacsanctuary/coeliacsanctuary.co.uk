@@ -33,5 +33,6 @@ daily stock
 order reviews
 shop categories
 shop products
+digital cards
 
 ## In progress
