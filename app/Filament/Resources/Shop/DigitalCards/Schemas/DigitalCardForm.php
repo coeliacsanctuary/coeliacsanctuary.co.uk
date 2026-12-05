@@ -62,7 +62,7 @@ class DigitalCardForm
                                         ->relationship('type', 'title', fn (Builder $query) => $query->withoutGlobalScopes())
                                         ->required()
                                         ->live()
-                                        ->afterStateUpdated(fn (Set $set) => $set('product_id', null))
+                                        ->afterStateUpdated(fn (Set $set): mixed => $set('product_id', null))
                                         ->columnSpanFull(),
 
                                     TextInput::make('language')
@@ -82,7 +82,7 @@ class DigitalCardForm
                                         ->label('Use Shared Digital Card Price')
                                         ->live()
                                         ->dehydrated(false)
-                                        ->afterStateHydrated(fn (Toggle $component, ?ShopDigitalCard $record) => $component->state($record?->price()->doesntExist() ?? true)),
+                                        ->afterStateHydrated(fn (Toggle $component, ?ShopDigitalCard $record): Toggle => $component->state($record?->price()->doesntExist() ?? true)),
 
                                     Group::make()
                                         ->relationship('price', condition: fn (Get $get): bool => ! $get('shared_price'))
