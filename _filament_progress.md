@@ -34,5 +34,6 @@ order reviews
 shop categories
 shop products
 digital cards
+digital card types
 
 ## In progress

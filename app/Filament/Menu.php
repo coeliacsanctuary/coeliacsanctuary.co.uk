@@ -35,6 +35,7 @@ use App\Filament\Resources\Search\Searches\SearchResource;
 use App\Filament\Resources\Shop\Baskets\BasketResource;
 use App\Filament\Resources\Shop\Categories\CategoryResource;
 use App\Filament\Resources\Shop\DigitalCards\DigitalCardResource;
+use App\Filament\Resources\Shop\DigitalCardTypes\DigitalCardTypeResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
@@ -140,6 +141,7 @@ class Menu
             NavigationGroup::make('Shop Digital Products')
                 ->items([
                     ...DigitalCardResource::getNavigationItems(),
+                    ...DigitalCardTypeResource::getNavigationItems(),
                 ]),
         ]);
     }
