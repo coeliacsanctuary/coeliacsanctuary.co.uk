@@ -37,6 +37,7 @@ use App\Filament\Resources\Shop\Categories\CategoryResource;
 use App\Filament\Resources\Shop\DigitalCards\DigitalCardResource;
 use App\Filament\Resources\Shop\DigitalCardTypes\DigitalCardTypeResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
+use App\Filament\Resources\Shop\DiscountCodes\DiscountCodeResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
 use App\Filament\Resources\Shop\Products\ProductResource;
@@ -142,6 +143,11 @@ class Menu
                 ->items([
                     ...DigitalCardResource::getNavigationItems(),
                     ...DigitalCardTypeResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Shop Admin')
+                ->items([
+                    ...DiscountCodeResource::getNavigationItems(),
                 ]),
         ]);
     }

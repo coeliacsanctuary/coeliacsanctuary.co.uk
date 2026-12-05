@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Schemas\Components;
 
 use App\Enums\Shop\DiscountCodeType;
+use App\Filament\Resources\Shop\DiscountCodes\DiscountCodeResource;
 use App\Models\Shop\ShopDiscountCode;
 use App\Models\Shop\ShopOrder;
 use Filament\Infolists\Components\TextEntry;
@@ -19,7 +20,9 @@ class DiscountCodeSection
             ->columns(4)
             ->visible(fn (ShopOrder $record): bool => $record->discountCode !== null)
             ->schema([
-                TextEntry::make('discountCode.name')->label('Name'),
+                TextEntry::make('discountCode.name')
+                    ->label('Name')
+                    ->url(fn (ShopOrder $record): ?string => $record->discountCode === null ? null : DiscountCodeResource::getUrl('view', ['record' => $record->discountCode])),
 
                 TextEntry::make('discountCode.code')->label('Code'),
 

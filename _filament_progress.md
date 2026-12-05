@@ -35,5 +35,6 @@ shop categories
 shop products
 digital cards
 digital card types
+shop discount codes
 
 ## In progress
