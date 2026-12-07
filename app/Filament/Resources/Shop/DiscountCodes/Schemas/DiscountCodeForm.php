@@ -102,8 +102,7 @@ class DiscountCodeForm
                                 ->label('Start At')
                                 ->required()
                                 ->default(fn (): Carbon => now()->startOfDay())
-                                ->minDate(fn (): Carbon => now()->startOfDay())
-                                ->rule('after_or_equal:today', fn (?ShopDiscountCode $record): bool => ! $hasStarted($record))
+                                ->minDate(fn (?ShopDiscountCode $record): ?Carbon => $hasStarted($record) ? null : now()->startOfDay())
                                 ->disabled($hasStarted)
                                 ->live()
                                 ->afterStateUpdated(function (?string $state, Set $set, string $operation): void {
