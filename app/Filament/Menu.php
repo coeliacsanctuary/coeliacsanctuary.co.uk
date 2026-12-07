@@ -38,6 +38,7 @@ use App\Filament\Resources\Shop\DigitalCards\DigitalCardResource;
 use App\Filament\Resources\Shop\DigitalCardTypes\DigitalCardTypeResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\DiscountCodes\DiscountCodeResource;
+use App\Filament\Resources\Shop\Holidays\HolidayResource;
 use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
@@ -152,6 +153,7 @@ class Menu
                     ...DiscountCodeResource::getNavigationItems(),
                     ...PostagePriceResource::getNavigationItems(),
                     ...MassDiscountResource::getNavigationItems(),
+                    ...HolidayResource::getNavigationItems(),
                 ]),
         ]);
     }
