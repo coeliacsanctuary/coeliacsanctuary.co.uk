@@ -42,6 +42,7 @@ use App\Filament\Resources\Shop\Holidays\HolidayResource;
 use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
+use App\Filament\Resources\Shop\OrderSources\OrderSourceResource;
 use App\Filament\Resources\Shop\PostagePrices\PostagePriceResource;
 use App\Filament\Resources\Shop\Products\ProductResource;
 use Filament\Navigation\NavigationBuilder;
@@ -154,6 +155,7 @@ class Menu
                     ...PostagePriceResource::getNavigationItems(),
                     ...MassDiscountResource::getNavigationItems(),
                     ...HolidayResource::getNavigationItems(),
+                    ...OrderSourceResource::getNavigationItems(),
                 ]),
         ]);
     }
