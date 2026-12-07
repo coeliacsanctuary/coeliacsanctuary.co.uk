@@ -36,5 +36,7 @@ shop products
 digital cards
 digital card types
 shop discount codes
+shop postage prices
+
 
 ## In progress

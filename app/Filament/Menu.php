@@ -38,8 +38,10 @@ use App\Filament\Resources\Shop\DigitalCards\DigitalCardResource;
 use App\Filament\Resources\Shop\DigitalCardTypes\DigitalCardTypeResource;
 use App\Filament\Resources\Shop\DigitalOrders\DigitalOrderResource;
 use App\Filament\Resources\Shop\DiscountCodes\DiscountCodeResource;
+use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
 use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
+use App\Filament\Resources\Shop\PostagePrices\PostagePriceResource;
 use App\Filament\Resources\Shop\Products\ProductResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
@@ -148,6 +150,8 @@ class Menu
             NavigationGroup::make('Shop Admin')
                 ->items([
                     ...DiscountCodeResource::getNavigationItems(),
+                    ...PostagePriceResource::getNavigationItems(),
+                    ...MassDiscountResource::getNavigationItems(),
                 ]),
         ]);
     }
