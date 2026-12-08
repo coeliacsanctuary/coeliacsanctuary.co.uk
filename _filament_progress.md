@@ -40,5 +40,6 @@ shop postage prices
 shop mass discounts
 shop holidays
 order sources
+travel card search history
 
 ## In progress

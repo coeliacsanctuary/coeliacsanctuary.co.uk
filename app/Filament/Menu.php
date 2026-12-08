@@ -44,6 +44,7 @@ use App\Filament\Resources\Shop\OrderReviews\OrderReviewResource;
 use App\Filament\Resources\Shop\Orders\OrderResource;
 use App\Filament\Resources\Shop\OrderSources\OrderSourceResource;
 use App\Filament\Resources\Shop\PostagePrices\PostagePriceResource;
+use App\Filament\Resources\Shop\TravelCardSearchHistories\TravelCardSearchHistoryResource;
 use App\Filament\Resources\Shop\Products\ProductResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
@@ -156,6 +157,11 @@ class Menu
                     ...MassDiscountResource::getNavigationItems(),
                     ...HolidayResource::getNavigationItems(),
                     ...OrderSourceResource::getNavigationItems(),
+                ]),
+
+            NavigationGroup::make('Shop Search')
+                ->items([
+                    ...TravelCardSearchHistoryResource::getNavigationItems(),
                 ]),
         ]);
     }
