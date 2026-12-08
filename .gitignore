@@ -1,5 +1,6 @@
 /node_modules
 /public/build
+/public/js/app
 /public/hot
 /public/storage
 /storage/*.key
@@ -28,5 +29,8 @@ yarn-error.log
 /.claude
 /boost.json
 /.ai/mcp/
+/public/css/filament
+/public/fonts/filament
+/public/js/filament
 google-*-auth.json
 /coeliac-sanctuary-apple-wallet-pass-certificate.p12

@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Resources\Shop\MassDiscounts\Pages;
+
+use App\Filament\Resources\Pages\BaseEditRecord;
+use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
+
+class EditMassDiscount extends BaseEditRecord
+{
+    protected static string $resource = MassDiscountResource::class;
+}

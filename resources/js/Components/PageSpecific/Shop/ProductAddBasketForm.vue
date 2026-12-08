@@ -205,7 +205,7 @@ const { screenIsGreaterThanOrEqualTo } = useScreensize();
       >
         Order soon, only {{ availableQuantity }} available
         {{
-          product.variants.length > 0
+          product.variants.length > 1
             ? `in this ${product.variant_title.toLowerCase()}`
             : ''
         }}!
