@@ -8,6 +8,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use App\Filament\Menu;
 use App\Filament\Support\EditRecordPageClassGenerator;
 use App\Http\Controllers\Filament\Shop\DispatchSlip\ShowController as DispatchSlipShowController;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Commands\FileGenerators\Resources\Pages\ResourceEditRecordPageClassGenerator;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Http\Middleware\Authenticate;
@@ -49,6 +50,10 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->font('Raleway')
             ->login()
+            ->profile()
+            ->multiFactorAuthentication([
+                AppAuthentication::make(),
+            ], isRequired: app()->isProduction())
             ->brandLogo('/images/logo.svg')
             ->colors([
                 'primary' => '#80CCFC',
