@@ -5,7 +5,10 @@
                 <li class="flex flex-wrap items-center gap-2">
                     <x-filament::badge color="gray">{{ $item['type'] }}</x-filament::badge>
 
-                    <a href="{{ $item['url'] }}" class="font-medium text-gray-950 hover:underline dark:text-white">{{ $item['title'] }}</a>
+                    <a
+                        href="{{ $item['url'] }}"
+                        class="font-medium text-gray-950 hover:underline dark:text-white"
+                    >{{ $item['title'] }}</a>
 
                     <span class="text-gray-500 dark:text-gray-400">goes live {{ $item['publishAt'] }}</span>
                 </li>

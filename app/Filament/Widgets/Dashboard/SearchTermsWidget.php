@@ -35,7 +35,7 @@ abstract class SearchTermsWidget extends Widget implements HasSchemas
 
     public function mount(): void
     {
-        $this->filtersForm->fill();
+        $this->getSchema('filtersForm')?->fill();
     }
 
     public function filtersForm(Schema $schema): Schema

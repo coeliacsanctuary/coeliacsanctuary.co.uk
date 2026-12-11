@@ -42,7 +42,12 @@ class ScheduledContentWidget extends Widget
             ...static::scheduledFor(ContentCollection::class, CollectionResource::class, 'Collection'),
         ])
             ->sortBy('timestamp')
-            ->map(fn (array $item): array => collect($item)->except('timestamp')->all())
+            ->map(fn (array $item): array => [
+                'type' => $item['type'],
+                'title' => $item['title'],
+                'publishAt' => $item['publishAt'],
+                'url' => $item['url'],
+            ])
             ->values());
     }
 

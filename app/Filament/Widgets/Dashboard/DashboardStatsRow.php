@@ -85,7 +85,7 @@ abstract class DashboardStatsRow extends StatsOverviewWidget
 
         $stat = Stat::make($label, $format($now));
 
-        if ($before == 0) {
+        if ((float) $before === 0.0) {
             return $stat->description("{$format($before)} at {$this->comparisonLabel()}");
         }
 

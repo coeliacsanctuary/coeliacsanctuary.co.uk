@@ -7,9 +7,7 @@
                         <x-filament::icon-button icon="heroicon-m-funnel" color="gray" label="Filter" />
                     </x-slot>
 
-                    <div class="p-4">
-                        {{ $this->filtersForm }}
-                    </div>
+                    <div class="p-4">{{ $this->filtersForm }}</div>
                 </x-filament::dropdown>
             </x-slot>
         @endif
@@ -22,7 +20,9 @@
                     @foreach ($terms as $term)
                         <tr>
                             <td class="py-1.5 text-gray-950 dark:text-white">{{ $term->term }}</td>
-                            <td class="py-1.5 text-right text-gray-500 dark:text-gray-400">{{ number_format($term->searches) }}</td>
+                            <td class="py-1.5 text-right text-gray-500 dark:text-gray-400">
+                                {{ number_format($term->searches) }}
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>

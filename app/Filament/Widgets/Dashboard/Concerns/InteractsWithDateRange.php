@@ -96,6 +96,8 @@ trait InteractsWithDateRange
 
     /**
      * @param  Builder<covariant Model>  $query
+     * @param  literal-string  $aggregate
+     * @param  literal-string  $column
      * @return array<int, float>
      */
     protected function series(Builder $query, string $aggregate = 'COUNT(*)', string $column = 'created_at'): array

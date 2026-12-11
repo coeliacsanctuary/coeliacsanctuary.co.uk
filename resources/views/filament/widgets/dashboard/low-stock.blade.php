@@ -1,7 +1,9 @@
 <x-filament-widgets::widget>
     <x-filament::section heading="Low Stock" :compact="$variants->isEmpty()">
         @if ($variants->isEmpty())
-            <p class="text-sm text-gray-500 dark:text-gray-400">Stock is fine, nothing will run out in the next 4 weeks.</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                Stock is fine, nothing will run out in the next 4 weeks.
+            </p>
         @else
             <table class="w-full text-sm">
                 <thead>
@@ -16,7 +18,10 @@
                     @foreach ($variants as $variant)
                         <tr>
                             <td class="py-2">
-                                <a href="{{ $variant['url'] }}" class="font-medium text-gray-950 hover:underline dark:text-white">{{ $variant['title'] }}</a>
+                                <a
+                                    href="{{ $variant['url'] }}"
+                                    class="font-medium text-gray-950 hover:underline dark:text-white"
+                                >{{ $variant['title'] }}</a>
                             </td>
                             <td class="py-2 text-right">{{ $variant['quantity'] }}</td>
                             <td class="py-2 text-right">{{ $variant['perWeek'] }}</td>
