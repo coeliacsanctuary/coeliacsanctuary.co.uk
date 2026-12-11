@@ -94,7 +94,7 @@ class PaymentProvidersChart extends DashboardChart
     {
         return [
             'scales' => [
-                'y' => ['stacked' => true, 'min' => 0],
+                'y' => ['stacked' => true, 'min' => 0, 'ticks' => ['precision' => 0]],
             ],
         ];
     }

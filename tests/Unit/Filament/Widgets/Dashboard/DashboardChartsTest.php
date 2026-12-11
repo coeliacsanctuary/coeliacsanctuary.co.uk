@@ -9,7 +9,9 @@ use App\Filament\Widgets\Dashboard\DashboardChart;
 use App\Filament\Widgets\Dashboard\IncomeChart;
 use App\Filament\Widgets\Dashboard\PaymentProvidersChart;
 use App\Filament\Widgets\Dashboard\ProductSalesChart;
+use App\Models\Shop\ShopDigitalCard;
 use App\Models\Shop\ShopOrder;
+use App\Models\Shop\ShopOrderDigitalItem;
 use App\Models\Shop\ShopOrderItem;
 use App\Models\Shop\ShopPayment;
 use App\Models\Shop\ShopPaymentRefund;
@@ -109,6 +111,24 @@ class DashboardChartsTest extends TestCase
 
         $this->assertSame(['A Product', 'B Product'], $data['labels']);
         $this->assertSame([1, 3], $data['datasets'][0]['data']);
+    }
+
+    #[Test]
+    public function productSalesShowsDigitalCardsAsTheirOwnBars(): void
+    {
+        $this->sale($this->create(ShopProduct::class, ['title' => 'Spanish Travel Card']), 2, '2026-12-09 10:00:00');
+
+        $card = $this->create(ShopDigitalCard::class, ['title' => 'Spanish Travel Card']);
+        $order = $this->build(ShopOrder::class)->asPaid()->create();
+        $basket = $this->build(ShopOrder::class)->asBasket()->create();
+
+        $this->build(ShopOrderDigitalItem::class)->count(3)->inOrder($order)->forCard($card)->createQuietly();
+        $this->build(ShopOrderDigitalItem::class)->inOrder($basket)->forCard($card)->createQuietly();
+
+        $data = $this->chartData(ProductSalesChart::class, ['range' => 'last7']);
+
+        $this->assertSame(['Spanish Travel Card', 'Spanish Travel Card (Digital)'], $data['labels']);
+        $this->assertSame([2, 3], $data['datasets'][0]['data']);
     }
 
     #[Test]

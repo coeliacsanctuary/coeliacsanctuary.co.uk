@@ -39,7 +39,7 @@ class EmailsSentChart extends DashboardChart
                 'legend' => ['display' => false],
             ],
             'scales' => [
-                'y' => ['min' => 0],
+                'y' => ['min' => 0, 'ticks' => ['precision' => 0]],
             ],
         ];
     }

@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\Widgets\Dashboard;
 
+use App\Filament\Dto\DateRangeDto;
+use App\Models\Shop\ShopOrderDigitalItem;
 use App\Models\Shop\ShopOrderItem;
 use App\Models\Shop\ShopProduct;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Collection;
 
 class ProductSalesChart extends DashboardChart
 {
@@ -50,25 +53,54 @@ class ProductSalesChart extends DashboardChart
             ->groupBy('product_id')
             ->pluck('sold', 'product_id');
 
-        $products = ShopProduct::query()
+        $physical = ShopProduct::query()
             ->withoutGlobalScopes()
             ->with(['categories' => fn (Relation $relation) => $relation->withoutGlobalScopes()])
             ->whereIn('id', $sales->keys())
-            ->orderBy('title')
-            ->get();
+            ->get()
+            ->map(fn (ShopProduct $product): array => [
+                'label' => $product->title,
+                'sold' => (int) $sales[$product->id],
+                'colour' => $this->categoryColours[$product->categories->first()->id ?? 0] ?? '#cccccc',
+            ]);
+
+        $bars = $physical
+            ->concat($this->digitalSales($range))
+            ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
 
         return [
             'datasets' => [
                 [
                     'label' => 'Sold',
-                    'data' => $products->map(fn (ShopProduct $product): int => (int) $sales[$product->id])->all(),
-                    'backgroundColor' => $products
-                        ->map(fn (ShopProduct $product): string => $this->categoryColours[$product->categories->first()->id ?? 0] ?? '#cccccc')
-                        ->all(),
+                    'data' => $bars->pluck('sold')->all(),
+                    'backgroundColor' => $bars->pluck('colour')->all(),
                 ],
             ],
-            'labels' => $products->pluck('title')->all(),
+            'labels' => $bars->pluck('label')->all(),
         ];
+    }
+
+    /** @return Collection<int, array{label: string, sold: int, colour: string}> */
+    protected function digitalSales(DateRangeDto $range): Collection
+    {
+        return ShopOrderDigitalItem::query()
+            ->whereHas('order', fn (Builder $query) => $query->whereHas('payment'))
+            ->whereBetween('shop_order_digital_items.created_at', [$range->start, $range->end])
+            ->join('shop_digital_cards', 'shop_digital_cards.id', '=', 'shop_order_digital_items.digital_card_id')
+            ->leftJoin('shop_digital_card_types', 'shop_digital_card_types.id', '=', 'shop_digital_cards.type_id')
+            ->toBase()
+            ->selectRaw('shop_digital_cards.title, shop_digital_card_types.category_id, COUNT(*) as sold')
+            ->groupBy('shop_digital_cards.id', 'shop_digital_cards.title', 'shop_digital_card_types.category_id')
+            ->get()
+            ->map(function (object $row): array {
+                /** @var object{title: string, category_id: int|null, sold: int} $row */
+                return [
+                    'label' => "{$row->title} (Digital)",
+                    'sold' => (int) $row->sold,
+                    'colour' => ($this->categoryColours[$row->category_id ?? 0] ?? '#cccccc') . '99',
+                ];
+            });
     }
 
     /** @return array<string, mixed> */
@@ -80,7 +112,7 @@ class ProductSalesChart extends DashboardChart
                 'legend' => ['display' => false],
             ],
             'scales' => [
-                'x' => ['min' => 0],
+                'x' => ['min' => 0, 'ticks' => ['precision' => 0]],
             ],
         ];
     }
