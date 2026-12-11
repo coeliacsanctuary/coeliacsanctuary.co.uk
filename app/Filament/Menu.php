@@ -54,115 +54,138 @@ class Menu
     public static function make(NavigationBuilder $builder): NavigationBuilder
     {
         return $builder->groups([
-            NavigationGroup::make('Main Site')
-                ->items([
-                    ...BlogResource::getNavigationItems(),
-                    ...RecipeResource::getNavigationItems(),
-                    ...CollectionResource::getNavigationItems(),
-                    ...CommentResource::getNavigationItems(),
-                    ...PopupResource::getNavigationItems(),
-                    ...AnnouncementResource::getNavigationItems(),
-                    ...RedirectResource::getNavigationItems(),
-                    ...SealiacOverviewResource::getNavigationItems(),
-                ]),
+            ...self::section('Main Site', [
+                NavigationGroup::make()
+                    ->items([
+                        ...BlogResource::getNavigationItems(),
+                        ...RecipeResource::getNavigationItems(),
+                        ...CollectionResource::getNavigationItems(),
+                        ...CommentResource::getNavigationItems(),
+                        ...PopupResource::getNavigationItems(),
+                        ...AnnouncementResource::getNavigationItems(),
+                        ...RedirectResource::getNavigationItems(),
+                        ...SealiacOverviewResource::getNavigationItems(),
+                    ]),
+            ]),
 
-            NavigationGroup::make('Tools')
-                ->items([
-                    ...RefreshAdsTxt::getNavigationItems(),
-                ]),
+            ...self::section('Tools', [
+                NavigationGroup::make()
+                    ->items([
+                        ...RefreshAdsTxt::getNavigationItems(),
+                    ]),
+            ]),
 
-            NavigationGroup::make('Ask Sealiac Chat')
-                ->items([
-                    ...AskSealiacChatResource::getNavigationItems(),
-                ]),
+            ...self::section('Ask Sealiac Chat', [
+                NavigationGroup::make()
+                    ->items([
+                        ...AskSealiacChatResource::getNavigationItems(),
+                    ]),
+            ]),
 
-            NavigationGroup::make('Eating Out Locations')
-                ->items([
-                    ...EateryResource::getNavigationItems(),
-                    ...EateryCountyResource::getNavigationItems(),
-                    ...EateryTownResource::getNavigationItems(),
-                    ...EateryBoroughResource::getNavigationItems(),
-                    ...EateryAreaResource::getNavigationItems(),
-                    ...EateryCuisineResource::getNavigationItems(),
-                ]),
+            ...self::section('Eating Out', [
+                NavigationGroup::make('Locations')
+                    ->items([
+                        ...EateryResource::getNavigationItems(),
+                        ...EateryCountyResource::getNavigationItems(),
+                        ...EateryTownResource::getNavigationItems(),
+                        ...EateryBoroughResource::getNavigationItems(),
+                        ...EateryAreaResource::getNavigationItems(),
+                        ...EateryCuisineResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Eating Out Magic Routes')
-                ->items([
-                    ...EateryMagicRouteResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Magic Routes')
+                    ->items([
+                        ...EateryMagicRouteResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Eating Out Feedback')
-                ->items([
-                    ...EateryReviewResource::getNavigationItems(),
-                    ...EateryAlertResource::getNavigationItems(),
-                    ...EateryReportResource::getNavigationItems(),
-                    ...EaterySuggestedEditResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Feedback')
+                    ->items([
+                        ...EateryReviewResource::getNavigationItems(),
+                        ...EateryAlertResource::getNavigationItems(),
+                        ...EateryReportResource::getNavigationItems(),
+                        ...EaterySuggestedEditResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Eating Out Recommendations')
-                ->items([
-                    ...EateryRecommendationResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Recommendations')
+                    ->items([
+                        ...EateryRecommendationResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Eating Out Search')
-                ->items([
-                    ...EaterySearchResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Search')
+                    ->items([
+                        ...EaterySearchResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Trip Planner')
-                ->items([
-                    ...EateryTripResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Trip Planner')
+                    ->items([
+                        ...EateryTripResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Misc')
-                ->items([
-                    ...EateryAiDescriptionResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Misc')
+                    ->items([
+                        ...EateryAiDescriptionResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Imports')
-                ->items([
-                    ...NationwideBranchImport::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Imports')
+                    ->items([
+                        ...NationwideBranchImport::getNavigationItems(),
+                    ]),
+            ]),
 
-            NavigationGroup::make('Search')
-                ->items([
-                    ...SearchResource::getNavigationItems(),
-                ]),
+            ...self::section('Search', [
+                NavigationGroup::make()
+                    ->items([
+                        ...SearchResource::getNavigationItems(),
+                    ]),
+            ]),
 
-            NavigationGroup::make('Shop Sales')
-                ->items([
-                    ...BasketResource::getNavigationItems(),
-                    ...OrderResource::getNavigationItems(),
-                    ...DigitalOrderResource::getNavigationItems(),
-                    ...DailyStock::getNavigationItems(),
-                    ...OrderReviewResource::getNavigationItems(),
-                ]),
+            ...self::section('Shop', [
+                NavigationGroup::make('Sales')
+                    ->items([
+                        ...BasketResource::getNavigationItems(),
+                        ...OrderResource::getNavigationItems(),
+                        ...DigitalOrderResource::getNavigationItems(),
+                        ...DailyStock::getNavigationItems(),
+                        ...OrderReviewResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Shop Physical Inventory')
-                ->items([
-                    ...CategoryResource::getNavigationItems(),
-                    ...ProductResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Physical Inventory')
+                    ->items([
+                        ...CategoryResource::getNavigationItems(),
+                        ...ProductResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Shop Digital Products')
-                ->items([
-                    ...DigitalCardResource::getNavigationItems(),
-                    ...DigitalCardTypeResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Digital Products')
+                    ->items([
+                        ...DigitalCardResource::getNavigationItems(),
+                        ...DigitalCardTypeResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Shop Admin')
-                ->items([
-                    ...DiscountCodeResource::getNavigationItems(),
-                    ...PostagePriceResource::getNavigationItems(),
-                    ...MassDiscountResource::getNavigationItems(),
-                    ...HolidayResource::getNavigationItems(),
-                    ...OrderSourceResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Admin')
+                    ->items([
+                        ...DiscountCodeResource::getNavigationItems(),
+                        ...PostagePriceResource::getNavigationItems(),
+                        ...MassDiscountResource::getNavigationItems(),
+                        ...HolidayResource::getNavigationItems(),
+                        ...OrderSourceResource::getNavigationItems(),
+                    ]),
 
-            NavigationGroup::make('Shop Search')
-                ->items([
-                    ...TravelCardSearchHistoryResource::getNavigationItems(),
-                ]),
+                NavigationGroup::make('Search')
+                    ->items([
+                        ...TravelCardSearchHistoryResource::getNavigationItems(),
+                    ]),
+            ]),
         ]);
+    }
+
+    /**
+     * @param  array<NavigationGroup>  $groups
+     * @return array<NavigationGroup>
+     */
+    protected static function section(string $label, array $groups): array
+    {
+        $groups[0]->extraSidebarAttributes(['data-section' => $label]);
+
+        return $groups;
     }
 }

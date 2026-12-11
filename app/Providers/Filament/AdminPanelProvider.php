@@ -55,6 +55,7 @@ class AdminPanelProvider extends PanelProvider
                 AppAuthentication::make(),
             ], isRequired: app()->isProduction())
             ->brandLogo('/images/logo.svg')
+            ->brandLogoHeight('2.5rem')
             ->colors([
                 'primary' => '#80CCFC',
             ])
@@ -67,6 +68,7 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->navigation(Menu::make(...))
+            ->collapsibleNavigationGroups(false)
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
