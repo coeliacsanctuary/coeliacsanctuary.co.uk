@@ -32,4 +32,11 @@ module.exports = {
     '@typescript-eslint/ban-ts-comment': 'off',
     'vue/no-v-for-template-key-on-child': 'off',
   },
+  overrides: [
+    {
+      files: ['resources/js/filament/**/*.js'],
+      extends: ['plugin:@typescript-eslint/disable-type-checked'],
+      globals: { Alpine: 'readonly' },
+    },
+  ],
 };
