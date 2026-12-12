@@ -57,7 +57,7 @@ withDefaults(
           </ul>
         </div>
 
-        <div class="hidden @sm:block @sm:w-1/4 @sm:max-w-xs @-sm:shrink-0">
+        <div class="@-sm:shrink-0 hidden @sm:block @sm:w-1/4 @sm:max-w-xs">
           <img
             :src="image"
             :alt="title"
