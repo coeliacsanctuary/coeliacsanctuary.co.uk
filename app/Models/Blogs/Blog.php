@@ -21,8 +21,6 @@ use App\Models\Media;
 use App\Scopes\LiveScope;
 use App\Support\Collections\CanBeCollected;
 use App\Support\Collections\Collectable;
-use Filament\Forms\Components\RichEditor\Models\Concerns\InteractsWithRichContent;
-use Filament\Forms\Components\RichEditor\Models\Contracts\HasRichContent;
 use App\Support\Helpers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -31,7 +29,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
-use Illuminate\Support\HtmlString;
 use Laravel\Scout\Searchable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -45,7 +42,7 @@ use Spatie\SchemaOrg\Schema;
  * @implements HasFaqs<$this>
  */
 #[RouteKey('slug')]
-class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia, IsSearchable, HasRichContent
+class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia, IsSearchable
 {
     /** @use CanBeCollected<$this> */
     use CanBeCollected;
@@ -64,8 +61,6 @@ class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia,
 
     /** @use InteractsWithMedia<Media> */
     use InteractsWithMedia;
-
-    use InteractsWithRichContent;
 
     use LinkableModel;
     use Searchable;
@@ -150,17 +145,6 @@ class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia,
     protected function linkRoot(): string
     {
         return 'blog';
-    }
-
-    /** @return Attribute<HtmlString, never> */
-    public function editableContent(): Attribute
-    {
-        return Attribute::get(fn (): HtmlString => new HtmlString($this->body));
-    }
-
-    public function setUpRichContent(): void
-    {
-        $this->registerRichContent('editable_content');
     }
 
     public function schema(): BlogPostingSchema

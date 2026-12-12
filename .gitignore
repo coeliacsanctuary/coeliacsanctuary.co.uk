@@ -32,5 +32,6 @@ yarn-error.log
 /public/css/filament
 /public/fonts/filament
 /public/js/filament
+/public/js/cheesegrits
 google-*-auth.json
 /coeliac-sanctuary-apple-wallet-pass-certificate.p12
