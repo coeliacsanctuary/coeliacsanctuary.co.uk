@@ -23,7 +23,7 @@ jobs:
         ports:
           - 3306:3306
           # Before continuing, verify the mysql container is reachable from the ubuntu host
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+        options: --tmpfs /var/lib/mysql --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
     env:
       GOOGLE_MAP_SEARCH: ${{ secrets.GOOGLE_MAP_SEARCH }}
       MAILCOACH_API_ENDPOINT: "https://www.google.com"
@@ -60,6 +60,9 @@ jobs:
 
       - name: Key
         run: php artisan key:generate
+
+      - name: Relax MySQL durability
+        run: mysql -h 127.0.0.1 -uroot -p"${{ secrets.MYSQL_TEST_PASS }}" -e "SET GLOBAL innodb_flush_log_at_trx_commit = 0; SET GLOBAL sync_binlog = 0;"
 
       - name: Run tests
         run: composer run test
