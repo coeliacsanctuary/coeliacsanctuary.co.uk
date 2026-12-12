@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use Filament\View\PanelsRenderHook;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use App\Filament\Menu;
 use App\Filament\Support\EditRecordPageClassGenerator;
@@ -18,7 +19,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use App\Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Assets\Js;
 use Illuminate\Foundation\Vite;
 use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentColor;
@@ -45,9 +45,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->assets([
-                Js::make('body-field', app(Vite::class)->asset('resources/js/filament/body-field.js')),
-            ])
+            ->renderHook(
+                PanelsRenderHook::SCRIPTS_BEFORE,
+                fn (): string => '<script src="' . app(Vite::class)->asset('resources/js/filament/body-field.js') . '"></script>',
+            )
             ->font('Raleway')
             ->login()
             ->profile()
