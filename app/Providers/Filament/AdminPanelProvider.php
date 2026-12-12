@@ -11,6 +11,7 @@ use App\Filament\Support\EditRecordPageClassGenerator;
 use App\Http\Controllers\Filament\Shop\DispatchSlip\ShowController as DispatchSlipShowController;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Commands\FileGenerators\Resources\Pages\ResourceEditRecordPageClassGenerator;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -31,9 +32,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -113,9 +112,9 @@ class AdminPanelProvider extends PanelProvider
             $component->disk('media')->preserveFilenames();
         });
 
-        if (Str::startsWith(Request::path(), 'admin')) {
+        Filament::serving(function (): void {
             Model::automaticallyEagerLoadRelationships();
             Model::setAllGlobalScopes([]);
-        }
+        });
     }
 }

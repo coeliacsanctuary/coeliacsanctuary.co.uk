@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Filament\Resources\MainSite\Recipes;
 
+use App\Filament\Resources\MainSite\Recipes\Pages\RecipeMetrics;
 use App\Filament\Resources\MainSite\Recipes\RecipeResource;
 use App\Filament\Resources\MainSite\Recipes\RelationManagers\CommentsRelationManager;
 use App\Models\Recipes\Recipe;
@@ -89,8 +90,8 @@ class RecipeResourceTest extends TestCase
     {
         $recipe = $this->create(Recipe::class);
 
-        $this->assertStringEndsWith(
-            "/admin/main-site/recipes/{$recipe->getRouteKey()}/metrics",
+        $this->assertSame(
+            RecipeMetrics::getUrl(['record' => $recipe]),
             RecipeResource::getUrl('metrics', ['record' => $recipe])
         );
     }

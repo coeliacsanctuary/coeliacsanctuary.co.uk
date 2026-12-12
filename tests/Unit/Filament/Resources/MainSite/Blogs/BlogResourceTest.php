@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Filament\Resources\MainSite\Blogs;
 
+use App\Filament\Resources\MainSite\Blogs\Pages\BlogMetrics;
 use App\Filament\Resources\MainSite\Blogs\BlogResource;
 use App\Filament\Resources\MainSite\Blogs\RelationManagers\CommentsRelationManager;
 use App\Models\Blogs\Blog;
@@ -86,8 +87,8 @@ class BlogResourceTest extends TestCase
     {
         $blog = $this->create(Blog::class);
 
-        $this->assertStringEndsWith(
-            "/admin/main-site/blogs/{$blog->getRouteKey()}/metrics",
+        $this->assertSame(
+            BlogMetrics::getUrl(['record' => $blog]),
             BlogResource::getUrl('metrics', ['record' => $blog])
         );
     }
