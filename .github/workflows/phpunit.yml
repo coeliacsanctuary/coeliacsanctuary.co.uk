@@ -14,6 +14,9 @@ defaults:
 jobs:
   phpunit:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
     services:
       mysql:
         image: mysql:8.0
@@ -65,4 +68,4 @@ jobs:
         run: mysql -h 127.0.0.1 -uroot -p"${{ secrets.MYSQL_TEST_PASS }}" -e "SET GLOBAL innodb_flush_log_at_trx_commit = 0; SET GLOBAL sync_binlog = 0;"
 
       - name: Run tests
-        run: composer run test
+        run: composer run test -- --shard=${{ matrix.shard }}/4 --shard-test-distribution=round-robin
