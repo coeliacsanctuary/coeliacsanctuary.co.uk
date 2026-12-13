@@ -55,6 +55,8 @@ class AppServiceProvider extends ServiceProvider
 
         Blade::directive('preloadImage', fn (): string => '<?php echo app(' . PreloadHeaderImageAction::class . '::class)->handle(); ?>');
 
+        Blade::anonymousComponentPath(resource_path('views/filament/forms/components/body'), 'body');
+
         Nightwatch::rejectCacheEvents(fn (CacheEvent $event): bool => ! str_contains($event->key, '.'));
 
         Nightwatch::rejectOutgoingRequests(fn (OutgoingRequest $request): bool => $request->url === '127.0.0.1');

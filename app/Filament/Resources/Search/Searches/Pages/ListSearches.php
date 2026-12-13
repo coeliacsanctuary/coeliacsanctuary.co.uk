@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Resources\Search\Searches\Pages;
+
+use App\Filament\Resources\Search\Searches\SearchResource;
+use App\Filament\Resources\Search\Searches\Widgets\TopSearchesWidget;
+use Filament\Resources\Pages\ListRecords;
+
+class ListSearches extends ListRecords
+{
+    protected static string $resource = SearchResource::class;
+
+    /** @return array<int, class-string> */
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            TopSearchesWidget::class,
+        ];
+    }
+}

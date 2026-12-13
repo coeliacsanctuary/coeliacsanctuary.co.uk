@@ -174,13 +174,13 @@ class Blog extends Model implements Collectable, HasComments, HasFaqs, HasMedia,
 
     public function toSearchableArray(): array
     {
-        return $this->transform([
+        return [
             'title' => $this->title,
             'description' => $this->description,
             'metas' => $this->meta_tags,
             'tags' => $this->tags->pluck('tag'),
-            'updated_at' => $this->updated_at,
-        ]);
+            'updated_at' => $this->updated_at->timestamp,
+        ];
     }
 
     public function shouldBeSearchable(): bool

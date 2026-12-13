@@ -39,6 +39,8 @@ class RelatedRecipesSearch extends Field
         /** @var array<int> $ids */
         $ids = json_decode($request[$requestAttribute] ?? '[]', true) ?? [];
 
-        $model->relatedRecipes()->sync($ids);
+        $model->relatedRecipes()->sync(
+            collect($ids)->mapWithKeys(fn (int $id, int $index): array => [$id => ['position' => $index]])->all()
+        );
     }
 }

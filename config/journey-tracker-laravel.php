@@ -10,7 +10,10 @@ return [
     'dont-track' => [
         'static/map/{latlng}',
         '/horizon/*',
+        '/cs-adm',
         '/cs-adm/*',
+        '/cs-adm-new',
+        '/cs-adm-new/*',
         'fallback',
         '/nova*',
         '/passkit/*',

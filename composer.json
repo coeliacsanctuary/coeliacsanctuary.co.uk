@@ -11,8 +11,11 @@
         "algolia/algoliasearch-client-php": "^4.51.0",
         "algolia/scout-extended": "^4.0",
         "aws/aws-sdk-php": "^3.402.5",
+        "cheesegrits/filament-google-maps": "v4.x-dev",
         "coeliacsanctuary/advanced-nova-media-library": "^1.4",
         "dompdf/dompdf": "^3.1.6",
+        "filament/filament": "^5.0",
+        "filament/spatie-laravel-media-library-plugin": "^5.0",
         "google/shopping-merchant-accounts": "^1.5.0",
         "google/shopping-merchant-products": "^1.9.0",
         "guzzlehttp/guzzle": "^7.16.1",
@@ -61,6 +64,7 @@
         "moneyphp/money": "^4.9.0",
         "nesbot/carbon": "^3.15.1",
         "outl1ne/nova-sortable": "^4.0.4",
+        "phiki/phiki": "^2.2",
         "saintsystems/nova-linkable-metrics": "^5.0.1",
         "skagarwal/google-places-api": "^3.2",
         "spatie/browsershot": "^5.4.2",
@@ -87,6 +91,8 @@
         "brianium/paratest": "^7.20.0",
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.24.1",
+        "filament/blueprint": "^2.2",
+        "filament/upgrade": "^5.0",
         "jpeters8889/phpunit-code-assertions": "^0.1.4",
         "larastan/larastan": "^3.13.2",
         "laravel/boost": "^2.10.4",
@@ -104,6 +110,11 @@
         "worksome/request-factories": "^3.5.1"
     },
     "repositories": [
+        {
+            "name": "filament",
+            "type": "composer",
+            "url": "https://packages.filamentphp.com/composer"
+        },
         {
             "type": "package",
             "package": {
@@ -142,6 +153,10 @@
         {
             "type": "composer",
             "url": "https://satis.spatie.be"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/jpeters8889/filament-google-maps"
         },
         {
             "url": "https://github.com/coeliacsanctuary/advanced-nova-media-library.git",
@@ -283,7 +298,8 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",

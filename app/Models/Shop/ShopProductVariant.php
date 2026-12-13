@@ -8,6 +8,9 @@ use App\Scopes\LiveScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property ShopProduct $product
+ */
 class ShopProductVariant extends Model
 {
     protected static function booted(): void

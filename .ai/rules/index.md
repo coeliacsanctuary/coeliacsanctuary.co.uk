@@ -11,6 +11,7 @@ Before planning or editing, find the row whose globs match the file's path and r
 | app/DataObjects/** | .ai/rules/data-objects.md |
 | app/Enums/** | .ai/rules/enums.md |
 | database/factories/** | .ai/rules/factories.md |
+| app/Filament/**, app/Providers/Filament/** | .ai/rules/filament.md |
 | app/Http/** | .ai/rules/http.md |
 | resources/js/** | .ai/rules/js.md |
 | database/migrations/** | .ai/rules/migrations.md |
