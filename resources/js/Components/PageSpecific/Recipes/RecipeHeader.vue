@@ -184,7 +184,7 @@ const jumpToRecipe = () => {
           <img
             :alt="recipe.header_image_alt_text ?? recipe.title"
             :src="recipe.square_image || recipe.image"
-            loading="lazy"
+            fetchpriority="high"
             class="aspect-square w-full object-cover"
           />
         </div>

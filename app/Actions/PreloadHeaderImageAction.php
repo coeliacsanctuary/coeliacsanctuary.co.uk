@@ -59,7 +59,7 @@ class PreloadHeaderImageAction
             }
 
             if ($recipe) {
-                return $recipe->main_image ?? $recipe->square_image;
+                return $recipe->square_image_as_webp ?? $recipe->main_image_as_webp;
             }
         }
 

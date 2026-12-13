@@ -57,7 +57,7 @@ class PreloadHeaderImageActionTest extends TestCase
     }
 
     #[Test]
-    public function itLoadsTheRecipeHeaderImageIfOnTheRecipeShowPage(): void
+    public function itLoadsTheRecipeMainImageAsWebpIfOnTheRecipeShowPageAndTheRecipeHasNoSquareImage(): void
     {
         $this->withRecipes(1);
 
@@ -67,7 +67,23 @@ class PreloadHeaderImageActionTest extends TestCase
 
         $preloadElement = app(PreloadHeaderImageAction::class)->handle();
 
-        $this->assertPreloadElementContainsImage($preloadElement, $recipe->main_image);
+        $this->assertPreloadElementContainsImage($preloadElement, $recipe->main_image_as_webp);
+    }
+
+    #[Test]
+    public function itLoadsTheRecipeSquareImageAsWebpIfOnTheRecipeShowPageAndTheRecipeHasASquareImage(): void
+    {
+        $this->withRecipes(1);
+
+        $recipe = Recipe::query()->first();
+
+        $recipe->addMedia(UploadedFile::fake()->image('square.jpg'))->toMediaCollection('square');
+
+        $this->createMockRequest(route('recipe.show', $recipe));
+
+        $preloadElement = app(PreloadHeaderImageAction::class)->handle();
+
+        $this->assertPreloadElementContainsImage($preloadElement, $recipe->refresh()->square_image_as_webp);
     }
 
     #[Test]
