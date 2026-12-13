@@ -42,9 +42,9 @@ jobs:
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
       - name: Setup Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: '22.18.x'
+          node-version: '24.24.x'
 
       - uses: actions/cache@v3
         id: npm-cache
