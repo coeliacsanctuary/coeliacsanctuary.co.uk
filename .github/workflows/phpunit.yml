@@ -54,11 +54,11 @@ jobs:
           key: composer-${{ hashFiles('composer.lock') }}
 
       - name: Composer Auth
-        if: steps.composer.outputs.cache-hit != 'true'
+        if: steps.composer-cache.outputs.cache-hit != 'true'
         run: echo '${{ secrets.COMPOSER_AUTH }}' > $GITHUB_WORKSPACE/auth.json
 
       - name: Install Composer
-        if: steps.composer.outputs.cache-hit != 'true'
+        if: steps.composer-cache.outputs.cache-hit != 'true'
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
       - name: Key
