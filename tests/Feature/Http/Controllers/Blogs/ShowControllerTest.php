@@ -85,6 +85,18 @@ class ShowControllerTest extends TestCase
     }
 
     #[Test]
+    public function itPassesTheHoneypotFieldsToThePage(): void
+    {
+        $this->visitBlog()
+            ->assertInertia(fn (Assert $page): Assert => $page
+                ->where('honeypot.enabled', true)
+                ->has('honeypot.nameFieldName')
+                ->where('honeypot.validFromFieldName', 'valid_from')
+                ->has('honeypot.encryptedValidFrom')
+                ->etc());
+    }
+
+    #[Test]
     public function itSetsTheMediavineBodyClass(): void
     {
         $this->visitBlog()

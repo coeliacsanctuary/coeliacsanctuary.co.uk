@@ -14,10 +14,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Inertia\Response;
+use Spatie\Honeypot\Honeypot;
 
 class ShowController
 {
-    public function __invoke(Recipe $recipe, Inertia $inertia, GetCommentsForItemAction $getCommentsForItemAction): Response
+    public function __invoke(Recipe $recipe, Inertia $inertia, GetCommentsForItemAction $getCommentsForItemAction, Honeypot $honeypot): Response
     {
         $previous = URL::previous(route('recipe.index'));
 
@@ -51,6 +52,7 @@ class ShowController
                 'recipe' => new RecipeShowResource($recipe),
                 'comments' => fn (): CommentCollection => $getCommentsForItemAction->handle($recipe),
                 'backLink' => $backLink,
+                'honeypot' => $honeypot,
             ]);
     }
 }

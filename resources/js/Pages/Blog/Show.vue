@@ -6,7 +6,7 @@ import Comments from '@/Components/PageSpecific/Shared/Comments.vue';
 import { onMounted, ref, Ref } from 'vue';
 import { BlogPage, RelatedBlogSimpleCard } from '@/types/BlogTypes';
 import { PaginatedResponse } from '@/types/GenericTypes';
-import { Comment } from '@/types/Types';
+import { Comment, Honeypot } from '@/types/Types';
 import RenderedString from '@/Components/RenderedString.vue';
 import { Page } from '@inertiajs/core';
 import { loadScript } from '@/helpers';
@@ -20,6 +20,7 @@ const props = defineProps<{
   blog: BlogPage;
   comments: PaginatedResponse<Comment>;
   relatedBlogs: RelatedBlogSimpleCard[];
+  honeypot: Honeypot;
 }>();
 
 const header = ref<HTMLElement>();
@@ -126,6 +127,7 @@ const handleCommentReset = () => {
         :id="blog.id"
         :comments="allComments"
         module="blog"
+        :honeypot="honeypot"
         :is-loading="isLoadingComments"
         :has-loaded-more="hasLoadedMoreComments"
         @load-more="loadMoreComments"

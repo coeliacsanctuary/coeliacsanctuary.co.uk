@@ -7,26 +7,58 @@ import FormInput from '@/Components/Forms/FormInput.vue';
 import FormTextarea from '@/Components/Forms/FormTextarea.vue';
 import CoeliacButton from '@/Components/CoeliacButton.vue';
 import { useForm } from 'laravel-precognition-vue-inertia';
-import { ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
+import { load, ReCaptchaInstance } from 'recaptcha-v3';
 import { CheckCircleIcon } from '@heroicons/vue/24/outline';
+import { Honeypot } from '@/types/Types';
 
 type ContactForm = {
   name: string;
   email: string;
   subject: string;
   message: string;
-};
+} & Record<string, string>;
+
+const props = defineProps<{
+  honeypot: Honeypot;
+  recaptchaEnabled: boolean;
+}>();
 
 const form = useForm<ContactForm>('post', '/contact', {
   name: '',
   email: '',
   subject: '',
   message: '',
+  [props.honeypot.nameFieldName]: '',
+  [props.honeypot.validFromFieldName]: props.honeypot.encryptedValidFrom,
+  'g-recaptcha-response': '',
+});
+
+let recaptcha: Promise<ReCaptchaInstance>;
+
+onMounted(() => {
+  if (!props.recaptchaEnabled) {
+    return;
+  }
+
+  recaptcha = load(import.meta.env.VITE_RECAPTCHA_SITE_KEY as string);
+
+  recaptcha.then((instance) => instance.showBadge());
+});
+
+onUnmounted(() => {
+  recaptcha?.then((instance) => instance.hideBadge());
 });
 
 const hasSubmittedForm = ref(false);
 
-const submitMessage = () => {
+const submitMessage = async () => {
+  if (props.recaptchaEnabled) {
+    const instance = await recaptcha;
+
+    form['g-recaptcha-response'] = await instance.execute('contact');
+  }
+
   form.submit({
     onSuccess: () => {
       hasSubmittedForm.value = true;
@@ -73,6 +105,24 @@ const submitMessage = () => {
           action="/contact"
           @submit.prevent="submitMessage()"
         >
+          <div
+            v-if="honeypot.enabled"
+            :name="`${honeypot.nameFieldName}_wrap`"
+            style="display: none"
+          >
+            <input
+              :id="honeypot.nameFieldName"
+              v-model="form[honeypot.nameFieldName]"
+              type="text"
+              :name="honeypot.nameFieldName"
+            />
+            <input
+              v-model="form[honeypot.validFromFieldName]"
+              type="text"
+              :name="honeypot.validFromFieldName"
+            />
+          </div>
+
           <FormInput
             v-model="form.name"
             label="Your name"
@@ -116,6 +166,12 @@ const submitMessage = () => {
             borders
             required
             @change="form.validate('message')"
+          />
+
+          <p
+            v-if="form.errors['g-recaptcha-response']"
+            class="m-0 text-center text-sm text-red"
+            v-text="form.errors['g-recaptcha-response']"
           />
 
           <div class="text-center">

@@ -7,11 +7,22 @@ namespace Tests\Feature\Http\Controllers\Contact;
 use PHPUnit\Framework\Attributes\Test;
 use App\Events\ContactFormSubmittedEvent;
 use Illuminate\Support\Facades\Event;
+use Lunaweb\RecaptchaV3\Facades\RecaptchaV3;
+use Spatie\Honeypot\EncryptedTime;
 use Tests\RequestFactories\ContactRequestFactory;
 use Tests\TestCase;
 
 class StoreControllerTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config()->set('coeliac.recaptcha_enabled', true);
+
+        RecaptchaV3::shouldReceive('verify')->andReturn(1.0)->byDefault();
+    }
+
     #[Test]
     public function itErrorsWithAnInvalidName(): void
     {
@@ -88,5 +99,110 @@ class StoreControllerTest extends TestCase
             ->post(route('contact.store'), ContactRequestFactory::new()->create())
             ->assertSessionHasNoErrors()
             ->assertRedirectToRoute('contact.index');
+    }
+
+    #[Test]
+    public function itDispatchesTheEventWhenTheHoneypotIsEmptyAndTheFormWasNotSubmittedTooQuickly(): void
+    {
+        Event::fake();
+
+        $this->post(route('contact.store'), [
+            ...ContactRequestFactory::new()->create(),
+            'my_name' => '',
+            'valid_from' => EncryptedTime::create(now()->subSecond()),
+        ])->assertSessionHasNoErrors();
+
+        Event::assertDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itDoesNotDispatchTheEventWhenTheHoneypotFieldIsFilledIn(): void
+    {
+        Event::fake();
+
+        $this->post(route('contact.store'), [
+            ...ContactRequestFactory::new()->create(),
+            'my_name' => 'spam',
+            'valid_from' => EncryptedTime::create(now()->subSecond()),
+        ])->assertOk();
+
+        Event::assertNotDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itDoesNotDispatchTheEventWhenTheFormIsSubmittedTooQuickly(): void
+    {
+        Event::fake();
+
+        $this->post(route('contact.store'), [
+            ...ContactRequestFactory::new()->create(),
+            'my_name' => '',
+            'valid_from' => EncryptedTime::create(now()->addSecond()),
+        ])->assertOk();
+
+        Event::assertNotDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itErrorsWithoutARecaptchaToken(): void
+    {
+        Event::fake();
+
+        $this->post(route('contact.store'), ContactRequestFactory::new(['g-recaptcha-response' => null])->create())
+            ->assertSessionHasErrors('g-recaptcha-response');
+
+        Event::assertNotDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itErrorsWhenTheRecaptchaScoreIsTooLow(): void
+    {
+        Event::fake();
+
+        RecaptchaV3::shouldReceive('verify')->once()->andReturn(0.3);
+
+        $this->post(route('contact.store'), ContactRequestFactory::new()->create())
+            ->assertSessionHasErrors('g-recaptcha-response');
+
+        Event::assertNotDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itErrorsWhenTheRecaptchaTokenCannotBeVerified(): void
+    {
+        Event::fake();
+
+        RecaptchaV3::shouldReceive('verify')->once()->andReturn(false);
+
+        $this->post(route('contact.store'), ContactRequestFactory::new()->create())
+            ->assertSessionHasErrors('g-recaptcha-response');
+
+        Event::assertNotDispatched(ContactFormSubmittedEvent::class);
+    }
+
+    #[Test]
+    public function itVerifiesTheRecaptchaTokenAgainstTheContactAction(): void
+    {
+        Event::fake();
+
+        RecaptchaV3::shouldReceive('verify')->once()->with('foo', 'contact')->andReturn(1.0);
+
+        $this->post(route('contact.store'), ContactRequestFactory::new(['g-recaptcha-response' => 'foo'])->create())
+            ->assertSessionHasNoErrors();
+    }
+
+    #[Test]
+    public function itDoesNotNeedARecaptchaTokenWhenRecaptchaIsDisabled(): void
+    {
+        config()->set('coeliac.recaptcha_enabled', false);
+
+        Event::fake();
+
+        RecaptchaV3::shouldReceive('verify')->never();
+
+        $this->post(route('contact.store'), ContactRequestFactory::new(['g-recaptcha-response' => null])->create())
+            ->assertSessionHasNoErrors();
+
+        Event::assertDispatched(ContactFormSubmittedEvent::class);
     }
 }

@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\Test;
 use App\Models\Blogs\Blog;
 use App\Models\Comments\Comment;
 use Illuminate\Testing\TestResponse;
+use Spatie\Honeypot\EncryptedTime;
 use Tests\RequestFactories\CommentRequestFactory;
 use Tests\TestCase;
 
@@ -142,5 +143,38 @@ class GetControllerTest extends TestCase
     public function itRedirectsBack(): void
     {
         $this->createComment()->assertRedirect();
+    }
+
+    #[Test]
+    public function itCreatesTheCommentWhenTheHoneypotIsEmptyAndTheFormWasNotSubmittedTooQuickly(): void
+    {
+        $this->createComment([
+            'my_name' => '',
+            'valid_from' => EncryptedTime::create(now()->subSecond()),
+        ])->assertSessionDoesntHaveErrors();
+
+        $this->assertDatabaseCount(Comment::class, 1);
+    }
+
+    #[Test]
+    public function itDoesNotCreateTheCommentWhenTheHoneypotFieldIsFilledIn(): void
+    {
+        $this->createComment([
+            'my_name' => 'spam',
+            'valid_from' => EncryptedTime::create(now()->subSecond()),
+        ])->assertOk();
+
+        $this->assertDatabaseEmpty(Comment::class);
+    }
+
+    #[Test]
+    public function itDoesNotCreateTheCommentWhenTheFormIsSubmittedTooQuickly(): void
+    {
+        $this->createComment([
+            'my_name' => '',
+            'valid_from' => EncryptedTime::create(now()->addSecond()),
+        ])->assertOk();
+
+        $this->assertDatabaseEmpty(Comment::class);
     }
 }

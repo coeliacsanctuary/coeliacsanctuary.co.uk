@@ -24,6 +24,7 @@ use App\Http\Controllers\WorkWithUs\IndexController as WorkWithUsIndexController
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 $root = Str::after(config()->string('app.url'), 'www.');
 
@@ -39,11 +40,13 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::get('about', AboutIndexController::class)->name('about');
 
-Route::post('comments', GetController::class)->name('comments.create');
+Route::post('comments', GetController::class)
+    ->middleware(ProtectAgainstSpam::class)
+    ->name('comments.create');
 
 Route::get('contact', ContactIndexController::class)->name('contact.index');
 Route::post('contact', ContactStoreController::class)
-    ->middleware(HandlePrecognitiveRequests::class)
+    ->middleware([HandlePrecognitiveRequests::class, ProtectAgainstSpam::class])
     ->name('contact.store');
 
 Route::get('cookie-policy', CookiePolicyIndexController::class)->name('cookie-policy');

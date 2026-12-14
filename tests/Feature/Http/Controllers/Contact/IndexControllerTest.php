@@ -26,4 +26,29 @@ class IndexControllerTest extends TestCase
 
         $this->get(route('contact.index'));
     }
+
+    #[Test]
+    public function itPassesTheHoneypotFieldsToThePage(): void
+    {
+        $this->get(route('contact.index'))
+            ->assertInertia(fn (Assert $page): Assert => $page
+                ->where('honeypot.enabled', true)
+                ->has('honeypot.nameFieldName')
+                ->where('honeypot.validFromFieldName', 'valid_from')
+                ->has('honeypot.encryptedValidFrom'));
+    }
+
+    #[Test]
+    public function itTellsThePageWhetherRecaptchaIsEnabled(): void
+    {
+        config()->set('coeliac.recaptcha_enabled', true);
+
+        $this->get(route('contact.index'))
+            ->assertInertia(fn (Assert $page): Assert => $page->where('recaptchaEnabled', true));
+
+        config()->set('coeliac.recaptcha_enabled', false);
+
+        $this->get(route('contact.index'))
+            ->assertInertia(fn (Assert $page): Assert => $page->where('recaptchaEnabled', false));
+    }
 }
