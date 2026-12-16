@@ -124,7 +124,7 @@ class NationwideBranchImport extends Page implements HasTable
 
         $csv = $importer->toCollection($data['csv']);
 
-        $this->items = $importer->collection($csv->first())
+        $this->items = $importer->collection($csv->firstOrFail())
             ->values()
             ->mapWithKeys(fn ($item, int $index): array => [$index + 1 => $item->toArray()])
             ->all();

@@ -22,7 +22,7 @@ class WteNationwideImport implements Import, WithHeadingRow
     use Importable;
 
     /**
-     * @param  Collection<int, Collection<string, mixed>>  $collection
+     * @param  Collection<int, Collection<array-key, mixed>>  $collection
      * @return Collection<int, Collection<int|string, mixed>>
      */
     public function collection(Collection $collection): Collection

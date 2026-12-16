@@ -121,9 +121,17 @@ class HundredPercentGlutenFreeMagicRouteContentAgent extends MagicRouteAgent imp
 
     protected function countySchema(JsonSchema $schema): iterable
     {
-        return $this->eateriesGroupedByTown()->mapWithKeys(fn (Collection $eateries): array => [
-            $eateries->first()?->town?->slug => $schema->string()->required(),
-        ]);
+        return $this->eateriesGroupedByTown()->mapWithKeys(function (Collection $eateries) use ($schema): array {
+            /** @var Eatery $eatery */
+            $eatery = $eateries->first();
+
+            /** @var EateryTown $town */
+            $town = $eatery->town;
+
+            return [
+                $town->slug => $schema->string()->required(),
+            ];
+        });
     }
 
     protected function townSchema(JsonSchema $schema): iterable

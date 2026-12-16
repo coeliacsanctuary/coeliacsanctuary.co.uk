@@ -26,9 +26,9 @@
                 @endif
             >
                 <span
-                    @if ($resend && $overrides->get($item->id, 0) > 0 && $overrides->get($item->id, 0) < $item->quantity) style="
-                        text-decoration: line-through;
-                    " @endif
+                    @if ($resend && $overrides->get($item->id, 0) > 0 && $overrides->get($item->id, 0) < $item->quantity)
+                        style="text-decoration: line-through"
+                    @endif
                 >
                     {{ $item->quantity }}X
                 </span>
@@ -49,9 +49,9 @@
         <mj-text
             align="right"
             @if ($resend && $overrides->get($item->id, null) === 0) style="text-decoration: line-through" @endif
-            @if ($resend && $overrides->get($item->id, 0) > 0 && $overrides->get($item->id, 0) < $item->quantity) style="
-                text-decoration: line-through;
-            " @endif
+            @if ($resend && $overrides->get($item->id, 0) > 0 && $overrides->get($item->id, 0) < $item->quantity)
+                style="text-decoration: line-through"
+            @endif
         >
             {{ Helpers::formatMoney(Money::GBP($item->product_price * $item->quantity)) }}
         </mj-text>
