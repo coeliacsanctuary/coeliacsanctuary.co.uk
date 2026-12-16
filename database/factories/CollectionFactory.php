@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Collections\Collection;
 use Carbon\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Collections\Collection>
  */
 class CollectionFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = Collection::class;
 
     public function definition()

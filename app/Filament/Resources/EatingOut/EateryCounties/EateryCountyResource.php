@@ -19,19 +19,20 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryCountyResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EateryCounty::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'county';
 
-    #[\Override]
+    #[Override]
     protected static ?string $navigationLabel = 'Counties';
 
     public static function form(Schema $schema): Schema

@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Redirect;
 use Illuminate\Http\Response;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Redirect>
  */
 class RedirectFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = Redirect::class;
 
     public function definition(): array

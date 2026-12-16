@@ -11,10 +11,11 @@ use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Actions\ActionResponse;
 use Laravel\Nova\Fields\ActionFields;
+use Override;
 
 class PushDigitalCardToWalletPasses extends Action
 {
-    #[\Override]
+    #[Override]
     public $name = 'Push content to wallet passes';
 
     /**

@@ -18,6 +18,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopDiscountCode> */
 /**
@@ -28,13 +29,13 @@ class DiscountCode extends Resource
     /** @var class-string<ShopDiscountCode> */
     public static string $model = ShopDiscountCode::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
-    #[\Override]
+    #[Override]
     public static $title = 'name';
 
-    #[\Override]
+    #[Override]
     public static $search = ['id', 'name', 'code'];
 
     public function fields(NovaRequest $request)

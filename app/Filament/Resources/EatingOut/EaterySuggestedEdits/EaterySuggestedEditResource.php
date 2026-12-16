@@ -11,13 +11,14 @@ use App\Models\EatingOut\EaterySuggestedEdit;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EaterySuggestedEditResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EaterySuggestedEdit::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
 
     public static function table(Table $table): Table

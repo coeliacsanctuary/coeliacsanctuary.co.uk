@@ -9,10 +9,11 @@ use App\Filament\Resources\Shop\OrderReviews\Widgets\LowRatingsStat;
 use App\Filament\Resources\Shop\OrderReviews\Widgets\OrderReviewsStat;
 use App\Filament\Resources\Shop\OrderReviews\Widgets\ReviewResponseRateStat;
 use Filament\Resources\Pages\ListRecords;
+use Override;
 
 class ListOrderReviews extends ListRecords
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = OrderReviewResource::class;
 
     /** @return array<int, class-string> */

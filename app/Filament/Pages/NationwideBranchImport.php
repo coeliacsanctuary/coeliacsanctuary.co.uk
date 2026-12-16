@@ -25,6 +25,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Override;
 
 /**
  * @property-read Schema $form
@@ -33,10 +34,10 @@ class NationwideBranchImport extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUpTray;
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Nationwide Branch Import';
 
     public string $step = 'upload';

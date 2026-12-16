@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\EatingOut\EateryTown;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryTown>
  */
 class EateryTownFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = EateryTown::class;
 
     public function definition()

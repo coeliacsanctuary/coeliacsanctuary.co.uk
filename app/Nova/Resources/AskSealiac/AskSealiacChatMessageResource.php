@@ -14,15 +14,16 @@ use Laravel\Nova\Fields\Code;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class AskSealiacChatMessageResource extends Resource
 {
     public static $model = AskSealiacChatMessage::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'id';
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'preview';
 
     public function fields(Request $request): array

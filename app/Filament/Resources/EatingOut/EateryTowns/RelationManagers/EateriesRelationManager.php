@@ -9,13 +9,14 @@ use Filament\Actions\CreateAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class EateriesRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'eateries';
 
-    #[\Override]
+    #[Override]
     protected static ?string $relatedResource = EateryResource::class;
 
     public function table(Table $table): Table

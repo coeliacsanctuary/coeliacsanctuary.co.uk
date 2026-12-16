@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\GooglePlacesDetailsCache;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\GooglePlacesDetailsCache>
  */
 class GooglePlacesDetailsCacheFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = GooglePlacesDetailsCache::class;
 
     public function definition(): array

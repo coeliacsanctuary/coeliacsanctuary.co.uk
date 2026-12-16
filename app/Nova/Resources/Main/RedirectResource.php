@@ -12,15 +12,16 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
+use Override;
 
 class RedirectResource extends Resource
 {
     public static $model = Redirect::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'id';
 
-    #[\Override]
+    #[Override]
     public static $search = [
         'id', 'from', 'to',
     ];

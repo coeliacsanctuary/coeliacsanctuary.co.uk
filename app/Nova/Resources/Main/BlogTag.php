@@ -9,6 +9,7 @@ use App\Nova\Resource;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<BlogTagModel> */
 /**
@@ -18,10 +19,10 @@ class BlogTag extends Resource
 {
     public static string $model = BlogTagModel::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'novaTitle';
 
-    #[\Override]
+    #[Override]
     public static $search = ['tag'];
 
     public function fields(NovaRequest $request)

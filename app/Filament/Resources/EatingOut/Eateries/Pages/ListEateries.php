@@ -9,10 +9,11 @@ use App\Filament\Resources\EatingOut\Eateries\EateryResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
+use Override;
 
 class ListEateries extends ListRecords
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryResource::class;
 
     public function getTabs(): array

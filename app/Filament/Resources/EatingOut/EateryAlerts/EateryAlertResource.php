@@ -11,13 +11,14 @@ use App\Models\EatingOut\EateryAlert;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryAlertResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EateryAlert::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBellAlert;
 
     public static function table(Table $table): Table

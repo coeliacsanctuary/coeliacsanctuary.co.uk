@@ -7,10 +7,11 @@ namespace App\ResourceCollections\Blogs;
 use App\Resources\Blogs\BlogApiResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Override;
 
 class BlogApiCollection extends ResourceCollection
 {
-    #[\Override]
+    #[Override]
     public $collects = BlogApiResource::class;
 
     /** @return array{data: mixed} */

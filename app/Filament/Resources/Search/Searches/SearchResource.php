@@ -15,19 +15,20 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class SearchResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = Search::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Search Term';
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'term';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMagnifyingGlass;
 
     public static function canCreate(): bool

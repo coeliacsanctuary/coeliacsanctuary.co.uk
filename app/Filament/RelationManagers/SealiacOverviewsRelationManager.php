@@ -6,16 +6,17 @@ namespace App\Filament\RelationManagers;
 
 use App\Filament\Resources\MainSite\SealiacOverviews\SealiacOverviewResource;
 use Filament\Resources\RelationManagers\RelationManager;
+use Override;
 
 class SealiacOverviewsRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'sealiacOverviews';
 
-    #[\Override]
+    #[Override]
     protected static ?string $relatedResource = SealiacOverviewResource::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Sealiac Overviews';
 
     public function isReadOnly(): bool

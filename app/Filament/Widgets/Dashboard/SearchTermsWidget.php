@@ -11,6 +11,7 @@ use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Collection;
+use Override;
 
 abstract class SearchTermsWidget extends Widget implements HasSchemas
 {
@@ -20,10 +21,10 @@ abstract class SearchTermsWidget extends Widget implements HasSchemas
     /** @var array<string, mixed>|null */
     public ?array $filters = [];
 
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.widgets.dashboard.search-terms';
 
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = ['default' => 1, 'lg' => 2];
 
     protected string $defaultDateRange = 'last7';

@@ -12,22 +12,23 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
+use Override;
 
 class ProductSalesChart extends ChartWidget
 {
     #[Locked]
     public ?Model $record = null;
 
-    #[\Override]
+    #[Override]
     public ?string $filter = '7';
 
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Sales';
 
-    #[\Override]
+    #[Override]
     protected ?string $maxHeight = '300px';
 
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     protected function getType(): string

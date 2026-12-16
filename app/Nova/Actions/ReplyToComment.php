@@ -12,16 +12,17 @@ use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class ReplyToComment extends Action
 {
-    #[\Override]
+    #[Override]
     public $name = 'Reply & Approve';
 
-    #[\Override]
+    #[Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

@@ -27,15 +27,16 @@ use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 class DigitalCardResource extends Resource
 {
     public static $model = ShopDigitalCard::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'title';
 
-    #[\Override]
+    #[Override]
     public static $search = [
         'id', 'title', 'language', 'native_language',
     ];

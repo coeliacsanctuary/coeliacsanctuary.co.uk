@@ -23,10 +23,11 @@ use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Livewire\Attributes\Url;
+use Override;
 
 class CreateEatery extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryResource::class;
 
     #[Url]

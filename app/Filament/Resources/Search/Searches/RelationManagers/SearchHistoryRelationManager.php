@@ -10,13 +10,14 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Arr;
 use Spatie\Geocoder\Facades\Geocoder;
+use Override;
 
 class SearchHistoryRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'history';
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Search History';
 
     public function table(Table $table): Table

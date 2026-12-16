@@ -8,13 +8,14 @@ use App\Enums\Shop\DigitalCardType;
 use App\Models\Shop\ShopDigitalCard;
 use App\Models\Shop\ShopProduct;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopDigitalCard>
  */
 class ShopDigitalCardFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopDigitalCard::class;
 
     public function definition()

@@ -10,6 +10,7 @@ use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<ShopPostageCountry> */
 class PostageCountry extends Resource
@@ -19,7 +20,7 @@ class PostageCountry extends Resource
 
     protected $perPage = 50;
 
-    #[\Override]
+    #[Override]
     public static $title = 'country';
 
     public function fields(NovaRequest $request)

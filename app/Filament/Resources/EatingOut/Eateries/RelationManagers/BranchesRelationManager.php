@@ -14,16 +14,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class BranchesRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'nationwideBranches';
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Branches';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'branch';
 
     public function table(Table $table): Table

@@ -7,10 +7,11 @@ namespace App\Filament\Resources\EatingOut\EateryAreas\Pages;
 use App\Filament\Resources\EatingOut\EateryAreas\EateryAreaResource;
 use Filament\Resources\Pages\CreateRecord;
 use Livewire\Attributes\Url;
+use Override;
 
 class CreateEateryArea extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryAreaResource::class;
 
     #[Url]

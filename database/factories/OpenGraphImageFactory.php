@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Contracts\Comments\HasComments;
 use App\Models\OpenGraphImage;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\OpenGraphImage>
  */
 class OpenGraphImageFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = OpenGraphImage::class;
 
     public function definition()

@@ -26,6 +26,7 @@ use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 /** @extends resource<Eatery> */
 /**
@@ -36,10 +37,10 @@ class NationwideEateries extends Resource
     /** @var class-string<Eatery> */
     public static string $model = Eatery::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'name';
 
-    #[\Override]
+    #[Override]
     public static $search = ['id', 'name'];
 
     public function authorizedToView(Request $request): bool
@@ -47,7 +48,7 @@ class NationwideEateries extends Resource
         return true;
     }
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public function fields(NovaRequest $request)

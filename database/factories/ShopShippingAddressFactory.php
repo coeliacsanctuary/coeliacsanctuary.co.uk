@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopCustomer;
 use App\Models\Shop\ShopShippingAddress;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopShippingAddress>
  */
 class ShopShippingAddressFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopShippingAddress::class;
 
     public function definition()

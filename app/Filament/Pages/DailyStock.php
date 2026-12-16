@@ -11,13 +11,14 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Override;
 
 class DailyStock extends Page
 {
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Daily Stock';
 
     /** @var array<string, array<int, array{title: string, quantity: int}>> */

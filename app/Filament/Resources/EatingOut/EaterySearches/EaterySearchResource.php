@@ -11,16 +11,17 @@ use App\Models\EatingOut\EaterySearchTerm;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EaterySearchResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EaterySearchTerm::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Eatery Search';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMagnifyingGlass;
 
     public static function canCreate(): bool

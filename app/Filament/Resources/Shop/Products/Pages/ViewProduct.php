@@ -9,10 +9,11 @@ use App\Filament\Resources\Shop\Products\Widgets\ProductSalesChart;
 use App\Filament\Resources\Shop\Products\Widgets\ProductSalesStats;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
+use Override;
 
 class ViewProduct extends ViewRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = ProductResource::class;
 
     protected function getHeaderActions(): array

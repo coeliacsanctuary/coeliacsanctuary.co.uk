@@ -19,22 +19,23 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Override;
 
 class SearchTermsRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'travelCardSearchTerms';
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Search Terms';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'search term';
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'term';
 
-    #[\Override]
+    #[Override]
     protected static ?string $inverseRelationship = 'products';
 
     public function isReadOnly(): bool

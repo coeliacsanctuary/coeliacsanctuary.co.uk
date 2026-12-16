@@ -15,6 +15,7 @@ use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<RecipeAllergen> */
 /**
@@ -24,7 +25,7 @@ class CommentReply extends Resource
 {
     public static string $model = \App\Models\Comments\CommentReply::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

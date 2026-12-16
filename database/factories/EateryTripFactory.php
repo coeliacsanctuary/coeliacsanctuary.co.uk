@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Enums\EatingOut\TripSummaryStatus;
 use App\Models\EatingOut\EateryTrip;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryTrip>
  */
 class EateryTripFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = EateryTrip::class;
 
     public function definition(): array

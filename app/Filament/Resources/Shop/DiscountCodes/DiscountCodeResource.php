@@ -19,19 +19,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class DiscountCodeResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = ShopDiscountCode::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Discount Code';
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'name';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptPercent;
 
     public static function form(Schema $schema): Schema

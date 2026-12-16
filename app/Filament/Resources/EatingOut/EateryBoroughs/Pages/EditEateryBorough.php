@@ -6,9 +6,10 @@ namespace App\Filament\Resources\EatingOut\EateryBoroughs\Pages;
 
 use App\Filament\Resources\EatingOut\EateryBoroughs\EateryBoroughResource;
 use App\Filament\Resources\Pages\BaseEditRecord;
+use Override;
 
 class EditEateryBorough extends BaseEditRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryBoroughResource::class;
 }

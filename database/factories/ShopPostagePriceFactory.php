@@ -7,13 +7,14 @@ namespace Database\Factories;
 use App\Enums\Shop\PostageArea;
 use App\Enums\Shop\ShippingMethod;
 use App\Models\Shop\ShopPostagePrice;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopPostagePrice>
  */
 class ShopPostagePriceFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopPostagePrice::class;
 
     public function definition()

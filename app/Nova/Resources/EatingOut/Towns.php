@@ -18,6 +18,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Slug;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<EateryCounty> */
 /**
@@ -28,13 +29,13 @@ class Towns extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryTown::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'town';
 
-    #[\Override]
+    #[Override]
     public static $search = ['town'];
 
-    #[\Override]
+    #[Override]
     public static $perPageViaRelationship = 25;
 
     public function fields(NovaRequest $request)

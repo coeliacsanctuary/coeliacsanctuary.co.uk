@@ -18,16 +18,17 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<EateryTrip> */
 class EateryTrips extends Resource
 {
     public static $model = EateryTrip::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'key';
 
-    #[\Override]
+    #[Override]
     public static $search = ['key'];
 
     public static function label(): string

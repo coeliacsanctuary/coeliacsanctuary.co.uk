@@ -13,10 +13,11 @@ use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Override;
 
 class Body extends Textarea
 {
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.forms.components.body';
 
     protected bool $hasToolbar = true;

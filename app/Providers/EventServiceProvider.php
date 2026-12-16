@@ -20,10 +20,11 @@ use App\Listeners\Shop\SyncProductsToGoogleMerchantOnOrderPaid;
 use App\Listeners\Shop\SyncStripeData;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Mail\Events\MessageSending;
+use Override;
 
 class EventServiceProvider extends ServiceProvider
 {
-    #[\Override]
+    #[Override]
     protected $listen = [
         OrderPaidEvent::class => [
             SendOrderConfirmationMails::class,

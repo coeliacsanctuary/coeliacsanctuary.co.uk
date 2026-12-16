@@ -12,13 +12,14 @@ use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
+use Override;
 
 class OtherAnswersWidget extends TableWidget
 {
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
-    #[\Override]
+    #[Override]
     protected static ?string $heading = 'Other answers';
 
     public function table(Table $table): Table

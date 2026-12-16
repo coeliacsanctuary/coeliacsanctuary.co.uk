@@ -18,11 +18,12 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Override;
 
 /** @property-read Schema $aiScoringForm */
 class ViewSearch extends ViewRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = SearchResource::class;
 
     /** @var array<string, mixed>|null */

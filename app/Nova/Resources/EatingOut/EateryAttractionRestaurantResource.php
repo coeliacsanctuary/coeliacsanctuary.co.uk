@@ -10,15 +10,16 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
+use Override;
 
 class EateryAttractionRestaurantResource extends Resource
 {
     public static $model = EateryAttractionRestaurant::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'id';
 
-    #[\Override]
+    #[Override]
     public static $search = [
         'id', 'restaurant_name', 'info',
     ];

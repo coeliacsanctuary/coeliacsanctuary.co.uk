@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Filament\Widgets\Dashboard;
 
 use App\Models\EatingOut\EateryReview;
+use Override;
 
 class EateryReviewsChart extends DashboardChart
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Eatery Reviews';
 
     protected function getType(): string

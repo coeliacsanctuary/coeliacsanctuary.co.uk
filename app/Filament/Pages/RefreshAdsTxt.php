@@ -11,13 +11,14 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Override;
 
 class RefreshAdsTxt extends Page
 {
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrench;
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Refresh ads.txt';
 
     public function content(Schema $schema): Schema

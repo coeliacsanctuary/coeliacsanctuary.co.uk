@@ -6,9 +6,10 @@ namespace App\Filament\Resources\Shop\MassDiscounts\Pages;
 
 use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
 use Filament\Resources\Pages\CreateRecord;
+use Override;
 
 class CreateMassDiscount extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = MassDiscountResource::class;
 }

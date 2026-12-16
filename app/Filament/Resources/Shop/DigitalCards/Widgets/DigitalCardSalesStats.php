@@ -10,16 +10,17 @@ use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Locked;
+use Override;
 
 class DigitalCardSalesStats extends StatsOverviewWidget
 {
     #[Locked]
     public ?Model $record = null;
 
-    #[\Override]
+    #[Override]
     protected ?string $pollingInterval = null;
 
-    #[\Override]
+    #[Override]
     protected int|array|null $columns = 2;
 
     /** @return array<Stat> */

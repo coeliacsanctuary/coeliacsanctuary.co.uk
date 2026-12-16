@@ -9,10 +9,11 @@ use App\Models\Shop\ShopCategory;
 use App\Models\Shop\ShopProduct;
 use Filament\Resources\Pages\CreateRecord;
 use Livewire\Attributes\Url;
+use Override;
 
 class CreateProduct extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = ProductResource::class;
 
     #[Url]

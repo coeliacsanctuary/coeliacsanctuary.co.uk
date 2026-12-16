@@ -21,6 +21,7 @@ use Laravel\Nova\Fields\MorphTo;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<RecipeAllergen> */
 /**
@@ -30,7 +31,7 @@ class Comments extends Resource
 {
     public static string $model = Comment::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

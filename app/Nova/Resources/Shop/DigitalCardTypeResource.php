@@ -15,15 +15,16 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Slug;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class DigitalCardTypeResource extends Resource
 {
     public static $model = ShopDigitalCardType::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'title';
 
-    #[\Override]
+    #[Override]
     public static $search = [
         'id', 'title',
     ];

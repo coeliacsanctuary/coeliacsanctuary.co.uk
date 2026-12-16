@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\MainSite\Recipes\Widgets;
 
+use Override;
+
 class CollectionCardViewsChart extends RecipeMetricChart
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Collection Card Views';
 
     protected function column(): string

@@ -13,22 +13,23 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryAiDescriptionResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EateryAiDescription::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $slug = 'ai-eatery-descriptions';
 
-    #[\Override]
+    #[Override]
     protected static ?string $navigationLabel = 'AI Eatery Descriptions';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'AI eatery description';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
     public static function form(Schema $schema): Schema

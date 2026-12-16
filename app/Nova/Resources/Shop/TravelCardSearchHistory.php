@@ -13,13 +13,14 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class TravelCardSearchHistory extends Resource
 {
     /** @var class-string<TravelCardSearchTermHistory> */
     public static string $model = TravelCardSearchTermHistory::class;
 
-    #[\Override]
+    #[Override]
     public static $search = ['term'];
 
     public function authorizedToView(Request $request): bool

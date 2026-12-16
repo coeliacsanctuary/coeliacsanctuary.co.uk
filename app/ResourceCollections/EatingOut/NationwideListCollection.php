@@ -6,9 +6,10 @@ namespace App\ResourceCollections\EatingOut;
 
 use App\Resources\EatingOut\NationwideListResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Override;
 
 class NationwideListCollection extends ResourceCollection
 {
-    #[\Override]
+    #[Override]
     public $collects = NationwideListResource::class;
 }

@@ -7,13 +7,14 @@ namespace App\Filament\Widgets\Dashboard;
 use App\Models\Shop\TravelCardSearchTermHistory;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Collection;
+use Override;
 
 class TravelCardSearchTermsWidget extends Widget
 {
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.widgets.dashboard.search-terms';
 
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = ['default' => 1, 'lg' => 2];
 
     /** @return array{heading: string, description: string, terms: Collection<int, object{term: string, searches: int}>, filterable: bool} */

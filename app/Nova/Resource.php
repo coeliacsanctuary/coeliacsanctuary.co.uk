@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Laravel\Nova\Fields\Field;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Resource as NovaResource;
+use Override;
 
 /**
  * @template TModel of Model
@@ -24,7 +25,7 @@ abstract class Resource extends NovaResource
     /** @var Collection<int, Field> | null */
     protected static ?Collection $deferrableFields = null;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'edit';
 
     protected static array $createdRelations = [];

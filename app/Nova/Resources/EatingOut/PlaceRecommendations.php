@@ -31,6 +31,7 @@ use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
 use ZiffMedia\NovaSelectPlus\SelectPlus;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -39,10 +40,10 @@ class PlaceRecommendations extends Resource
 {
     public static $model = EateryRecommendation::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'preview';
 
-    #[\Override]
+    #[Override]
     public static $search = ['place_name', 'place_location', 'place_details'];
 
     public function authorizedToView(Request $request): bool

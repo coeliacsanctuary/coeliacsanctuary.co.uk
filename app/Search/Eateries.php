@@ -9,17 +9,18 @@ use Algolia\ScoutExtended\Searchable\Aggregator;
 use App\Contracts\Search\IsSearchable;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
+use Override;
 
 class Eateries extends Aggregator implements IsSearchable
 {
     /** @var Eatery|NationwideBranch */
-    #[\Override]
+    #[Override]
     protected $model;
 
     /**
      * @var string[]
      */
-    #[\Override]
+    #[Override]
     protected $models = [
         Eatery::class,
         NationwideBranch::class,

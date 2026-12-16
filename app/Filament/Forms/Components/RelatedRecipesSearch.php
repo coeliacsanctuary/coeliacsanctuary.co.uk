@@ -9,10 +9,11 @@ use Filament\Forms\Components\Field;
 use Filament\Support\Components\Attributes\ExposedLivewireMethod;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Renderless;
+use Override;
 
 class RelatedRecipesSearch extends Field
 {
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.forms.components.related-recipes-search';
 
     protected function setUp(): void

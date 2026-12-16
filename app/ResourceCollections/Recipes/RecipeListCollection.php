@@ -6,9 +6,10 @@ namespace App\ResourceCollections\Recipes;
 
 use App\Resources\Recipes\RecipeDetailCardViewResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Override;
 
 class RecipeListCollection extends ResourceCollection
 {
-    #[\Override]
+    #[Override]
     public $collects = RecipeDetailCardViewResource::class;
 }

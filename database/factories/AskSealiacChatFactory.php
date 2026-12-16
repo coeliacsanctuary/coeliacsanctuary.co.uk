@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\AskSealiacChat;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\AskSealiacChat>
  */
 class AskSealiacChatFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = AskSealiacChat::class;
 
     public function definition(): array

@@ -11,12 +11,13 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class EaterySearchHistory extends Resource
 {
     public static $model = EaterySearch::class;
 
-    #[\Override]
+    #[Override]
     public static $perPageViaRelationship = 10;
 
     public function authorizedToView(Request $request): bool

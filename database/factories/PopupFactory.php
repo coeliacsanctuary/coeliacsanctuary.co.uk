@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Popup;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Popup>
  */
 class PopupFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = Popup::class;
 
     public function definition(): array

@@ -22,10 +22,11 @@ use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Override;
 
 class CollectionItemsRepeater extends Repeater
 {
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.forms.components.collection-items-repeater';
 
     protected function setUp(): void

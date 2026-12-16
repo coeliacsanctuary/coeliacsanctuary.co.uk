@@ -11,13 +11,14 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class OrdersRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'orders';
 
-    #[\Override]
+    #[Override]
     protected static ?string $relatedResource = OrderResource::class;
 
     /** @param ShopSource $ownerRecord */

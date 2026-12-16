@@ -14,10 +14,11 @@ use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class CollectionGroupItem extends Repeatable
 {
-    #[\Override]
+    #[Override]
     public static $model = \App\Models\Collections\CollectionGroupItem::class;
 
     /**

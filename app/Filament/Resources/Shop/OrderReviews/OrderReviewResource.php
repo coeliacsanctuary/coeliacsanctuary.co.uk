@@ -11,16 +11,17 @@ use App\Models\Shop\ShopOrderReview;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class OrderReviewResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = ShopOrderReview::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Order Review';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
     public static function canCreate(): bool

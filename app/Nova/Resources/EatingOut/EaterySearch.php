@@ -14,18 +14,19 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class EaterySearch extends Resource
 {
     public static $model = EaterySearchTerm::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'term';
 
-    #[\Override]
+    #[Override]
     public static $search = ['term'];
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

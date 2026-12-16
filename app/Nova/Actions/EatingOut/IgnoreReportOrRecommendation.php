@@ -11,16 +11,17 @@ use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class IgnoreReportOrRecommendation extends Action
 {
-    #[\Override]
+    #[Override]
     public $name = 'Ignore';
 
-    #[\Override]
+    #[Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

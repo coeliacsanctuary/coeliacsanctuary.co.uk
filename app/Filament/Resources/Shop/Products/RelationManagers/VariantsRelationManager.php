@@ -14,16 +14,17 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Tables\Table;
+use Override;
 
 class VariantsRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'variants';
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Variants';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'variant';
 
     public function isReadOnly(): bool

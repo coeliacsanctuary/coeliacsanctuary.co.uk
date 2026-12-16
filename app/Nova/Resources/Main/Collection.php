@@ -25,6 +25,7 @@ use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 /** @extends resource<CollectionModel> */
 /**
@@ -32,15 +33,15 @@ use Laravel\Nova\Panel;
  */
 class Collection extends Resource
 {
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public static string $model = CollectionModel::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'title';
 
-    #[\Override]
+    #[Override]
     public static $search = ['id', 'title'];
 
     public function authorizedToView(Request $request): bool

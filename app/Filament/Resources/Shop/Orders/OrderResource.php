@@ -22,19 +22,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class OrderResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = ShopOrder::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Order';
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'order_key';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
     public static function canCreate(): bool

@@ -13,15 +13,16 @@ use App\Models\Recipes\Recipe;
 use Filament\Resources\Pages\Concerns\InteractsWithRecord;
 use Filament\Resources\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
+use Override;
 
 class RecipeMetrics extends Page
 {
     use InteractsWithRecord;
 
-    #[\Override]
+    #[Override]
     protected static string $resource = RecipeResource::class;
 
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.pages.recipe-metrics';
 
     public function mount(int|string $record): void

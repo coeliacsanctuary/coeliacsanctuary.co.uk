@@ -7,11 +7,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Override;
 
 #[WithoutIncrementing]
 class TemporaryFileUpload extends Model
 {
-    #[\Override]
+    #[Override]
     protected $keyType = 'string';
 
     protected static function booted(): void

@@ -7,13 +7,14 @@ namespace Database\Factories;
 use App\Enums\EatingOut\EateryMagicRouteType;
 use App\Models\EatingOut\EateryMagicRouteRecord;
 use App\Services\EatingOut\Collection\Configuration;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryMagicRouteRecord>
  */
 class EateryMagicRouteRecordFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = EateryMagicRouteRecord::class;
 
     public function definition()

@@ -10,10 +10,11 @@ use Jpeters8889\Body\Body;
 use Laravel\Nova\Fields\Repeater\Repeatable;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class CollectionGroup extends Repeatable
 {
-    #[\Override]
+    #[Override]
     public static $model = \App\Models\Collections\CollectionGroup::class;
 
     /**

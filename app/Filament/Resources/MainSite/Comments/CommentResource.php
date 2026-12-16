@@ -12,13 +12,14 @@ use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class CommentResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = Comment::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeft;
 
     public static function getEloquentQuery(): Builder

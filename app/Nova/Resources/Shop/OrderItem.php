@@ -21,6 +21,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Http\Requests\ResourceIndexRequest;
 use Throwable;
+use Override;
 
 /** @extends resource<ShopOrderItem> */
 /**
@@ -31,10 +32,10 @@ class OrderItem extends Resource
     /** @var class-string<ShopOrderItem> */
     public static string $model = ShopOrderItem::class;
 
-    #[\Override]
+    #[Override]
     public static $perPageViaRelationship = 10;
 
-    #[\Override]
+    #[Override]
     public static $searchable = false;
 
     public function fields(NovaRequest $request)

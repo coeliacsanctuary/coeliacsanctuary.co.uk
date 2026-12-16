@@ -15,6 +15,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<EateryCounty> */
 /**
@@ -25,10 +26,10 @@ class Countries extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryCountry::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'country';
 
-    #[\Override]
+    #[Override]
     public static $search = ['country'];
 
     public function fields(NovaRequest $request)

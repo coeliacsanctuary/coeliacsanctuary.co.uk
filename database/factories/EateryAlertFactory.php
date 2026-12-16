@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryAlert;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryAlert>
  */
 class EateryAlertFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = EateryAlert::class;
 
     public function definition(): array

@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\GooglePlacesAutocompleteCache;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\GooglePlacesAutocompleteCache>
  */
 class GooglePlacesAutocompleteCacheFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = GooglePlacesAutocompleteCache::class;
 
     public function definition(): array

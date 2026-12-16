@@ -8,13 +8,14 @@ use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
 use App\Models\SealiacOverview;
 use App\Models\Shop\ShopProduct;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SealiacOverview>
  */
 class SealiacOverviewFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = SealiacOverview::class;
 
     public function definition()

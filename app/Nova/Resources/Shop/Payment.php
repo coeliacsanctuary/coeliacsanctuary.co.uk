@@ -12,6 +12,7 @@ use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopPayment> */
 /**
@@ -22,10 +23,10 @@ class Payment extends Resource
     /** @var class-string<ShopPayment> */
     public static string $model = ShopPayment::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
-    #[\Override]
+    #[Override]
     public static $search = ['id', 'name', 'email'];
 
     public function fields(NovaRequest $request)

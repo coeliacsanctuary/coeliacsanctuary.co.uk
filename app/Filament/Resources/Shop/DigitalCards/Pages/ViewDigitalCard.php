@@ -10,10 +10,11 @@ use App\Filament\Resources\Shop\DigitalCards\Widgets\DigitalCardSalesStats;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Schema;
+use Override;
 
 class ViewDigitalCard extends ViewRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = DigitalCardResource::class;
 
     protected function getHeaderActions(): array

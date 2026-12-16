@@ -9,13 +9,14 @@ use App\Models\Shop\ShopOrderItem;
 use App\Models\Shop\ShopProduct;
 use App\Models\Shop\ShopProductAddOn;
 use App\Models\Shop\ShopProductVariant;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopOrderItem>
  */
 class ShopOrderItemFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopOrderItem::class;
 
     public function definition()

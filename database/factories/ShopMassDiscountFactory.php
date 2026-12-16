@@ -7,13 +7,14 @@ namespace Database\Factories;
 use App\Models\Shop\ShopCategory;
 use App\Models\Shop\ShopMassDiscount;
 use Carbon\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopMassDiscount>
  */
 class ShopMassDiscountFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopMassDiscount::class;
 
     public function definition()

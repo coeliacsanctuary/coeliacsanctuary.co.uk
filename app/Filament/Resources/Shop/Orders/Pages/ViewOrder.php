@@ -12,10 +12,11 @@ use Filament\Actions\ActionGroup;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Schema;
 use Livewire\Attributes\On;
+use Override;
 
 class ViewOrder extends ViewRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = OrderResource::class;
 
     protected function getHeaderActions(): array

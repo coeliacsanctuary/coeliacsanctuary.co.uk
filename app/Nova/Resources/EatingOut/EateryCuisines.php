@@ -13,6 +13,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<EateryCuisine> */
 /**
@@ -23,10 +24,10 @@ class EateryCuisines extends Resource
     /** @var class-string<EateryCuisine> */
     public static string $model = EateryCuisine::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'cuisine';
 
-    #[\Override]
+    #[Override]
     public static $search = ['cuisine'];
 
     public function authorizedToView(Request $request): bool

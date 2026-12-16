@@ -7,13 +7,14 @@ namespace Database\Factories;
 use App\Models\Blogs\Blog;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Blogs\Blog>
  */
 class BlogFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = Blog::class;
 
     public function definition()

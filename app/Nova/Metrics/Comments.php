@@ -9,12 +9,13 @@ use App\Models\Comments\Comment;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Metrics\Value;
 use SaintSystems\Nova\LinkableMetrics\LinkableValue;
+use Override;
 
 class Comments extends Value
 {
     use LinkableValue;
 
-    #[\Override]
+    #[Override]
     public $icon = 'chat-alt';
 
     public function calculate(NovaRequest $request): LinkableValueResult

@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Filament\Widgets\Dashboard;
 
 use App\Models\NotificationEmail;
+use Override;
 
 class EmailsSentChart extends DashboardChart
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Emails Sent';
 
     protected function getType(): string

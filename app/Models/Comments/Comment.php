@@ -11,6 +11,7 @@ use App\Contracts\Comments\HasComments;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Override;
 
 /**
  * @param  HasComments  $commentable
@@ -20,7 +21,7 @@ class Comment extends Model
 {
     use DisplaysDates;
 
-    #[\Override]
+    #[Override]
     protected $attributes = [
         'approved' => false,
     ];

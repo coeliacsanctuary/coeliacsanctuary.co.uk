@@ -14,12 +14,13 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Spatie\Geocoder\Facades\Geocoder;
+use Override;
 
 class SearchHistoryResource extends Resource
 {
     public static $model = SearchHistory::class;
 
-    #[\Override]
+    #[Override]
     public static $perPageViaRelationship = 10;
 
     public function authorizedToView(Request $request): bool

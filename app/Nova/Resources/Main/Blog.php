@@ -35,6 +35,7 @@ use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
 use Throwable;
+use Override;
 
 /** @extends resource<BlogModel> */
 /**
@@ -45,13 +46,13 @@ class Blog extends Resource
     /** @var class-string<BlogModel> */
     public static string $model = BlogModel::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'title';
 
-    #[\Override]
+    #[Override]
     public static $search = ['id', 'title'];
 
-    #[\Override]
+    #[Override]
     public static $with = ['tags', 'media'];
 
     public function authorizedToView(Request $request): bool

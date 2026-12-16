@@ -7,6 +7,7 @@ namespace App\Nova\Resources\Main;
 use App\Models\Collections\CollectionGroupItem as CollectionGroupItemModel;
 use App\Nova\Resource;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<CollectionGroupItemModel> */
 /**
@@ -16,10 +17,10 @@ class CollectionGroupItem extends Resource
 {
     public static string $model = CollectionGroupItemModel::class;
 
-    #[\Override]
+    #[Override]
     public static $perPageViaRelationship = 200;
 
-    #[\Override]
+    #[Override]
     public static $with = ['item'];
 
     public function fields(NovaRequest $request)

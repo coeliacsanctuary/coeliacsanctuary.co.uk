@@ -29,19 +29,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ProductResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = ShopProduct::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Product';
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
 
     public static function form(Schema $schema): Schema

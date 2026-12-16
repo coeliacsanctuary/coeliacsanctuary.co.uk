@@ -9,16 +9,17 @@ use Filament\Widgets\ChartWidget;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
+use Override;
 
 class SearchesPerWeekChart extends ChartWidget
 {
     #[Locked]
     public ?Model $record = null;
 
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Searches per week';
 
-    #[\Override]
+    #[Override]
     protected ?string $maxHeight = '200px';
 
     protected function getType(): string

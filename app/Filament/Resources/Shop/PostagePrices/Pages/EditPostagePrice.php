@@ -7,10 +7,11 @@ namespace App\Filament\Resources\Shop\PostagePrices\Pages;
 use App\Filament\Resources\Pages\BaseEditRecord;
 use App\Filament\Resources\Shop\PostagePrices\PostagePriceResource;
 use App\Jobs\Shop\SyncShippingToGoogleMerchantJob;
+use Override;
 
 class EditPostagePrice extends BaseEditRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = PostagePriceResource::class;
 
     protected function afterSave(): void

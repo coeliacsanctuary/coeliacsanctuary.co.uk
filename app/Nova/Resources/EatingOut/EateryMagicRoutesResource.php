@@ -23,12 +23,13 @@ use Laravel\Nova\Fields\MorphTo;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class EateryMagicRoutesResource extends Resource
 {
     public static $model = EateryMagicRouteRecord::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'id';
 
     public function fields(Request $request): array

@@ -13,10 +13,11 @@ use App\Models\EatingOut\EateryType;
 use App\Models\EatingOut\EateryVenueType;
 use App\Models\EatingOut\NationwideBranch;
 use Illuminate\Support\Collection;
+use Override;
 
 class GetNationwideBranchesInTownActionTest extends GetEateriesTestCase
 {
-    #[\Override]
+    #[Override]
     protected int $eateriesToCreate = 1;
 
     #[Test]

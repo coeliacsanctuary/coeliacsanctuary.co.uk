@@ -23,22 +23,23 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Override;
 
 class EateryMagicRouteResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = EateryMagicRouteRecord::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'id';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'magic route';
 
-    #[\Override]
+    #[Override]
     protected static ?string $navigationLabel = 'Magic Routes';
 
     public static function getEloquentQuery(): Builder

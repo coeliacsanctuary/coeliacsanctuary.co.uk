@@ -11,13 +11,14 @@ use App\Models\EatingOut\EateryReview;
 use App\Models\EatingOut\EateryTrip;
 use Carbon\CarbonImmutable;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Override;
 
 class EngagementStatsRow extends DashboardStatsRow
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Engagement';
 
-    #[\Override]
+    #[Override]
     protected int|array|null $columns = ['@xl' => 5, '!@lg' => 5];
 
     /** @return array<Stat> */

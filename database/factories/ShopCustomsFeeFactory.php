@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopCustomsFee;
 use App\Models\Shop\ShopPostageCountry;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopCustomsFee>
  */
 class ShopCustomsFeeFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopCustomsFee::class;
 
     public function definition()

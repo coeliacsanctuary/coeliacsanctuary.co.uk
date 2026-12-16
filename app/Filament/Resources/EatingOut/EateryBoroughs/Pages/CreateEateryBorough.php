@@ -6,10 +6,11 @@ namespace App\Filament\Resources\EatingOut\EateryBoroughs\Pages;
 
 use App\Filament\Resources\EatingOut\EateryBoroughs\EateryBoroughResource;
 use Filament\Resources\Pages\CreateRecord;
+use Override;
 
 class CreateEateryBorough extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryBoroughResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

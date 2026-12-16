@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopOrderReviewInvitation;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopOrderReviewInvitation>
  */
 class ShopOrderReviewInvitationFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = ShopOrderReviewInvitation::class;
 
     public function definition()

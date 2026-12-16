@@ -15,19 +15,20 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class RedirectResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = Redirect::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUturnDown;
 
-    #[\Override]
+    #[Override]
     protected static ?string $recordTitleAttribute = 'id';
 
-    #[\Override]
+    #[Override]
     protected static bool $isGloballySearchable = false;
 
     public static function form(Schema $schema): Schema

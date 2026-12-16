@@ -6,16 +6,17 @@ namespace Tests\Unit\Pipelines\EatingOut\GetEateries\Steps;
 
 use PHPUnit\Framework\Attributes\Test;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Override;
 
 class PaginateEateriesActionTest extends GetEateriesTestCase
 {
-    #[\Override]
+    #[Override]
     protected int $eateriesToCreate = 50;
 
-    #[\Override]
+    #[Override]
     protected int $reviewsToCreate = 50;
 
-    #[\Override]
+    #[Override]
     protected int $branchesToCreate = 50;
 
     #[Test]

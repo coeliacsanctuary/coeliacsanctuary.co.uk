@@ -13,20 +13,21 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class OrderSourcesResource extends Resource
 {
     public static $model = ShopSource::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'source';
 
-    #[\Override]
+    #[Override]
     public static $search = [
         'id', 'source',
     ];
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
     public static function authorizedToCreate(Request $request)

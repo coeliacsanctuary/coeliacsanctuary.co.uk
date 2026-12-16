@@ -15,16 +15,17 @@ use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Support\Fluent;
 use ZiffMedia\NovaSelectPlus\SelectPlus;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class IgnoreAndSendPlaceAlreadyExists extends Action
 {
-    #[\Override]
+    #[Override]
     public $name = 'Ignore and send place already exists email';
 
-    #[\Override]
+    #[Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

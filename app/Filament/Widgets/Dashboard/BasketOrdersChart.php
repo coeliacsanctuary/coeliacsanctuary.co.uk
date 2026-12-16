@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace App\Filament\Widgets\Dashboard;
 
 use App\Models\Shop\ShopOrder;
+use Override;
 
 class BasketOrdersChart extends DashboardChart
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Baskets vs Orders';
 
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
-    #[\Override]
+    #[Override]
     protected ?string $maxHeight = '300px';
 
     protected function getType(): string

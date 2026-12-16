@@ -6,13 +6,14 @@ namespace App\Filament\Widgets\Dashboard;
 
 use App\Enums\Shop\OrderState;
 use App\Models\Shop\ShopOrder;
+use Override;
 
 class PaymentProvidersChart extends DashboardChart
 {
-    #[\Override]
+    #[Override]
     protected ?string $heading = 'Payment Providers';
 
-    #[\Override]
+    #[Override]
     protected string $defaultDateRange = 'lastMonth';
 
     /** @var array<string, string> */

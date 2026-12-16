@@ -10,11 +10,12 @@ use App\Models\EatingOut\EateryFeature;
 use App\Models\EatingOut\EateryVenueType;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Override;
 
 /** @mixin Eatery */
 class EaterySuggestEditIndexResource extends JsonResource
 {
-    #[\Override]
+    #[Override]
     public static $wrap = 'data';
 
     public function toArray(Request $request): array

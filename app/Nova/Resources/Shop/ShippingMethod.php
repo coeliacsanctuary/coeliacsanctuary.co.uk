@@ -13,6 +13,7 @@ use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -21,7 +22,7 @@ class ShippingMethod extends Resource
 {
     public static $model = ShopShippingMethod::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'shipping_method';
 
     public function fields(Request $request): array

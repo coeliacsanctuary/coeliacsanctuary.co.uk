@@ -18,16 +18,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class EateryBoroughResource extends EateryTownResource
 {
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'borough';
 
-    #[\Override]
+    #[Override]
     protected static ?string $navigationLabel = 'London Boroughs';
 
     protected static function constrainCounty(Builder $query): Builder

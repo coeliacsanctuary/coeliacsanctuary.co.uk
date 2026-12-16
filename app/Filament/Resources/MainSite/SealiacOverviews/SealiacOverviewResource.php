@@ -17,13 +17,14 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Override;
 
 class SealiacOverviewResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = SealiacOverview::class;
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSparkles;
 
     public static function getEloquentQuery(): Builder

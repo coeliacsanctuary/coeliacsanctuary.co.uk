@@ -16,12 +16,13 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
+use Override;
 
 /** @mixin IsSearchable */
 class SearchableItemResource extends JsonResource
 {
     /** @var Blog | Recipe | Eatery | NationwideBranch | ShopProduct */
-    #[\Override]
+    #[Override]
     public $resource;
 
     public function toArray(Request $request): array

@@ -9,13 +9,14 @@ use App\Models\Comments\Comment;
 use App\Models\NotificationEmail;
 use App\Models\Shop\ShopCustomer;
 use Illuminate\Support\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\NotificationEmail>
  */
 class NotificationEmailFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = NotificationEmail::class;
 
     public function definition(): array

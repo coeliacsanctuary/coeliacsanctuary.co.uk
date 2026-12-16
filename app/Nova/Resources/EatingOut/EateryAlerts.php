@@ -19,6 +19,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -27,10 +28,10 @@ class EateryAlerts extends Resource
 {
     public static $model = EateryAlert::class;
 
-    #[\Override]
+    #[Override]
     public static $clickAction = 'view';
 
-    #[\Override]
+    #[Override]
     public static $tableStyle = 'tight';
 
     public function authorizedToView(Request $request): bool

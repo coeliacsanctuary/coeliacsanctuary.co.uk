@@ -6,9 +6,10 @@ namespace App\Filament\Resources\MainSite\Announcements\Pages;
 
 use App\Filament\Resources\MainSite\Announcements\AnnouncementResource;
 use App\Filament\Resources\Pages\BaseEditRecord;
+use Override;
 
 class EditAnnouncement extends BaseEditRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = AnnouncementResource::class;
 }

@@ -10,13 +10,14 @@ use Filament\Actions\CreateAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ProductsRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'products';
 
-    #[\Override]
+    #[Override]
     protected static ?string $relatedResource = ProductResource::class;
 
     public function table(Table $table): Table

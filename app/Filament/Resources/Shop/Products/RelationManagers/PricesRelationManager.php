@@ -15,16 +15,17 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Tables\Table;
+use Override;
 
 class PricesRelationManager extends RelationManager
 {
-    #[\Override]
+    #[Override]
     protected static string $relationship = 'prices';
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Prices';
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'price';
 
     /** @var array<int, string>|null */

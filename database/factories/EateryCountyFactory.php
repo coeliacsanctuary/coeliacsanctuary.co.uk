@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\EatingOut\EateryCounty;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryCounty>
  */
 class EateryCountyFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = EateryCounty::class;
 
     public function definition()

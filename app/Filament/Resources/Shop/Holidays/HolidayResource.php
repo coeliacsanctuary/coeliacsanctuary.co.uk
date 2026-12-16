@@ -16,16 +16,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class HolidayResource extends BaseResource
 {
-    #[\Override]
+    #[Override]
     protected static ?string $model = ShopHoliday::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $modelLabel = 'Holiday';
 
-    #[\Override]
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
     /** @param ShopHoliday|null $record */

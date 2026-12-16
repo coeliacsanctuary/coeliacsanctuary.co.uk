@@ -9,16 +9,17 @@ use App\Filament\Resources\Shop\Orders\OrderResource;
 use Filament\Resources\Pages\Page;
 use Illuminate\Http\Request;
 use Livewire\Attributes\Locked;
+use Override;
 
 class OrderDispatchSlip extends Page
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = OrderResource::class;
 
-    #[\Override]
+    #[Override]
     protected static ?string $title = 'Order Dispatch Slip';
 
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.pages.order-dispatch-slip';
 
     #[Locked]

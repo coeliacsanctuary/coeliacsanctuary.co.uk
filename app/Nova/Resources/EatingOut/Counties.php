@@ -20,6 +20,7 @@ use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Slug;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<EateryCounty> */
 /**
@@ -30,10 +31,10 @@ class Counties extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryCounty::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'county';
 
-    #[\Override]
+    #[Override]
     public static $search = ['county'];
 
     public function fields(NovaRequest $request)

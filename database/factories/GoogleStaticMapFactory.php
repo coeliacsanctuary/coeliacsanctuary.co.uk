@@ -6,13 +6,14 @@ namespace Database\Factories;
 
 use App\Models\GoogleStaticMap;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\GoogleStaticMap>
  */
 class GoogleStaticMapFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = GoogleStaticMap::class;
 
     public function definition()

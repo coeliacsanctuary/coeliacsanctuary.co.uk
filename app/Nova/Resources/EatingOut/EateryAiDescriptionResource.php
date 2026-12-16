@@ -14,12 +14,13 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class EateryAiDescriptionResource extends Resource
 {
     public static $model = EateryAiDescription::class;
 
-    #[\Override]
+    #[Override]
     public static $title = 'id';
 
     public function fields(Request $request): array

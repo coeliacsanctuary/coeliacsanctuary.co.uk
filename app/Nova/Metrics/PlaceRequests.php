@@ -9,12 +9,13 @@ use App\Models\EatingOut\EateryRecommendation;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Metrics\Value;
 use SaintSystems\Nova\LinkableMetrics\LinkableValue;
+use Override;
 
 class PlaceRequests extends Value
 {
     use LinkableValue;
 
-    #[\Override]
+    #[Override]
     public $icon = 'document-add';
 
     public function calculate(NovaRequest $request): LinkableValueResult

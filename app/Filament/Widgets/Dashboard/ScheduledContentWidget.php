@@ -15,13 +15,14 @@ use Filament\Resources\Resource;
 use Filament\Widgets\Widget;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Override;
 
 class ScheduledContentWidget extends Widget
 {
-    #[\Override]
+    #[Override]
     protected string $view = 'filament.widgets.dashboard.scheduled-content';
 
-    #[\Override]
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     public static function canView(): bool

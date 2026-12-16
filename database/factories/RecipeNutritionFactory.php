@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Recipes\RecipeNutrition;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Recipes\RecipeNutrition>
  */
 class RecipeNutritionFactory extends Factory
 {
-    #[\Override]
+    #[Override]
     protected $model = RecipeNutrition::class;
 
     public function definition()

@@ -7,10 +7,11 @@ namespace App\Filament\Resources\EatingOut\EateryTowns\Pages;
 use App\Filament\Resources\EatingOut\EateryTowns\EateryTownResource;
 use Filament\Resources\Pages\CreateRecord;
 use Livewire\Attributes\Url;
+use Override;
 
 class CreateEateryTown extends CreateRecord
 {
-    #[\Override]
+    #[Override]
     protected static string $resource = EateryTownResource::class;
 
     #[Url]
