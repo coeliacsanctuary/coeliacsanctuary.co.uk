@@ -47,7 +47,7 @@ class ProductSalesChart extends ChartWidget
     {
         $sales = $this->salesPerDay();
 
-        return 'Latest: ' . number_format((int) end($sales)) . ' / Total: ' . number_format(array_sum($sales));
+        return 'Latest: ' . number_format((int) array_last($sales)) . ' / Total: ' . number_format(array_sum($sales));
     }
 
     /** @return array<string, mixed> */

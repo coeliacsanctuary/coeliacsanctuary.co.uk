@@ -13,11 +13,11 @@ use App\Services\EatingOut\LocationSearchService;
 use Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Concerns\Import;
 use Maatwebsite\Excel\Concerns\Importable;
-use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
-class WteNationwideImport implements ToCollection, WithHeadingRow
+class WteNationwideImport implements Import, WithHeadingRow
 {
     use Importable;
 
