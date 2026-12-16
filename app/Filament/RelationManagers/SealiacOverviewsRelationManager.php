@@ -9,10 +9,13 @@ use Filament\Resources\RelationManagers\RelationManager;
 
 class SealiacOverviewsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'sealiacOverviews';
 
+    #[\Override]
     protected static ?string $relatedResource = SealiacOverviewResource::class;
 
+    #[\Override]
     protected static ?string $title = 'Sealiac Overviews';
 
     public function isReadOnly(): bool

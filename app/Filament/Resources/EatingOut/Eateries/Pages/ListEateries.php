@@ -12,6 +12,7 @@ use Filament\Schemas\Components\Tabs\Tab;
 
 class ListEateries extends ListRecords
 {
+    #[\Override]
     protected static string $resource = EateryResource::class;
 
     public function getTabs(): array

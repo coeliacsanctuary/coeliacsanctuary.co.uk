@@ -17,8 +17,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class ApproveReview extends Action
 {
+    #[\Override]
     public $name = 'Approve';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

@@ -13,6 +13,7 @@ use App\Models\Shop\ShopOrderDigitalItem;
  */
 class ShopOrderDigitalItemFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopOrderDigitalItem::class;
 
     public function definition(): array

@@ -20,6 +20,7 @@ class Comment extends Model
 {
     use DisplaysDates;
 
+    #[\Override]
     protected $attributes = [
         'approved' => false,
     ];

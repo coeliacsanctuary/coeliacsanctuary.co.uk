@@ -17,8 +17,10 @@ class RedirectResource extends Resource
 {
     public static $model = Redirect::class;
 
+    #[\Override]
     public static $title = 'id';
 
+    #[\Override]
     public static $search = [
         'id', 'from', 'to',
     ];

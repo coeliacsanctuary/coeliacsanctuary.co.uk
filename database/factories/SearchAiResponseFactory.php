@@ -12,6 +12,7 @@ use App\Models\Search\SearchAiResponse;
  */
 class SearchAiResponseFactory extends Factory
 {
+    #[\Override]
     protected $model = SearchAiResponse::class;
 
     public function definition(): array

@@ -15,6 +15,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateEateryMagicRoute extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = EateryMagicRouteResource::class;
 
     /** @param array{resolver_type: EateryMagicRouteType|string, location_type: class-string<EateryCounty|EateryTown|EateryArea>, location_id: int|string} $data */

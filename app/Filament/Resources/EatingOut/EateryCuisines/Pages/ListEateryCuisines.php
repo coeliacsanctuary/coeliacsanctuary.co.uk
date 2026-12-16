@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListEateryCuisines extends ListRecords
 {
+    #[\Override]
     protected static string $resource = EateryCuisineResource::class;
 
     protected function getHeaderActions(): array

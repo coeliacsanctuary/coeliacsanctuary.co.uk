@@ -10,6 +10,7 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class BlogApiCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = BlogApiResource::class;
 
     /** @return array{data: mixed} */

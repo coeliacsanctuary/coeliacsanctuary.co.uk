@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListPostagePrices extends ListRecords
 {
+    #[\Override]
     protected static string $resource = PostagePriceResource::class;
 }

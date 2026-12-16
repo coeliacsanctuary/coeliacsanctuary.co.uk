@@ -12,6 +12,7 @@ use Carbon\Carbon;
  */
 class UserFactory extends Factory
 {
+    #[\Override]
     protected $model = User::class;
 
     public function definition()

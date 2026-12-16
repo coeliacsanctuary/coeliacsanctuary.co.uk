@@ -14,8 +14,10 @@ use Filament\Support\Icons\Heroicon;
 
 class DailyStock extends Page
 {
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
+    #[\Override]
     protected static ?string $title = 'Daily Stock';
 
     /** @var array<string, array<int, array{title: string, quantity: int}>> */

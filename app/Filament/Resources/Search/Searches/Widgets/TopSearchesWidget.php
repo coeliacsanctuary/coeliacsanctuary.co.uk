@@ -14,8 +14,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class TopSearchesWidget extends TableWidget
 {
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
+    #[\Override]
     protected static ?string $heading = 'Top searches, last 30 days';
 
     public function table(Table $table): Table

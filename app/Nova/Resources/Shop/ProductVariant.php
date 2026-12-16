@@ -27,10 +27,13 @@ class ProductVariant extends Resource
 {
     public static $model = ShopProductVariant::class;
 
+    #[\Override]
     public static $searchable = false;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

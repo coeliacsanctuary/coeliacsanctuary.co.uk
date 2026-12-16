@@ -20,8 +20,10 @@ class DigitalCardTypeResource extends Resource
 {
     public static $model = ShopDigitalCardType::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = [
         'id', 'title',
     ];

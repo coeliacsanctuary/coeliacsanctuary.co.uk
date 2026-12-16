@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class NationwideListCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = NationwideListResource::class;
 }

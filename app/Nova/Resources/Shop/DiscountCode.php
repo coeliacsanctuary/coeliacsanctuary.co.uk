@@ -28,10 +28,13 @@ class DiscountCode extends Resource
     /** @var class-string<ShopDiscountCode> */
     public static string $model = ShopDiscountCode::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $title = 'name';
 
+    #[\Override]
     public static $search = ['id', 'name', 'code'];
 
     public function fields(NovaRequest $request)

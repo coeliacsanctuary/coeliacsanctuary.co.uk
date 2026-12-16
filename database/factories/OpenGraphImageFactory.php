@@ -12,6 +12,7 @@ use App\Models\OpenGraphImage;
  */
 class OpenGraphImageFactory extends Factory
 {
+    #[\Override]
     protected $model = OpenGraphImage::class;
 
     public function definition()

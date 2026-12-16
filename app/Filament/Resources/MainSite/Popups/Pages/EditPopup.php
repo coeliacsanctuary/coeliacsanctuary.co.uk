@@ -9,5 +9,6 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditPopup extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = PopupResource::class;
 }

@@ -9,8 +9,10 @@ use App\Models\Shop\ShopOrder;
 
 class PaymentProvidersChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Payment Providers';
 
+    #[\Override]
     protected string $defaultDateRange = 'lastMonth';
 
     /** @var array<string, string> */

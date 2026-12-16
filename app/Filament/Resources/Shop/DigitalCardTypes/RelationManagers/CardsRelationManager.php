@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CardsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'cards';
 
+    #[\Override]
     protected static ?string $relatedResource = DigitalCardResource::class;
 
     public function table(Table $table): Table

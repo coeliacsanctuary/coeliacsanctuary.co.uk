@@ -12,6 +12,7 @@ use Carbon\Carbon;
  */
 class CollectionFactory extends Factory
 {
+    #[\Override]
     protected $model = Collection::class;
 
     public function definition()

@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListOrderSources extends ListRecords
 {
+    #[\Override]
     protected static string $resource = OrderSourceResource::class;
 }

@@ -30,8 +30,10 @@ class Counties extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryCounty::class;
 
+    #[\Override]
     public static $title = 'county';
 
+    #[\Override]
     public static $search = ['county'];
 
     public function fields(NovaRequest $request)

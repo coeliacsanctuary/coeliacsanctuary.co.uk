@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  */
 class NovaPreviewFactory extends Factory
 {
+    #[\Override]
     protected $model = NovaPreview::class;
 
     public function definition(): array

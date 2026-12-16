@@ -9,6 +9,7 @@ use App\Filament\Resources\Shop\DigitalCardTypes\DigitalCardTypeResource;
 
 class EditDigitalCardType extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = DigitalCardTypeResource::class;
 
     public function getRelationManagers(): array

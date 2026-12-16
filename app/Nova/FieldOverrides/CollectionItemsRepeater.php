@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class CollectionItemsRepeater extends Repeater
 {
     /** @var string */
+    #[\Override]
     public $component = 'collection-items';
 
     protected function resolveAttribute($resource, string $attribute): mixed

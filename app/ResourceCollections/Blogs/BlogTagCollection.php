@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class BlogTagCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = BlogTagResource::class;
 }

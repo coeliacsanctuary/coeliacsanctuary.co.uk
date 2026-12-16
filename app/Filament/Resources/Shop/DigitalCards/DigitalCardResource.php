@@ -25,12 +25,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DigitalCardResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopDigitalCard::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Digital Card';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
 
     public static function form(Schema $schema): Schema

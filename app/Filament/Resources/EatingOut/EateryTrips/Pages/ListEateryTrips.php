@@ -12,6 +12,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListEateryTrips extends ListRecords
 {
+    #[\Override]
     protected static string $resource = EateryTripResource::class;
 
     /** @return array<int, class-string> */

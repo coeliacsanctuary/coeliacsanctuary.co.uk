@@ -10,6 +10,7 @@ use App\Jobs\Shop\SyncShippingToGoogleMerchantJob;
 
 class EditPostagePrice extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = PostagePriceResource::class;
 
     protected function afterSave(): void

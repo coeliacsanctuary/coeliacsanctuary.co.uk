@@ -14,8 +14,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class RecentOrdersRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'orderItems';
 
+    #[\Override]
     protected static ?string $title = 'Recent Orders';
 
     public function isReadOnly(): bool

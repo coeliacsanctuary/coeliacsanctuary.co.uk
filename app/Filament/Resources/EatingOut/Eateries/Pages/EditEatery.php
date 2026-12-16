@@ -9,6 +9,7 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditEatery extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = EateryResource::class;
 
     protected function mutateFormDataBeforeSave(array $data): array

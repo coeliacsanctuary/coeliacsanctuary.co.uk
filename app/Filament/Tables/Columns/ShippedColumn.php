@@ -8,6 +8,7 @@ use Filament\Tables\Columns\Column;
 
 class ShippedColumn extends Column
 {
+    #[\Override]
     protected string $view = 'filament.tables.columns.shipped-column';
 
     protected function setUp(): void

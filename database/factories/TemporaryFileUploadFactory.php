@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
  */
 class TemporaryFileUploadFactory extends Factory
 {
+    #[\Override]
     protected $model = TemporaryFileUpload::class;
 
     public function definition(): array

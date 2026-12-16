@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryAlert;
  */
 class EateryAlertFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryAlert::class;
 
     public function definition(): array

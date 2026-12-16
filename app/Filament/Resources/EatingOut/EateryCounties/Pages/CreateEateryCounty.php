@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateEateryCounty extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = EateryCountyResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

@@ -12,6 +12,7 @@ use App\Models\Shop\ShopShippingAddress;
  */
 class ShopShippingAddressFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopShippingAddress::class;
 
     public function definition()

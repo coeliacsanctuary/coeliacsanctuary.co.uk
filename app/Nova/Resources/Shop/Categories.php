@@ -30,6 +30,7 @@ class Categories extends Resource
     /** @var class-string<ShopCategory> */
     public static string $model = ShopCategory::class;
 
+    #[\Override]
     public static $title = 'title';
 
     public function fields(NovaRequest $request)

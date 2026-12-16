@@ -11,6 +11,7 @@ use App\Models\EatingOut\EateryRecommendation;
  */
 class EateryRecommendationFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryRecommendation::class;
 
     public function definition()

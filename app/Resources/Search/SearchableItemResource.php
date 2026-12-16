@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
 class SearchableItemResource extends JsonResource
 {
     /** @var Blog | Recipe | Eatery | NationwideBranch | ShopProduct */
+    #[\Override]
     public $resource;
 
     public function toArray(Request $request): array

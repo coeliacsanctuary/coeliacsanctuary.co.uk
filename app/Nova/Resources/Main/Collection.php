@@ -32,12 +32,15 @@ use Laravel\Nova\Panel;
  */
 class Collection extends Resource
 {
+    #[\Override]
     public static $clickAction = 'view';
 
     public static string $model = CollectionModel::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = ['id', 'title'];
 
     public function authorizedToView(Request $request): bool

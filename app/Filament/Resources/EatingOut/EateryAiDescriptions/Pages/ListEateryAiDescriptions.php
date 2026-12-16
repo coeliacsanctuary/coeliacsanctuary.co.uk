@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListEateryAiDescriptions extends ListRecords
 {
+    #[\Override]
     protected static string $resource = EateryAiDescriptionResource::class;
 }

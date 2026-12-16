@@ -10,8 +10,10 @@ use Illuminate\Support\Collection;
 
 class TravelCardSearchTermsWidget extends Widget
 {
+    #[\Override]
     protected string $view = 'filament.widgets.dashboard.search-terms';
 
+    #[\Override]
     protected int|string|array $columnSpan = ['default' => 1, 'lg' => 2];
 
     /** @return array{heading: string, description: string, terms: Collection<int, object{term: string, searches: int}>, filterable: bool} */

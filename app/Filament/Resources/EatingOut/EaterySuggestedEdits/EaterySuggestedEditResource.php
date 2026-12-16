@@ -14,8 +14,10 @@ use Filament\Tables\Table;
 
 class EaterySuggestedEditResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = EaterySuggestedEdit::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
 
     public static function table(Table $table): Table

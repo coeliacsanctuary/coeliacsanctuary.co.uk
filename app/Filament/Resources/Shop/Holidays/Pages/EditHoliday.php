@@ -9,5 +9,6 @@ use App\Filament\Resources\Shop\Holidays\HolidayResource;
 
 class EditHoliday extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = HolidayResource::class;
 }

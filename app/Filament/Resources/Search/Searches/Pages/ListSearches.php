@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListSearches extends ListRecords
 {
+    #[\Override]
     protected static string $resource = SearchResource::class;
 
     /** @return array<int, class-string> */

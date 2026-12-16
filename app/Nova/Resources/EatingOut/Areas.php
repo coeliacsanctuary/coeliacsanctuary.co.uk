@@ -27,10 +27,13 @@ class Areas extends Resource
     /** @var class-string<EateryArea> */
     public static string $model = EateryArea::class;
 
+    #[\Override]
     public static $title = 'area';
 
+    #[\Override]
     public static $search = ['area'];
 
+    #[\Override]
     public static $perPageViaRelationship = 25;
 
     public function fields(NovaRequest $request)

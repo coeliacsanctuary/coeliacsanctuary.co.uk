@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Recipes\Widgets;
 
 class CommentViewsChart extends RecipeMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Comment Views';
 
     protected function column(): string

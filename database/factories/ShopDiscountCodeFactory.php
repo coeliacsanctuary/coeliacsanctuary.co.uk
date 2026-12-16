@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  */
 class ShopDiscountCodeFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopDiscountCode::class;
 
     public function definition()

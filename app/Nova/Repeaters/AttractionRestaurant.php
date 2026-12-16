@@ -12,6 +12,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 class AttractionRestaurant extends Repeatable
 {
+    #[\Override]
     public static $model = EateryAttractionRestaurant::class;
 
     /**

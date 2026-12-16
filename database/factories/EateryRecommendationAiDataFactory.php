@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryRecommendationAiData;
  */
 class EateryRecommendationAiDataFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryRecommendationAiData::class;
 
     public function definition(): array

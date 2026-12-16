@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 
 class GetNationwideBranchesFromQueryBuilderConfigurationActionTest extends GetEateriesTestCase
 {
+    #[\Override]
     protected int $eateriesToCreate = 1;
 
     #[Test]

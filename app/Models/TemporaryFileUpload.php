@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 #[WithoutIncrementing]
 class TemporaryFileUpload extends Model
 {
+    #[\Override]
     protected $keyType = 'string';
 
     protected static function booted(): void

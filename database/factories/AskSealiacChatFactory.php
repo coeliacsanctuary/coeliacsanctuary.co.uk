@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  */
 class AskSealiacChatFactory extends Factory
 {
+    #[\Override]
     protected $model = AskSealiacChat::class;
 
     public function definition(): array

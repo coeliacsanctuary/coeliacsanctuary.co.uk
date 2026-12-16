@@ -13,8 +13,10 @@ use Spatie\Geocoder\Facades\Geocoder;
 
 class SearchHistoryRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'history';
 
+    #[\Override]
     protected static ?string $title = 'Search History';
 
     public function table(Table $table): Table

@@ -27,8 +27,10 @@ class SealiacOverviews extends Resource
 {
     public static $model = SealiacOverview::class;
 
+    #[\Override]
     public static $searchable = false;
 
+    #[\Override]
     public static $clickAction = 'open';
 
     public function authorizedToView(Request $request): bool

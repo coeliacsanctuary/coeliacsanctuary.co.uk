@@ -14,10 +14,13 @@ use Illuminate\Support\Collection;
 
 class ProductSalesChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Product Sales';
 
+    #[\Override]
     protected string $defaultDateRange = 'lastMonth';
 
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
     /** @var array<int, string> */

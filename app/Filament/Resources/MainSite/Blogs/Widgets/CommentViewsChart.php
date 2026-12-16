@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Blogs\Widgets;
 
 class CommentViewsChart extends BlogMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Comment Views';
 
     protected function column(): string

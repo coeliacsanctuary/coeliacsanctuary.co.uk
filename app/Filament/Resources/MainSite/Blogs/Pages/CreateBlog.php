@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateBlog extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = BlogResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

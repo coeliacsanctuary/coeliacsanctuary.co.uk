@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
  */
 class RecipeFactory extends Factory
 {
+    #[\Override]
     protected $model = Recipe::class;
 
     public function definition()

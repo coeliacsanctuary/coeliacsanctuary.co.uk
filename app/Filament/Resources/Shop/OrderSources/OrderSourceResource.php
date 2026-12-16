@@ -20,12 +20,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class OrderSourceResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopSource::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Order Source';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'source';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;
 
     public static function canCreate(): bool

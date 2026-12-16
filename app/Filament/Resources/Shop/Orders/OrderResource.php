@@ -25,12 +25,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class OrderResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopOrder::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Order';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'order_key';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
     public static function canCreate(): bool

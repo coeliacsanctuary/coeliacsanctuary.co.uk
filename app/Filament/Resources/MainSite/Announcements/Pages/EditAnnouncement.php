@@ -9,5 +9,6 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditAnnouncement extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = AnnouncementResource::class;
 }

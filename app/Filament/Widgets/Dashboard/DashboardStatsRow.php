@@ -14,8 +14,10 @@ abstract class DashboardStatsRow extends StatsOverviewWidget
 {
     public ?string $filter = 'mtd';
 
+    #[\Override]
     protected ?string $pollingInterval = null;
 
+    #[\Override]
     protected string $view = 'filament.widgets.dashboard.stats-row';
 
     /** @return array{heading: string|null, filters: array<string, string>} */

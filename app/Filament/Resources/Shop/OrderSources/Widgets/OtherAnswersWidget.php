@@ -15,8 +15,10 @@ use Illuminate\Support\Str;
 
 class OtherAnswersWidget extends TableWidget
 {
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
+    #[\Override]
     protected static ?string $heading = 'Other answers';
 
     public function table(Table $table): Table

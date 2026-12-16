@@ -12,6 +12,7 @@ use Filament\Widgets\WidgetConfiguration;
 
 class ListDigitalOrders extends ListRecords
 {
+    #[\Override]
     protected static string $resource = DigitalOrderResource::class;
 
     /** @return array<int, WidgetConfiguration> */

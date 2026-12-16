@@ -12,6 +12,7 @@ use Illuminate\Http\Response;
  */
 class RedirectFactory extends Factory
 {
+    #[\Override]
     protected $model = Redirect::class;
 
     public function definition(): array

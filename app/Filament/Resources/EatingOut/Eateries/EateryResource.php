@@ -27,10 +27,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class EateryResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = Eatery::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Schema $schema): Schema

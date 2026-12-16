@@ -28,10 +28,13 @@ class Towns extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryTown::class;
 
+    #[\Override]
     public static $title = 'town';
 
+    #[\Override]
     public static $search = ['town'];
 
+    #[\Override]
     public static $perPageViaRelationship = 25;
 
     public function fields(NovaRequest $request)

@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewBasket extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = BasketResource::class;
 }

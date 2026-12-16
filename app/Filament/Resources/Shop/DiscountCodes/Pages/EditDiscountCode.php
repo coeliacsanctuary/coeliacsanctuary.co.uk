@@ -9,6 +9,7 @@ use App\Filament\Resources\Shop\DiscountCodes\DiscountCodeResource;
 
 class EditDiscountCode extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = DiscountCodeResource::class;
 
     public function getRelationManagers(): array

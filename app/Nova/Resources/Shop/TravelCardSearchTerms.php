@@ -28,10 +28,13 @@ class TravelCardSearchTerms extends Resource
     /** @var class-string<TravelCardSearchTerm> */
     public static string $model = TravelCardSearchTerm::class;
 
+    #[\Override]
     public static $search = ['term'];
 
+    #[\Override]
     public static $title = 'term';
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

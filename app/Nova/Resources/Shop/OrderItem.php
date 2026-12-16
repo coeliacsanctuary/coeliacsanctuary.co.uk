@@ -31,8 +31,10 @@ class OrderItem extends Resource
     /** @var class-string<ShopOrderItem> */
     public static string $model = ShopOrderItem::class;
 
+    #[\Override]
     public static $perPageViaRelationship = 10;
 
+    #[\Override]
     public static $searchable = false;
 
     public function fields(NovaRequest $request)

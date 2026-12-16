@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ShopStatsRow extends DashboardStatsRow
 {
+    #[\Override]
     protected ?string $heading = 'Shop';
 
     /** @return array<Stat> */

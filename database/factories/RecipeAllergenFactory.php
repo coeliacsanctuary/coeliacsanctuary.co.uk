@@ -11,6 +11,7 @@ use App\Models\Recipes\RecipeAllergen;
  */
 class RecipeAllergenFactory extends Factory
 {
+    #[\Override]
     protected $model = RecipeAllergen::class;
 
     public function definition()

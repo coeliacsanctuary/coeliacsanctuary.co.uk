@@ -11,6 +11,7 @@ use App\Models\Blogs\BlogMetric;
  */
 class BlogMetricFactory extends Factory
 {
+    #[\Override]
     protected $model = BlogMetric::class;
 
     public function definition(): array

@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryTrip;
  */
 class EateryTripFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryTrip::class;
 
     public function definition(): array

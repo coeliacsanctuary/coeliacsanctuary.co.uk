@@ -15,8 +15,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CommentResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = Comment::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeft;
 
     public static function getEloquentQuery(): Builder

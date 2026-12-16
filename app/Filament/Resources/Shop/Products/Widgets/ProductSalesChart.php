@@ -18,12 +18,16 @@ class ProductSalesChart extends ChartWidget
     #[Locked]
     public ?Model $record = null;
 
+    #[\Override]
     public ?string $filter = '7';
 
+    #[\Override]
     protected ?string $heading = 'Sales';
 
+    #[\Override]
     protected ?string $maxHeight = '300px';
 
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
     protected function getType(): string

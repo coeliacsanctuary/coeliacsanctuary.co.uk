@@ -17,8 +17,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class CompleteReportOrRecommendation extends Action
 {
+    #[\Override]
     public $name = 'Complete';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

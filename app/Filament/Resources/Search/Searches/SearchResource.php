@@ -18,12 +18,16 @@ use Filament\Tables\Table;
 
 class SearchResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = Search::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Search Term';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'term';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMagnifyingGlass;
 
     public static function canCreate(): bool

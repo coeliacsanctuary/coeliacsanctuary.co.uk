@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class EateriesRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'eateries';
 
+    #[\Override]
     protected static ?string $relatedResource = EateryResource::class;
 
     public function table(Table $table): Table

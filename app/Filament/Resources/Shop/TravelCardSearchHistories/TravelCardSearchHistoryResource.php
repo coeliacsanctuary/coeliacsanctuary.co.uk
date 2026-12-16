@@ -14,10 +14,13 @@ use Filament\Tables\Table;
 
 class TravelCardSearchHistoryResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = TravelCardSearchTermHistory::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Travel Card Search History';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMagnifyingGlass;
 
     public static function canCreate(): bool

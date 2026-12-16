@@ -13,6 +13,7 @@ use Carbon\CarbonInterface;
  */
 class EateryCheckFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryCheck::class;
 
     public function definition(): array

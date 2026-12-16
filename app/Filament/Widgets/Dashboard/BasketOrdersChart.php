@@ -8,10 +8,13 @@ use App\Models\Shop\ShopOrder;
 
 class BasketOrdersChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Baskets vs Orders';
 
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
+    #[\Override]
     protected ?string $maxHeight = '300px';
 
     protected function getType(): string

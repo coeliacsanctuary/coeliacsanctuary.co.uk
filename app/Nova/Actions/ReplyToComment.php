@@ -18,8 +18,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class ReplyToComment extends Action
 {
+    #[\Override]
     public $name = 'Reply & Approve';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

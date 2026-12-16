@@ -17,8 +17,10 @@ class AnnouncementResource extends Resource
 {
     public static $model = Announcement::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = [
         'id', 'title', 'text',
     ];

@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewDiscountCode extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = DiscountCodeResource::class;
 
     protected function getHeaderActions(): array

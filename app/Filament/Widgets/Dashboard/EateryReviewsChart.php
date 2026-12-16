@@ -8,6 +8,7 @@ use App\Models\EatingOut\EateryReview;
 
 class EateryReviewsChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Eatery Reviews';
 
     protected function getType(): string

@@ -16,8 +16,10 @@ class CollectionGroupItem extends Resource
 {
     public static string $model = CollectionGroupItemModel::class;
 
+    #[\Override]
     public static $perPageViaRelationship = 200;
 
+    #[\Override]
     public static $with = ['item'];
 
     public function fields(NovaRequest $request)

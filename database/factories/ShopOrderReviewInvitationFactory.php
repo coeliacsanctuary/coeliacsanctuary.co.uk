@@ -12,6 +12,7 @@ use App\Models\Shop\ShopOrderReviewInvitation;
  */
 class ShopOrderReviewInvitationFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopOrderReviewInvitation::class;
 
     public function definition()

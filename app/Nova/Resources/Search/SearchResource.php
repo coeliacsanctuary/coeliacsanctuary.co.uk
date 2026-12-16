@@ -20,10 +20,13 @@ class SearchResource extends Resource
 {
     public static $model = Search::class;
 
+    #[\Override]
     public static $title = 'term';
 
+    #[\Override]
     public static $search = ['term'];
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

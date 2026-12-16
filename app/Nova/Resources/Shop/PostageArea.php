@@ -22,6 +22,7 @@ class PostageArea extends Resource
     /** @var class-string<ShopPostageCountryArea> */
     public static string $model = ShopPostageCountryArea::class;
 
+    #[\Override]
     public static $title = 'area';
 
     public function fields(NovaRequest $request)

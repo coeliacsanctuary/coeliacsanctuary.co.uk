@@ -12,6 +12,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 class Faq extends Repeatable
 {
+    #[\Override]
     public static $model = FaqModel::class;
 
     /**

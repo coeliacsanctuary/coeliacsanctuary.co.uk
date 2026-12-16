@@ -11,6 +11,7 @@ use App\Models\EatingOut\EaterySearchTerm;
  */
 class EaterySearchTermFactory extends Factory
 {
+    #[\Override]
     protected $model = EaterySearchTerm::class;
 
     public function definition()

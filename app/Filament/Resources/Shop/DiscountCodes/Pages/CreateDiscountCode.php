@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateDiscountCode extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = DiscountCodeResource::class;
 
     protected function getRedirectUrl(): string

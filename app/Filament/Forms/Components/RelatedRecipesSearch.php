@@ -12,6 +12,7 @@ use Livewire\Attributes\Renderless;
 
 class RelatedRecipesSearch extends Field
 {
+    #[\Override]
     protected string $view = 'filament.forms.components.related-recipes-search';
 
     protected function setUp(): void

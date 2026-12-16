@@ -36,8 +36,10 @@ class NationwideEateries extends Resource
     /** @var class-string<Eatery> */
     public static string $model = Eatery::class;
 
+    #[\Override]
     public static $title = 'name';
 
+    #[\Override]
     public static $search = ['id', 'name'];
 
     public function authorizedToView(Request $request): bool
@@ -45,6 +47,7 @@ class NationwideEateries extends Resource
         return true;
     }
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function fields(NovaRequest $request)

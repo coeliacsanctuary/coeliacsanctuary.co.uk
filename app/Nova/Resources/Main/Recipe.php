@@ -44,8 +44,10 @@ class Recipe extends Resource
 {
     public static string $model = RecipeModel::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = ['id', 'title'];
 
     public function authorizedToView(Request $request): bool

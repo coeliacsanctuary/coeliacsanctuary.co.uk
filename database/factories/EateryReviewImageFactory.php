@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  */
 class EateryReviewImageFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryReviewImage::class;
 
     public function definition()

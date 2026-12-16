@@ -12,6 +12,7 @@ use App\Models\EatingOut\NationwideBranch;
  */
 class NationwideBranchFactory extends Factory
 {
+    #[\Override]
     protected $model = NationwideBranch::class;
 
     public function definition()

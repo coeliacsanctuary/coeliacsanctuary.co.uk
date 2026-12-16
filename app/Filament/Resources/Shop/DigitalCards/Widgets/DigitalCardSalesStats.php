@@ -16,8 +16,10 @@ class DigitalCardSalesStats extends StatsOverviewWidget
     #[Locked]
     public ?Model $record = null;
 
+    #[\Override]
     protected ?string $pollingInterval = null;
 
+    #[\Override]
     protected int|array|null $columns = 2;
 
     /** @return array<Stat> */

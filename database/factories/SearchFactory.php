@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class SearchFactory extends Factory
 {
+    #[\Override]
     protected $model = Search::class;
 
     public function definition(): array

@@ -9,6 +9,7 @@ use App\Filament\Resources\Shop\Categories\CategoryResource;
 
 class EditCategory extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = CategoryResource::class;
 
     public function getRelationManagers(): array

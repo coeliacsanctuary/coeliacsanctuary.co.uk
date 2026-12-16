@@ -16,8 +16,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class AcceptAndImplementEdit extends Action
 {
+    #[\Override]
     public $name = 'Accept and Implement';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     /**

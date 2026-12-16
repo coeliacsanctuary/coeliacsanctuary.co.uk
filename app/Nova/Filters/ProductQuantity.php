@@ -16,6 +16,7 @@ class ProductQuantity extends Filter
     /**
      * @var string
      */
+    #[\Override]
     public $component = 'select-filter';
 
     /**

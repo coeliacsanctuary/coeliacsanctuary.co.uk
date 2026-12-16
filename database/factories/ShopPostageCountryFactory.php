@@ -12,6 +12,7 @@ use App\Models\Shop\ShopPostageCountry;
  */
 class ShopPostageCountryFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopPostageCountry::class;
 
     public function definition()

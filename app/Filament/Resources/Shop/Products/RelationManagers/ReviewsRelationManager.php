@@ -19,8 +19,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ReviewsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'reviews';
 
+    #[\Override]
     protected static ?string $title = 'Reviews';
 
     public function isReadOnly(): bool

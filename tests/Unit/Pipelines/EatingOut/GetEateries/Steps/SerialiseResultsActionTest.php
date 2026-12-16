@@ -9,8 +9,10 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class SerialiseResultsActionTest extends GetEateriesTestCase
 {
+    #[\Override]
     protected int $eateriesToCreate = 1;
 
+    #[\Override]
     protected int $branchesToCreate = 1;
 
     #[Test]

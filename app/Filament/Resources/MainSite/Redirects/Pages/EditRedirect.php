@@ -9,5 +9,6 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditRedirect extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = RedirectResource::class;
 }

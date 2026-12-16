@@ -19,6 +19,7 @@ class PostageCountry extends Resource
 
     protected $perPage = 50;
 
+    #[\Override]
     public static $title = 'country';
 
     public function fields(NovaRequest $request)

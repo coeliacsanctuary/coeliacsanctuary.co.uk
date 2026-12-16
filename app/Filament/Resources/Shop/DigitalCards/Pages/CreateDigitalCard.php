@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateDigitalCard extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = DigitalCardResource::class;
 
     protected function getRedirectUrl(): string

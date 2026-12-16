@@ -24,8 +24,10 @@ class PaymentRefund extends Resource
     /** @var class-string<ShopPaymentRefund> */
     public static string $model = ShopPaymentRefund::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $searchable = false;
 
     public function fieldsForIndex(NovaRequest $request): array

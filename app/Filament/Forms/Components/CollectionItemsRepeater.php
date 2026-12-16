@@ -25,6 +25,7 @@ use Illuminate\Support\Collection;
 
 class CollectionItemsRepeater extends Repeater
 {
+    #[\Override]
     protected string $view = 'filament.forms.components.collection-items-repeater';
 
     protected function setUp(): void

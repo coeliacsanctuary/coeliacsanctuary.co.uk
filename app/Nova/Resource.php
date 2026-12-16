@@ -24,6 +24,7 @@ abstract class Resource extends NovaResource
     /** @var Collection<int, Field> | null */
     protected static ?Collection $deferrableFields = null;
 
+    #[\Override]
     public static $clickAction = 'edit';
 
     protected static array $createdRelations = [];

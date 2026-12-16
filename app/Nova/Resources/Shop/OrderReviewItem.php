@@ -21,6 +21,7 @@ class OrderReviewItem extends Resource
     /** @var class-string<ShopOrderReviewItem> */
     public static string $model = ShopOrderReviewItem::class;
 
+    #[\Override]
     public static $with = ['product'];
 
     public function fields(NovaRequest $request)

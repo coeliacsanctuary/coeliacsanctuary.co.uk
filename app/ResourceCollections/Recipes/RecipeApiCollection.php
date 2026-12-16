@@ -10,6 +10,7 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class RecipeApiCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = RecipeApiResource::class;
 
     /** @return array{data: mixed} */

@@ -29,6 +29,7 @@ class Baskets extends Resource
     /** @var class-string<ShopOrder> */
     public static string $model = ShopOrder::class;
 
+    #[\Override]
     public static $clickAction = 'detail';
 
     public function fields(NovaRequest $request)

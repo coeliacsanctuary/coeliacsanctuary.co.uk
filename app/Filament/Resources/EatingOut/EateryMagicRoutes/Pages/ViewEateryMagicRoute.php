@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewEateryMagicRoute extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = EateryMagicRouteResource::class;
 
     protected function getHeaderActions(): array

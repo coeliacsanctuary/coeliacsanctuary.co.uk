@@ -21,10 +21,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class BasketResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopOrder::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Basket';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingCart;
 
     public static function canCreate(): bool

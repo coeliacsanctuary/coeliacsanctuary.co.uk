@@ -12,6 +12,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewProduct extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = ProductResource::class;
 
     protected function getHeaderActions(): array

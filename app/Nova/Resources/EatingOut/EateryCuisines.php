@@ -23,8 +23,10 @@ class EateryCuisines extends Resource
     /** @var class-string<EateryCuisine> */
     public static string $model = EateryCuisine::class;
 
+    #[\Override]
     public static $title = 'cuisine';
 
+    #[\Override]
     public static $search = ['cuisine'];
 
     public function authorizedToView(Request $request): bool

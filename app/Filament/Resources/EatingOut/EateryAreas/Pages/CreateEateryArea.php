@@ -10,6 +10,7 @@ use Livewire\Attributes\Url;
 
 class CreateEateryArea extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = EateryAreaResource::class;
 
     #[Url]

@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryOpeningTimes;
  */
 class EateryOpeningTimesFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryOpeningTimes::class;
 
     public function definition()

@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class SourcesRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'sources';
 
+    #[\Override]
     protected static ?string $title = 'Where did you find us?';
 
     public function isReadOnly(): bool

@@ -11,6 +11,7 @@ use App\Models\Collections\CollectionGroup;
  */
 class CollectionGroupFactory extends Factory
 {
+    #[\Override]
     protected $model = CollectionGroup::class;
 
     public function definition(): array

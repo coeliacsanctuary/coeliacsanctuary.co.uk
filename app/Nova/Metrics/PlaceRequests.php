@@ -14,6 +14,7 @@ class PlaceRequests extends Value
 {
     use LinkableValue;
 
+    #[\Override]
     public $icon = 'document-add';
 
     public function calculate(NovaRequest $request): LinkableValueResult

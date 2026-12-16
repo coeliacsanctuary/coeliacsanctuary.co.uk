@@ -15,6 +15,7 @@ use App\Models\Shop\ShopProduct;
  */
 class ShopOrderReviewItemFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopOrderReviewItem::class;
 
     public function definition()

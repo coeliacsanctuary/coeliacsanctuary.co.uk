@@ -9,5 +9,6 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateRedirect extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = RedirectResource::class;
 }

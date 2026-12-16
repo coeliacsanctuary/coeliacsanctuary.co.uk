@@ -15,6 +15,7 @@ use Illuminate\Support\Carbon;
  */
 class NotificationEmailFactory extends Factory
 {
+    #[\Override]
     protected $model = NotificationEmail::class;
 
     public function definition(): array

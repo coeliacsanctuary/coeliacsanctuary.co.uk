@@ -9,5 +9,6 @@ use App\Filament\Resources\Shop\MassDiscounts\MassDiscountResource;
 
 class EditMassDiscount extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = MassDiscountResource::class;
 }

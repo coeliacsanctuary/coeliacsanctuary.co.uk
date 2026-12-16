@@ -12,10 +12,13 @@ use Livewire\Attributes\Locked;
 
 class OrderDispatchSlip extends Page
 {
+    #[\Override]
     protected static string $resource = OrderResource::class;
 
+    #[\Override]
     protected static ?string $title = 'Order Dispatch Slip';
 
+    #[\Override]
     protected string $view = 'filament.pages.order-dispatch-slip';
 
     #[Locked]

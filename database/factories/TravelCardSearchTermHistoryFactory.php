@@ -11,6 +11,7 @@ use App\Models\Shop\TravelCardSearchTermHistory;
  */
 class TravelCardSearchTermHistoryFactory extends Factory
 {
+    #[\Override]
     protected $model = TravelCardSearchTermHistory::class;
 
     public function definition()

@@ -9,6 +9,7 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditCollection extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = CollectionResource::class;
 
     protected function mutateFormDataBeforeSave(array $data): array

@@ -11,6 +11,7 @@ use App\Models\Popup;
  */
 class PopupFactory extends Factory
 {
+    #[\Override]
     protected $model = Popup::class;
 
     public function definition(): array

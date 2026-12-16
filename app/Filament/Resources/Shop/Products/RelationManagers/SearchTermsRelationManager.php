@@ -22,14 +22,19 @@ use Illuminate\Support\Str;
 
 class SearchTermsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'travelCardSearchTerms';
 
+    #[\Override]
     protected static ?string $title = 'Search Terms';
 
+    #[\Override]
     protected static ?string $modelLabel = 'search term';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'term';
 
+    #[\Override]
     protected static ?string $inverseRelationship = 'products';
 
     public function isReadOnly(): bool

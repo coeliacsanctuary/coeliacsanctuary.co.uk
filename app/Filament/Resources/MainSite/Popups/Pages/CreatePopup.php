@@ -9,5 +9,6 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreatePopup extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = PopupResource::class;
 }

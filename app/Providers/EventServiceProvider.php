@@ -23,6 +23,7 @@ use Illuminate\Mail\Events\MessageSending;
 
 class EventServiceProvider extends ServiceProvider
 {
+    #[\Override]
     protected $listen = [
         OrderPaidEvent::class => [
             SendOrderConfirmationMails::class,

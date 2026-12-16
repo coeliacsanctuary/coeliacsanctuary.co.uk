@@ -20,10 +20,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CollectionResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = Collection::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolderOpen;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function getEloquentQuery(): Builder

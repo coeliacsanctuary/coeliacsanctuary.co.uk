@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Blogs\Widgets;
 
 class DetailCardViewsChart extends BlogMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Detail Card Views';
 
     protected function column(): string

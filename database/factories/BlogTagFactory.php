@@ -11,6 +11,7 @@ use App\Models\Blogs\BlogTag;
  */
 class BlogTagFactory extends Factory
 {
+    #[\Override]
     protected $model = BlogTag::class;
 
     public function definition()

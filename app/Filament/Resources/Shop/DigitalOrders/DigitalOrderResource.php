@@ -20,12 +20,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DigitalOrderResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopOrder::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Digital Order';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'order_key';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDevicePhoneMobile;
 
     public static function canCreate(): bool

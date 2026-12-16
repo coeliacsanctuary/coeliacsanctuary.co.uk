@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryAttractionRestaurant;
  */
 class EateryAttractionRestaurantFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryAttractionRestaurant::class;
 
     public function definition()

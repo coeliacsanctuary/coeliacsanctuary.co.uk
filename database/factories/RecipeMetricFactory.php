@@ -11,6 +11,7 @@ use App\Models\Recipes\RecipeMetric;
  */
 class RecipeMetricFactory extends Factory
 {
+    #[\Override]
     protected $model = RecipeMetric::class;
 
     public function definition(): array

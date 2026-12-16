@@ -15,8 +15,10 @@ class SearchesPerWeekChart extends ChartWidget
     #[Locked]
     public ?Model $record = null;
 
+    #[\Override]
     protected ?string $heading = 'Searches per week';
 
+    #[\Override]
     protected ?string $maxHeight = '200px';
 
     protected function getType(): string

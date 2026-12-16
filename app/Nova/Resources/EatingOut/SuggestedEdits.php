@@ -33,6 +33,7 @@ class SuggestedEdits extends Resource
 {
     public static $model = EaterySuggestedEdit::class;
 
+    #[\Override]
     public static $clickAction = 'preview';
 
     public function authorizedToView(Request $request): bool

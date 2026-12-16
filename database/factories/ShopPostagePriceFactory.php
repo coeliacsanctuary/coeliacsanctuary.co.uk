@@ -13,6 +13,7 @@ use App\Models\Shop\ShopPostagePrice;
  */
 class ShopPostagePriceFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopPostagePrice::class;
 
     public function definition()

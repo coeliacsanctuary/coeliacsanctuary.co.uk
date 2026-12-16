@@ -15,8 +15,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class IgnoreEateryAlertForSixMonths extends Action
 {
+    #[\Override]
     public $name = 'Ignore for 6 Months';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

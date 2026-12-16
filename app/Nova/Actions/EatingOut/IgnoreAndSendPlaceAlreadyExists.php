@@ -21,8 +21,10 @@ use ZiffMedia\NovaSelectPlus\SelectPlus;
  */
 class IgnoreAndSendPlaceAlreadyExists extends Action
 {
+    #[\Override]
     public $name = 'Ignore and send place already exists email';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

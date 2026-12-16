@@ -13,6 +13,7 @@ use App\Models\Comments\CommentReply;
  */
 class CommentReplyFactory extends Factory
 {
+    #[\Override]
     protected $model = CommentReply::class;
 
     public function definition()

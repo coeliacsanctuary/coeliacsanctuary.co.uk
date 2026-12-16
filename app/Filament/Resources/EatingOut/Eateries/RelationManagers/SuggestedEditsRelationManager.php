@@ -10,8 +10,10 @@ use Filament\Tables\Table;
 
 class SuggestedEditsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'suggestedEdits';
 
+    #[\Override]
     protected static ?string $title = 'Suggested Edits';
 
     public function table(Table $table): Table

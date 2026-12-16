@@ -11,6 +11,7 @@ use App\Models\Recipes\RecipeFeature;
  */
 class RecipeFeatureFactory extends Factory
 {
+    #[\Override]
     protected $model = RecipeFeature::class;
 
     public function definition()

@@ -9,6 +9,7 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditBlog extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = BlogResource::class;
 
     protected function mutateFormDataBeforeSave(array $data): array

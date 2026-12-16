@@ -26,6 +26,7 @@ use Livewire\Attributes\Url;
 
 class CreateEatery extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = EateryResource::class;
 
     #[Url]

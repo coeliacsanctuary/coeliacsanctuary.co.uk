@@ -11,8 +11,10 @@ use Filament\Support\RawJs;
 
 class IncomeChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Income';
 
+    #[\Override]
     protected string $defaultDateRange = 'lastYear';
 
     protected function getType(): string

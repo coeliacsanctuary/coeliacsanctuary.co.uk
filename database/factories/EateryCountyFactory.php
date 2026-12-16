@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  */
 class EateryCountyFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryCounty::class;
 
     public function definition()

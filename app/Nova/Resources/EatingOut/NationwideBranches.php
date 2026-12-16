@@ -39,10 +39,13 @@ class NationwideBranches extends Resource
     /** @var class-string<NationwideBranch> */
     public static string $model = NationwideBranch::class;
 
+    #[\Override]
     public static $title = 'name';
 
+    #[\Override]
     public static $perPageViaRelationship = 25;
 
+    #[\Override]
     public static $search = ['id', 'name', 'address', 'area.area', 'town.town', 'county.county'];
 
     public function authorizedToView(Request $request): bool

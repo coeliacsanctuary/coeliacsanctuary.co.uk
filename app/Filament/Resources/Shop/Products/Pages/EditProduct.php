@@ -10,6 +10,7 @@ use App\Models\Shop\ShopProduct;
 
 class EditProduct extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = ProductResource::class;
 
     protected function afterSave(): void

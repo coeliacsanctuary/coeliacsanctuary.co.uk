@@ -11,6 +11,7 @@ use App\Models\GooglePlacesAutocompleteCache;
  */
 class GooglePlacesAutocompleteCacheFactory extends Factory
 {
+    #[\Override]
     protected $model = GooglePlacesAutocompleteCache::class;
 
     public function definition(): array

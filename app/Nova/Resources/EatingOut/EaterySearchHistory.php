@@ -16,6 +16,7 @@ class EaterySearchHistory extends Resource
 {
     public static $model = EaterySearch::class;
 
+    #[\Override]
     public static $perPageViaRelationship = 10;
 
     public function authorizedToView(Request $request): bool

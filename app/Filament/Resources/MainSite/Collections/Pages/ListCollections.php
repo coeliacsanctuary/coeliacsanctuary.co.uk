@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListCollections extends ListRecords
 {
+    #[\Override]
     protected static string $resource = CollectionResource::class;
 
     protected function getHeaderActions(): array

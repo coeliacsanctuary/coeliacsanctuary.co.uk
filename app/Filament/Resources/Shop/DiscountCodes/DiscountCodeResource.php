@@ -22,12 +22,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DiscountCodeResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopDiscountCode::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Discount Code';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptPercent;
 
     public static function form(Schema $schema): Schema

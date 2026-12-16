@@ -11,6 +11,7 @@ use App\Models\EatingOut\EateryCuisine;
  */
 class EateryCuisineFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryCuisine::class;
 
     public function definition()

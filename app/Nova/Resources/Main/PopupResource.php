@@ -17,8 +17,10 @@ class PopupResource extends Resource
 {
     public static $model = Popup::class;
 
+    #[\Override]
     public static $with = ['media'];
 
+    #[\Override]
     public static $searchable = false;
 
     public function fields(Request $request): array

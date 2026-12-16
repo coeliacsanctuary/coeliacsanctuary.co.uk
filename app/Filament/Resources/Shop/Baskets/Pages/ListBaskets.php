@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListBaskets extends ListRecords
 {
+    #[\Override]
     protected static string $resource = BasketResource::class;
 }

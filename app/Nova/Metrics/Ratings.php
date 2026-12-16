@@ -14,6 +14,7 @@ class Ratings extends Value
 {
     use LinkableValue;
 
+    #[\Override]
     public $icon = 'star';
 
     public function calculate(NovaRequest $request): LinkableValueResult

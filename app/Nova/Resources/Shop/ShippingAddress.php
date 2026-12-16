@@ -20,8 +20,10 @@ class ShippingAddress extends Resource
     /** @var class-string<ShopShippingAddress> */
     public static string $model = ShopShippingAddress::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $search = ['id', 'line1', 'town', 'postcode'];
 
     public function fields(NovaRequest $request)

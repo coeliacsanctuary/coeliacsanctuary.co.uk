@@ -15,8 +15,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class ViewAiRecommendationData extends Action
 {
+    #[\Override]
     public $name = 'View AI Data';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): mixed

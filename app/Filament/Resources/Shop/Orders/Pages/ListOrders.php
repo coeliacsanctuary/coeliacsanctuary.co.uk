@@ -17,6 +17,7 @@ use Livewire\Component;
 
 class ListOrders extends ListRecords
 {
+    #[\Override]
     protected static string $resource = OrderResource::class;
 
     protected function getHeaderActions(): array

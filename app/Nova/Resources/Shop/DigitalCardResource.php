@@ -32,8 +32,10 @@ class DigitalCardResource extends Resource
 {
     public static $model = ShopDigitalCard::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = [
         'id', 'title', 'language', 'native_language',
     ];

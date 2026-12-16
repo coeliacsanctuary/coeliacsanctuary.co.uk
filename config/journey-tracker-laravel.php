@@ -51,5 +51,5 @@ return [
 
     'visit-threshold-minutes' => 15,
 
-    'queue' => env('JOURNEY_TRACKER_QUEUE', null),
+    'queue' => env('JOURNEY_TRACKER_QUEUE'),
 ];

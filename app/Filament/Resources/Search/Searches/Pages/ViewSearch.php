@@ -22,6 +22,7 @@ use Filament\Schemas\Schema;
 /** @property-read Schema $aiScoringForm */
 class ViewSearch extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = SearchResource::class;
 
     /** @var array<string, mixed>|null */

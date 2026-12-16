@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class LondonBoroughCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = LondonBoroughResource::class;
 }

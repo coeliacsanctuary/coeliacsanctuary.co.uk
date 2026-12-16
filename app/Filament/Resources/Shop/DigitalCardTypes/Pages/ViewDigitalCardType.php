@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewDigitalCardType extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = DigitalCardTypeResource::class;
 
     protected function getHeaderActions(): array

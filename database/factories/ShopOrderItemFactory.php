@@ -15,6 +15,7 @@ use App\Models\Shop\ShopProductVariant;
  */
 class ShopOrderItemFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopOrderItem::class;
 
     public function definition()

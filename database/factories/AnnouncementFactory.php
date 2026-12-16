@@ -12,6 +12,7 @@ use Carbon\Carbon;
  */
 class AnnouncementFactory extends Factory
 {
+    #[\Override]
     protected $model = Announcement::class;
 
     public function definition(): array

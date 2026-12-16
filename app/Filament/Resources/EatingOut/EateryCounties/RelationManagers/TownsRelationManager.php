@@ -14,10 +14,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class TownsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'towns';
 
+    #[\Override]
     protected static ?string $relatedResource = EateryTownResource::class;
 
+    #[\Override]
     protected static ?string $title = 'Towns';
 
     public function table(Table $table): Table

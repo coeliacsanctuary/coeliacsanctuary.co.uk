@@ -12,6 +12,7 @@ use App\Models\EatingOut\EateryReport;
  */
 class EateryReportFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryReport::class;
 
     public function definition()

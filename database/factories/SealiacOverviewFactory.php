@@ -14,6 +14,7 @@ use App\Models\Shop\ShopProduct;
  */
 class SealiacOverviewFactory extends Factory
 {
+    #[\Override]
     protected $model = SealiacOverview::class;
 
     public function definition()

@@ -14,6 +14,7 @@ use App\Models\Shop\ShopOrder;
  */
 class ShopDiscountCodesUsedFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopDiscountCodesUsed::class;
 
     public function definition()

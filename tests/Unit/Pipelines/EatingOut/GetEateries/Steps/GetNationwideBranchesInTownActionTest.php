@@ -16,6 +16,7 @@ use Illuminate\Support\Collection;
 
 class GetNationwideBranchesInTownActionTest extends GetEateriesTestCase
 {
+    #[\Override]
     protected int $eateriesToCreate = 1;
 
     #[Test]

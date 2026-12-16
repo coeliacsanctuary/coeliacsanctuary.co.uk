@@ -12,6 +12,7 @@ use App\Models\Comments\Comment;
  */
 class CommentFactory extends Factory
 {
+    #[\Override]
     protected $model = Comment::class;
 
     public function definition()

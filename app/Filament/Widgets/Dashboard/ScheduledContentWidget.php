@@ -18,8 +18,10 @@ use Illuminate\Support\Collection;
 
 class ScheduledContentWidget extends Widget
 {
+    #[\Override]
     protected string $view = 'filament.widgets.dashboard.scheduled-content';
 
+    #[\Override]
     protected int|string|array $columnSpan = 'full';
 
     public static function canView(): bool

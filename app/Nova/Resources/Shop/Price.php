@@ -21,6 +21,7 @@ class Price extends Resource
 {
     public static $model = ShopPrice::class;
 
+    #[\Override]
     public static $searchable = false;
 
     public function fields(Request $request): array

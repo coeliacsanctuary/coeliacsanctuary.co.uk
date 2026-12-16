@@ -15,6 +15,7 @@ use App\Models\Recipes\Recipe;
  */
 class CollectionGroupItemFactory extends Factory
 {
+    #[\Override]
     protected $model = CollectionGroupItem::class;
 
     public function definition(): array

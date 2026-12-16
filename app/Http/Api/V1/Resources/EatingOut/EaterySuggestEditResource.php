@@ -14,6 +14,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /** @mixin Eatery */
 class EaterySuggestEditResource extends JsonResource
 {
+    #[\Override]
     public static $wrap = 'data';
 
     public function toArray(Request $request): array

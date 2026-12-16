@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class RecipeListCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = RecipeDetailCardViewResource::class;
 }

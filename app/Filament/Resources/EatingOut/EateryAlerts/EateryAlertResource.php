@@ -14,8 +14,10 @@ use Filament\Tables\Table;
 
 class EateryAlertResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = EateryAlert::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBellAlert;
 
     public static function table(Table $table): Table

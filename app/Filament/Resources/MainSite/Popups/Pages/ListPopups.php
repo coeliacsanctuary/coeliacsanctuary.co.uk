@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListPopups extends ListRecords
 {
+    #[\Override]
     protected static string $resource = PopupResource::class;
 
     protected function getHeaderActions(): array

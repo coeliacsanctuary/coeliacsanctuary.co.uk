@@ -11,6 +11,7 @@ use App\Models\Recipes\RecipeMeal;
  */
 class RecipeMealFactory extends Factory
 {
+    #[\Override]
     protected $model = RecipeMeal::class;
 
     public function definition()

@@ -30,6 +30,7 @@ class Comments extends Resource
 {
     public static string $model = Comment::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

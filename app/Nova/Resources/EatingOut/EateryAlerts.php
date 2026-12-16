@@ -27,8 +27,10 @@ class EateryAlerts extends Resource
 {
     public static $model = EateryAlert::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $tableStyle = 'tight';
 
     public function authorizedToView(Request $request): bool

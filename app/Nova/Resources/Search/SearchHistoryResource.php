@@ -19,6 +19,7 @@ class SearchHistoryResource extends Resource
 {
     public static $model = SearchHistory::class;
 
+    #[\Override]
     public static $perPageViaRelationship = 10;
 
     public function authorizedToView(Request $request): bool

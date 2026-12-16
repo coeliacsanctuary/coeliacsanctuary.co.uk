@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewEatery extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = EateryResource::class;
 
     protected function getHeaderActions(): array

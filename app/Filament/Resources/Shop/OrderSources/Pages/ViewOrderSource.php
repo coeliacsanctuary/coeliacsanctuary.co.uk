@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewOrderSource extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = OrderSourceResource::class;
 
     protected function getFooterWidgets(): array

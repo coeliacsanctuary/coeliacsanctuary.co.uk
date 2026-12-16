@@ -9,5 +9,6 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateHoliday extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = HolidayResource::class;
 }

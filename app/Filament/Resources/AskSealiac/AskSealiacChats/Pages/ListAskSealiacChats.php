@@ -9,5 +9,6 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListAskSealiacChats extends ListRecords
 {
+    #[\Override]
     protected static string $resource = AskSealiacChatResource::class;
 }

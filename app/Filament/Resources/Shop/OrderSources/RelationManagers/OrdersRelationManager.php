@@ -14,8 +14,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class OrdersRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'orders';
 
+    #[\Override]
     protected static ?string $relatedResource = OrderResource::class;
 
     /** @param ShopSource $ownerRecord */

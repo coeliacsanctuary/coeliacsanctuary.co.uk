@@ -9,5 +9,6 @@ use App\Filament\Resources\Pages\BaseEditRecord;
 
 class EditEateryCounty extends BaseEditRecord
 {
+    #[\Override]
     protected static string $resource = EateryCountyResource::class;
 }

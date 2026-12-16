@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CategoriesRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'categories';
 
+    #[\Override]
     protected static ?string $title = 'Categories';
 
     public function isReadOnly(): bool

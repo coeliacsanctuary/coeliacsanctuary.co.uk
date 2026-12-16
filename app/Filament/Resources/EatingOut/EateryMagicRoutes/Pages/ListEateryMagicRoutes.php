@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListEateryMagicRoutes extends ListRecords
 {
+    #[\Override]
     protected static string $resource = EateryMagicRouteResource::class;
 
     protected function getHeaderActions(): array

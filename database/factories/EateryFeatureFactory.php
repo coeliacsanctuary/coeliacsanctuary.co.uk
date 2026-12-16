@@ -11,6 +11,7 @@ use App\Models\EatingOut\EateryFeature;
  */
 class EateryFeatureFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryFeature::class;
 
     public function definition()

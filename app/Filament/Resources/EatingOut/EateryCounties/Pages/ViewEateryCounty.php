@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewEateryCounty extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = EateryCountyResource::class;
 
     protected function getHeaderActions(): array

@@ -21,10 +21,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class EateryBoroughResource extends EateryTownResource
 {
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;
 
+    #[\Override]
     protected static ?string $modelLabel = 'borough';
 
+    #[\Override]
     protected static ?string $navigationLabel = 'London Boroughs';
 
     protected static function constrainCounty(Builder $query): Builder

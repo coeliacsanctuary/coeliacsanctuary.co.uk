@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewCategory extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = CategoryResource::class;
 
     protected function getHeaderActions(): array

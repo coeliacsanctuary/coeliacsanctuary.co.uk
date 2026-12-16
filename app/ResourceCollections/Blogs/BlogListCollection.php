@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class BlogListCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = BlogDetailCardViewResource::class;
 }

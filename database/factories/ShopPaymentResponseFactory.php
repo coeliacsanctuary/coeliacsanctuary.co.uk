@@ -12,6 +12,7 @@ use App\Models\Shop\ShopPaymentResponse;
  */
 class ShopPaymentResponseFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopPaymentResponse::class;
 
     public function definition()

@@ -45,10 +45,13 @@ class Blog extends Resource
     /** @var class-string<BlogModel> */
     public static string $model = BlogModel::class;
 
+    #[\Override]
     public static $title = 'title';
 
+    #[\Override]
     public static $search = ['id', 'title'];
 
+    #[\Override]
     public static $with = ['tags', 'media'];
 
     public function authorizedToView(Request $request): bool

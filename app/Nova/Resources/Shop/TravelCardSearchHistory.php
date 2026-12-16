@@ -19,6 +19,7 @@ class TravelCardSearchHistory extends Resource
     /** @var class-string<TravelCardSearchTermHistory> */
     public static string $model = TravelCardSearchTermHistory::class;
 
+    #[\Override]
     public static $search = ['term'];
 
     public function authorizedToView(Request $request): bool

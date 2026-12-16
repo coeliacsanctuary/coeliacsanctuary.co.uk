@@ -14,6 +14,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class BodyImageInsertGallery extends Field
 {
+    #[\Override]
     protected string $view = 'filament.forms.components.body-image-insert-gallery';
 
     protected string $collection = 'body';

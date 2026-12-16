@@ -22,8 +22,10 @@ class Payment extends Resource
     /** @var class-string<ShopPayment> */
     public static string $model = ShopPayment::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $search = ['id', 'name', 'email'];
 
     public function fields(NovaRequest $request)

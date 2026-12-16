@@ -11,6 +11,7 @@ use App\Models\GooglePlacesDetailsCache;
  */
 class GooglePlacesDetailsCacheFactory extends Factory
 {
+    #[\Override]
     protected $model = GooglePlacesDetailsCache::class;
 
     public function definition(): array

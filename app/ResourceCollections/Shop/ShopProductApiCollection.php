@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class ShopProductApiCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = ShopProductApiResource::class;
 }

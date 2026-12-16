@@ -18,6 +18,7 @@ use Illuminate\Support\Str;
  */
 class ShopOrderFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopOrder::class;
 
     public function definition()

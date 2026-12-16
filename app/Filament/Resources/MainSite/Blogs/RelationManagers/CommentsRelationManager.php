@@ -9,7 +9,9 @@ use Filament\Resources\RelationManagers\RelationManager;
 
 class CommentsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'comments';
 
+    #[\Override]
     protected static ?string $relatedResource = CommentResource::class;
 }

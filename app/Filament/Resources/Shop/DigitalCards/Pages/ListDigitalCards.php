@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListDigitalCards extends ListRecords
 {
+    #[\Override]
     protected static string $resource = DigitalCardResource::class;
 
     protected function getHeaderActions(): array

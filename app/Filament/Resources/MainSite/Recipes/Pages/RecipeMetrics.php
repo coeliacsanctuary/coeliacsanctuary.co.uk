@@ -18,8 +18,10 @@ class RecipeMetrics extends Page
 {
     use InteractsWithRecord;
 
+    #[\Override]
     protected static string $resource = RecipeResource::class;
 
+    #[\Override]
     protected string $view = 'filament.pages.recipe-metrics';
 
     public function mount(int|string $record): void

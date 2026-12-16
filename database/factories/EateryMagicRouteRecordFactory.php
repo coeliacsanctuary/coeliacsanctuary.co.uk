@@ -13,6 +13,7 @@ use App\Services\EatingOut\Collection\Configuration;
  */
 class EateryMagicRouteRecordFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryMagicRouteRecord::class;
 
     public function definition()

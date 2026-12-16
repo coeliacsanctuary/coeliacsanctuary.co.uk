@@ -14,12 +14,16 @@ abstract class FilteredStatWidget extends StatsOverviewWidget
 {
     public ?string $filter = '7';
 
+    #[\Override]
     protected int|string|array $columnSpan = 1;
 
+    #[\Override]
     protected int|array|null $columns = 1;
 
+    #[\Override]
     protected ?string $pollingInterval = null;
 
+    #[\Override]
     protected string $view = 'filament.widgets.filtered-stat';
 
     abstract protected function stat(): Stat;

@@ -28,8 +28,10 @@ class PlaceReports extends Resource
 {
     public static $model = EateryReport::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $tableStyle = 'tight';
 
     public function authorizedToView(Request $request): bool

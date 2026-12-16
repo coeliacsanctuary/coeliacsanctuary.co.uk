@@ -13,11 +13,13 @@ use App\Models\EatingOut\NationwideBranch;
 class Eateries extends Aggregator implements IsSearchable
 {
     /** @var Eatery|NationwideBranch */
+    #[\Override]
     protected $model;
 
     /**
      * @var string[]
      */
+    #[\Override]
     protected $models = [
         Eatery::class,
         NationwideBranch::class,

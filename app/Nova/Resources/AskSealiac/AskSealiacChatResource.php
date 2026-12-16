@@ -19,12 +19,15 @@ class AskSealiacChatResource extends Resource
 {
     public static $model = AskSealiacChat::class;
 
+    #[\Override]
     public static $title = 'id';
 
+    #[\Override]
     public static $search = [
         'id', 'session_id', 'chat_id',
     ];
 
+    #[\Override]
     public static $clickAction = 'detail';
 
     public function fields(Request $request): array

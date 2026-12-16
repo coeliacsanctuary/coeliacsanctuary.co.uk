@@ -10,10 +10,13 @@ use Illuminate\Support\Collection;
 
 class HydrateEateriesActionTest extends GetEateriesTestCase
 {
+    #[\Override]
     protected int $eateriesToCreate = 50;
 
+    #[\Override]
     protected int $reviewsToCreate = 50;
 
+    #[\Override]
     protected int $branchesToCreate = 50;
 
     #[Test]

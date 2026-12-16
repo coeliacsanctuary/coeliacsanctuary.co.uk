@@ -11,6 +11,7 @@ use App\Models\Shop\ShopCustomer;
  */
 class ShopCustomerFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopCustomer::class;
 
     public function definition()

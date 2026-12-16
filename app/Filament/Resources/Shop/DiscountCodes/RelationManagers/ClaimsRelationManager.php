@@ -15,8 +15,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ClaimsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'orders';
 
+    #[\Override]
     protected static ?string $title = 'Claims';
 
     public function isReadOnly(): bool

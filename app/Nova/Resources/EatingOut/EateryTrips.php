@@ -24,8 +24,10 @@ class EateryTrips extends Resource
 {
     public static $model = EateryTrip::class;
 
+    #[\Override]
     public static $title = 'key';
 
+    #[\Override]
     public static $search = ['key'];
 
     public static function label(): string

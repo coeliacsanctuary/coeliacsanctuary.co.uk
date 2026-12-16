@@ -19,6 +19,7 @@ class EateryAiDescriptionResource extends Resource
 {
     public static $model = EateryAiDescription::class;
 
+    #[\Override]
     public static $title = 'id';
 
     public function fields(Request $request): array

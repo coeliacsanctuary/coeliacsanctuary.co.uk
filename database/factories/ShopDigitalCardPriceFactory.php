@@ -12,6 +12,7 @@ use App\Models\Shop\ShopDigitalCardPrice;
  */
 class ShopDigitalCardPriceFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopDigitalCardPrice::class;
 
     public function definition()

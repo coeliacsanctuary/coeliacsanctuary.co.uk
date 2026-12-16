@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DigitalItemsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'digitalItems';
 
+    #[\Override]
     protected static ?string $title = 'Digital Items';
 
     public function isReadOnly(): bool

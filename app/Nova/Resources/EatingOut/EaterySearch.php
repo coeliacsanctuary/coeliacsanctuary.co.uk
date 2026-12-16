@@ -19,10 +19,13 @@ class EaterySearch extends Resource
 {
     public static $model = EaterySearchTerm::class;
 
+    #[\Override]
     public static $title = 'term';
 
+    #[\Override]
     public static $search = ['term'];
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

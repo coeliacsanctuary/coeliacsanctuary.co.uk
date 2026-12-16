@@ -12,6 +12,7 @@ use App\Models\SearchHistory;
  */
 class SearchHistoryFactory extends Factory
 {
+    #[\Override]
     protected $model = SearchHistory::class;
 
     public function definition(): array

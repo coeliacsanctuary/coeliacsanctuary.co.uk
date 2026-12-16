@@ -18,8 +18,10 @@ class BlogMetrics extends Page
 {
     use InteractsWithRecord;
 
+    #[\Override]
     protected static string $resource = BlogResource::class;
 
+    #[\Override]
     protected string $view = 'filament.pages.blog-metrics';
 
     public function mount(int|string $record): void

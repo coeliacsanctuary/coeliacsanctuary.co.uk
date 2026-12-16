@@ -14,10 +14,13 @@ use Filament\Tables\Table;
 
 class OrderReviewResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopOrderReview::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Order Review';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
     public static function canCreate(): bool

@@ -28,6 +28,7 @@ class EateryMagicRoutesResource extends Resource
 {
     public static $model = EateryMagicRouteRecord::class;
 
+    #[\Override]
     public static $title = 'id';
 
     public function fields(Request $request): array

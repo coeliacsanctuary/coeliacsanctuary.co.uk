@@ -39,8 +39,10 @@ class PlaceRecommendations extends Resource
 {
     public static $model = EateryRecommendation::class;
 
+    #[\Override]
     public static $clickAction = 'preview';
 
+    #[\Override]
     public static $search = ['place_name', 'place_location', 'place_details'];
 
     public function authorizedToView(Request $request): bool

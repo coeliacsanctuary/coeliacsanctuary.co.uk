@@ -11,6 +11,7 @@ use App\Models\GoogleGeocodeCache;
  */
 class GoogleGeocodeCacheFactory extends Factory
 {
+    #[\Override]
     protected $model = GoogleGeocodeCache::class;
 
     public function definition(): array

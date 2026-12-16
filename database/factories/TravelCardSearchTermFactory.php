@@ -11,6 +11,7 @@ use App\Models\Shop\TravelCardSearchTerm;
  */
 class TravelCardSearchTermFactory extends Factory
 {
+    #[\Override]
     protected $model = TravelCardSearchTerm::class;
 
     public function definition()

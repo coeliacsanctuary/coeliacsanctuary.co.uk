@@ -25,8 +25,10 @@ class Countries extends Resource
     /** @var class-string<EateryCounty> */
     public static string $model = EateryCountry::class;
 
+    #[\Override]
     public static $title = 'country';
 
+    #[\Override]
     public static $search = ['country'];
 
     public function fields(NovaRequest $request)

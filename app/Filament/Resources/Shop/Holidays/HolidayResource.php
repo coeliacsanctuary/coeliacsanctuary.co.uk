@@ -19,10 +19,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class HolidayResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopHoliday::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Holiday';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
     /** @param ShopHoliday|null $record */

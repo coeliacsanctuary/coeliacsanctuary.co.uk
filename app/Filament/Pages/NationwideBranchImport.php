@@ -33,8 +33,10 @@ class NationwideBranchImport extends Page implements HasTable
 {
     use InteractsWithTable;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUpTray;
 
+    #[\Override]
     protected static ?string $title = 'Nationwide Branch Import';
 
     public string $step = 'upload';

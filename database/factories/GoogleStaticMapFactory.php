@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
  */
 class GoogleStaticMapFactory extends Factory
 {
+    #[\Override]
     protected $model = GoogleStaticMap::class;
 
     public function definition()

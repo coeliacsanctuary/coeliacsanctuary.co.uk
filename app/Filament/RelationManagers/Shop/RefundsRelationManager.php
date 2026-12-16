@@ -10,8 +10,10 @@ use Filament\Tables\Table;
 
 class RefundsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'refunds';
 
+    #[\Override]
     protected static ?string $title = 'Refunds';
 
     public function isReadOnly(): bool

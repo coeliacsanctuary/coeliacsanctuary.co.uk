@@ -19,12 +19,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class MassDiscountResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopMassDiscount::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Mass Discount';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
     /** @param ShopMassDiscount $record */

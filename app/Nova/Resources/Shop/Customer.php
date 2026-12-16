@@ -21,8 +21,10 @@ class Customer extends Resource
     /** @var class-string<ShopCustomer> */
     public static string $model = ShopCustomer::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
+    #[\Override]
     public static $search = ['id', 'name', 'email'];
 
     public function fields(NovaRequest $request)

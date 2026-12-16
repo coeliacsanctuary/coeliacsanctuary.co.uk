@@ -14,8 +14,10 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class EngagementStatsRow extends DashboardStatsRow
 {
+    #[\Override]
     protected ?string $heading = 'Engagement';
 
+    #[\Override]
     protected int|array|null $columns = ['@xl' => 5, '!@lg' => 5];
 
     /** @return array<Stat> */

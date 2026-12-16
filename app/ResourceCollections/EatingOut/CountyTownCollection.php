@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class CountyTownCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = CountyTownResource::class;
 }

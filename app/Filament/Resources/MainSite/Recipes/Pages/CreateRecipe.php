@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateRecipe extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = RecipeResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array

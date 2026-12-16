@@ -13,6 +13,7 @@ use App\Models\EatingOut\NationwideBranch;
  */
 class EateryReviewFactory extends Factory
 {
+    #[\Override]
     protected $model = EateryReview::class;
 
     public function definition()

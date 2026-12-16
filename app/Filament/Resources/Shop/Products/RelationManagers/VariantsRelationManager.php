@@ -17,10 +17,13 @@ use Filament\Tables\Table;
 
 class VariantsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'variants';
 
+    #[\Override]
     protected static ?string $title = 'Variants';
 
+    #[\Override]
     protected static ?string $modelLabel = 'variant';
 
     public function isReadOnly(): bool

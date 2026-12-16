@@ -13,6 +13,7 @@ use Filament\Schemas\Schema;
 
 class ViewDigitalCard extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = DigitalCardResource::class;
 
     protected function getHeaderActions(): array

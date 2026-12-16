@@ -54,8 +54,10 @@ class Eateries extends Resource
     /** @var class-string<Eatery> */
     public static string $model = Eatery::class;
 
+    #[\Override]
     public static $title = 'name';
 
+    #[\Override]
     public static $search = ['id', 'name', 'area.area', 'town.town', 'county.county'];
 
     public function authorizedToReplicate(Request $request): bool

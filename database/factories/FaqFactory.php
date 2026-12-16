@@ -12,6 +12,7 @@ use App\Models\Faqs\Faq;
  */
 class FaqFactory extends Factory
 {
+    #[\Override]
     protected $model = Faq::class;
 
     public function definition(): array

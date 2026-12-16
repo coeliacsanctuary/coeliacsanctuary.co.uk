@@ -14,6 +14,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class ShopLiveProducts extends BooleanFilter
 {
+    #[\Override]
     public $name = 'Live';
 
     /** @var Builder<ShopProduct> */

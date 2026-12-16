@@ -14,6 +14,7 @@ use Laravel\Nova\Fields\ActionFields;
 
 class PushDigitalCardToWalletPasses extends Action
 {
+    #[\Override]
     public $name = 'Push content to wallet passes';
 
     /**

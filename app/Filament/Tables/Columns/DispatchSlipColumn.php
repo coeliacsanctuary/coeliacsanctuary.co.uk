@@ -8,6 +8,7 @@ use Filament\Tables\Columns\Column;
 
 class DispatchSlipColumn extends Column
 {
+    #[\Override]
     protected string $view = 'filament.tables.columns.dispatch-slip-column';
 
     protected function setUp(): void

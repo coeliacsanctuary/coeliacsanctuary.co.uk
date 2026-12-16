@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ViewRecord;
 
 class ViewPostagePrice extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = PostagePriceResource::class;
 
     protected function getHeaderActions(): array

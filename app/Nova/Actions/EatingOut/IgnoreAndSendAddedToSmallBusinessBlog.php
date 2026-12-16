@@ -16,8 +16,10 @@ use Laravel\Nova\Fields\ActionFields;
  */
 class IgnoreAndSendAddedToSmallBusinessBlog extends Action
 {
+    #[\Override]
     public $name = 'Ignore and send added to small business blog email';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

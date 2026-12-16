@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListBlogs extends ListRecords
 {
+    #[\Override]
     protected static string $resource = BlogResource::class;
 
     protected function getHeaderActions(): array

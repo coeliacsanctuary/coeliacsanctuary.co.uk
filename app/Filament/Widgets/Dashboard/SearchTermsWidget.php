@@ -20,8 +20,10 @@ abstract class SearchTermsWidget extends Widget implements HasSchemas
     /** @var array<string, mixed>|null */
     public ?array $filters = [];
 
+    #[\Override]
     protected string $view = 'filament.widgets.dashboard.search-terms';
 
+    #[\Override]
     protected int|string|array $columnSpan = ['default' => 1, 'lg' => 2];
 
     protected string $defaultDateRange = 'last7';

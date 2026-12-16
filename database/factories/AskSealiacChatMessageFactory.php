@@ -12,6 +12,7 @@ use App\Models\AskSealiacChatMessage;
  */
 class AskSealiacChatMessageFactory extends Factory
 {
+    #[\Override]
     protected $model = AskSealiacChatMessage::class;
 
     public function definition(): array

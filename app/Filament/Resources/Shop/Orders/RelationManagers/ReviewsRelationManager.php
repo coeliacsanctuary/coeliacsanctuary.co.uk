@@ -9,10 +9,13 @@ use Filament\Resources\RelationManagers\RelationManager;
 
 class ReviewsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'reviews';
 
+    #[\Override]
     protected static ?string $relatedResource = OrderReviewResource::class;
 
+    #[\Override]
     protected static ?string $title = 'Review';
 
     public function isReadOnly(): bool

@@ -21,6 +21,7 @@ class ShippingMethod extends Resource
 {
     public static $model = ShopShippingMethod::class;
 
+    #[\Override]
     public static $title = 'shipping_method';
 
     public function fields(Request $request): array

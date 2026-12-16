@@ -21,12 +21,16 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DigitalCardTypeResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = ShopDigitalCardType::class;
 
+    #[\Override]
     protected static ?string $modelLabel = 'Digital Card Type';
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function canCreate(): bool

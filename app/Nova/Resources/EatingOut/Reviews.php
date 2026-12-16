@@ -35,12 +35,15 @@ class Reviews extends Resource
 {
     public static $model = EateryReview::class;
 
+    #[\Override]
     public static $title = 'name';
 
+    #[\Override]
     public static $search = [
         'id',
     ];
 
+    #[\Override]
     public static $clickAction = 'detail';
 
     public function authorizedToView(Request $request): bool

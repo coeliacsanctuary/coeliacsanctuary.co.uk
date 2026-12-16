@@ -16,6 +16,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Body extends Textarea
 {
+    #[\Override]
     protected string $view = 'filament.forms.components.body';
 
     protected bool $hasToolbar = true;

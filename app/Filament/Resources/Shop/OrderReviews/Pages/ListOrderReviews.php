@@ -12,6 +12,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListOrderReviews extends ListRecords
 {
+    #[\Override]
     protected static string $resource = OrderReviewResource::class;
 
     /** @return array<int, class-string> */

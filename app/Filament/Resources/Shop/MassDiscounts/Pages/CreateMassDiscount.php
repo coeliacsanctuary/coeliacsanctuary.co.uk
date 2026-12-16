@@ -9,5 +9,6 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateMassDiscount extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = MassDiscountResource::class;
 }

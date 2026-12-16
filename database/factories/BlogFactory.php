@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
  */
 class BlogFactory extends Factory
 {
+    #[\Override]
     protected $model = Blog::class;
 
     public function definition()

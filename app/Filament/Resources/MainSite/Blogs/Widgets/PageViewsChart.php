@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Blogs\Widgets;
 
 class PageViewsChart extends BlogMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Views';
 
     protected function column(): string

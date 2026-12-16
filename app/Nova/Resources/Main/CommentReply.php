@@ -24,6 +24,7 @@ class CommentReply extends Resource
 {
     public static string $model = \App\Models\Comments\CommentReply::class;
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

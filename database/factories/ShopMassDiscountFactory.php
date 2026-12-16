@@ -13,6 +13,7 @@ use Carbon\Carbon;
  */
 class ShopMassDiscountFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopMassDiscount::class;
 
     public function definition()

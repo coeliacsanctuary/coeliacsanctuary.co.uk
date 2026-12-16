@@ -14,6 +14,7 @@ class Comments extends Value
 {
     use LinkableValue;
 
+    #[\Override]
     public $icon = 'chat-alt';
 
     public function calculate(NovaRequest $request): LinkableValueResult

@@ -15,6 +15,7 @@ use Livewire\Attributes\On;
 
 class ViewOrder extends ViewRecord
 {
+    #[\Override]
     protected static string $resource = OrderResource::class;
 
     protected function getHeaderActions(): array

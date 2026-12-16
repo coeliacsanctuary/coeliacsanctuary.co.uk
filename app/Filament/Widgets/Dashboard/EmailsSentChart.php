@@ -8,6 +8,7 @@ use App\Models\NotificationEmail;
 
 class EmailsSentChart extends DashboardChart
 {
+    #[\Override]
     protected ?string $heading = 'Emails Sent';
 
     protected function getType(): string

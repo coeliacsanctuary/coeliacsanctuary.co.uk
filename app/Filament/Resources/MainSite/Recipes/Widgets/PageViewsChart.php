@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Recipes\Widgets;
 
 class PageViewsChart extends RecipeMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Views';
 
     protected function column(): string

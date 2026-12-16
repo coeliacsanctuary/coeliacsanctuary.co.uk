@@ -22,10 +22,13 @@ use Illuminate\Database\Eloquent\Builder;
 
 class BlogResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = Blog::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function getEloquentQuery(): Builder

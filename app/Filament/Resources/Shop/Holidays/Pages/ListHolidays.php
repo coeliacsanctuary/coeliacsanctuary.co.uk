@@ -10,6 +10,7 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListHolidays extends ListRecords
 {
+    #[\Override]
     protected static string $resource = HolidayResource::class;
 
     protected function getHeaderActions(): array

@@ -15,8 +15,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class RejectEdit extends Action
 {
+    #[\Override]
     public $name = 'Reject';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

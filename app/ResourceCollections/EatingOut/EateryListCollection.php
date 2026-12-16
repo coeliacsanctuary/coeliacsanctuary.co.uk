@@ -9,5 +9,6 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class EateryListCollection extends ResourceCollection
 {
+    #[\Override]
     public $collects = EateryListResource::class;
 }

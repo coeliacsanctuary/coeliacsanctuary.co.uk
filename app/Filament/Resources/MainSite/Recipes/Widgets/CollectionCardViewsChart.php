@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Recipes\Widgets;
 
 class CollectionCardViewsChart extends RecipeMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Collection Card Views';
 
     protected function column(): string

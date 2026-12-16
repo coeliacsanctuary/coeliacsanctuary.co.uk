@@ -12,6 +12,7 @@ use Livewire\Attributes\Url;
 
 class CreateProduct extends CreateRecord
 {
+    #[\Override]
     protected static string $resource = ProductResource::class;
 
     #[Url]

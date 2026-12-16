@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  */
 class ShopDigitalCardFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopDigitalCard::class;
 
     public function definition()

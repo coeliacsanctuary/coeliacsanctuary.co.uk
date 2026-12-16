@@ -9,8 +9,10 @@ use Illuminate\Support\Collection;
 
 class SerialiseBrowseResultsActionTest extends GetEateriesTestCase
 {
+    #[\Override]
     protected int $eateriesToCreate = 1;
 
+    #[\Override]
     protected int $branchesToCreate = 1;
 
     #[Test]

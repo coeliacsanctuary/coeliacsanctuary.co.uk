@@ -22,12 +22,16 @@ use Filament\Tables\Table;
 
 class EateryCountyResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = EateryCounty::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'county';
 
+    #[\Override]
     protected static ?string $navigationLabel = 'Counties';
 
     public static function form(Schema $schema): Schema

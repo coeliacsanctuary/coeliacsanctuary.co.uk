@@ -13,8 +13,10 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ProductsRelationManager extends RelationManager
 {
+    #[\Override]
     protected static string $relationship = 'products';
 
+    #[\Override]
     protected static ?string $relatedResource = ProductResource::class;
 
     public function table(Table $table): Table

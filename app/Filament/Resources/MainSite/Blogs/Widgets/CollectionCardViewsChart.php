@@ -6,6 +6,7 @@ namespace App\Filament\Resources\MainSite\Blogs\Widgets;
 
 class CollectionCardViewsChart extends BlogMetricChart
 {
+    #[\Override]
     protected ?string $heading = 'Collection Card Views';
 
     protected function column(): string

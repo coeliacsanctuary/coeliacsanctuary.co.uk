@@ -15,8 +15,10 @@ class EateryAttractionRestaurantResource extends Resource
 {
     public static $model = EateryAttractionRestaurant::class;
 
+    #[\Override]
     public static $title = 'id';
 
+    #[\Override]
     public static $search = [
         'id', 'restaurant_name', 'info',
     ];

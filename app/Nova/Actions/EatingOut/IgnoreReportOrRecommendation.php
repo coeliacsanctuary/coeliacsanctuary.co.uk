@@ -17,8 +17,10 @@ use Laravel\Nova\Http\Requests\NovaRequest;
  */
 class IgnoreReportOrRecommendation extends Action
 {
+    #[\Override]
     public $name = 'Ignore';
 
+    #[\Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

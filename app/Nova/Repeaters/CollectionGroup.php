@@ -13,6 +13,7 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 class CollectionGroup extends Repeatable
 {
+    #[\Override]
     public static $model = \App\Models\Collections\CollectionGroup::class;
 
     /**

@@ -26,14 +26,19 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 
 class EateryMagicRouteResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = EateryMagicRouteRecord::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'id';
 
+    #[\Override]
     protected static ?string $modelLabel = 'magic route';
 
+    #[\Override]
     protected static ?string $navigationLabel = 'Magic Routes';
 
     public static function getEloquentQuery(): Builder

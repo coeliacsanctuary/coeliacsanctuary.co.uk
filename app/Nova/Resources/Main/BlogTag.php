@@ -18,8 +18,10 @@ class BlogTag extends Resource
 {
     public static string $model = BlogTagModel::class;
 
+    #[\Override]
     public static $title = 'novaTitle';
 
+    #[\Override]
     public static $search = ['tag'];
 
     public function fields(NovaRequest $request)

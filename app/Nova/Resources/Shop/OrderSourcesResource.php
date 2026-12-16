@@ -18,12 +18,15 @@ class OrderSourcesResource extends Resource
 {
     public static $model = ShopSource::class;
 
+    #[\Override]
     public static $title = 'source';
 
+    #[\Override]
     public static $search = [
         'id', 'source',
     ];
 
+    #[\Override]
     public static $clickAction = 'view';
 
     public static function authorizedToCreate(Request $request)

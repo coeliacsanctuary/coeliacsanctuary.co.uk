@@ -12,6 +12,7 @@ use App\Models\Shop\ShopPostageCountry;
  */
 class ShopCustomsFeeFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopCustomsFee::class;
 
     public function definition()

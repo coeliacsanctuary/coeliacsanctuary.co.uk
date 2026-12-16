@@ -18,14 +18,19 @@ use Filament\Tables\Table;
 
 class EateryCuisineResource extends BaseResource
 {
+    #[\Override]
     protected static ?string $model = EateryCuisine::class;
 
+    #[\Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFire;
 
+    #[\Override]
     protected static ?string $recordTitleAttribute = 'cuisine';
 
+    #[\Override]
     protected static ?string $modelLabel = 'cuisine';
 
+    #[\Override]
     protected static ?string $navigationLabel = 'Cuisines';
 
     public static function form(Schema $schema): Schema

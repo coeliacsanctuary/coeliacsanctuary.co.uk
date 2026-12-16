@@ -12,6 +12,7 @@ use App\Models\Shop\ShopProduct;
  */
 class ShopFeedbackFactory extends Factory
 {
+    #[\Override]
     protected $model = ShopFeedback::class;
 
     public function definition()
