@@ -43,7 +43,7 @@
                     <p class="text-primary-600 dark:text-primary-400 text-xs font-medium tracking-wide uppercase">
                         Sealiac
                     </p>
-                    <div class="prose prose-sm dark:prose-invert mt-1 max-w-none break-words">
+                    <div class="prose prose-sm mt-1 max-w-none break-words dark:prose-invert">
                         {!! $turn['response'] !!}
                     </div>
                 </div>

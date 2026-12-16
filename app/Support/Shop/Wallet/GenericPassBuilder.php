@@ -7,6 +7,7 @@ namespace App\Support\Shop\Wallet;
 use Spatie\LaravelMobilePass\Builders\Google\Entities\Image;
 use Spatie\LaravelMobilePass\Builders\Google\GenericPassBuilder as BaseGenericPassBuilder;
 use Spatie\LaravelMobilePass\Builders\Google\Validators\GooglePassObjectValidator;
+use Override;
 
 class GenericPassBuilder extends BaseGenericPassBuilder
 {
@@ -14,6 +15,7 @@ class GenericPassBuilder extends BaseGenericPassBuilder
 
     protected ?Image $logo = null;
 
+    #[Override]
     protected ?Image $hero = null;
 
     protected static function validator(): GooglePassObjectValidator

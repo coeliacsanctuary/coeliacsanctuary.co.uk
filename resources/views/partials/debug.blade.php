@@ -11,11 +11,11 @@
         <div>Breakpoint</div>
         <div>
             <span class="xxs:hidden">xxxs</span>
-            <span class="xxs:max-xs:block hidden">xxs</span>
-            <span class="xs:max-sm:block hidden">xs</span>
+            <span class="hidden xxs:max-xs:block">xxs</span>
+            <span class="hidden xs:max-sm:block">xs</span>
             <span class="hidden sm:max-md:block">sm</span>
-            <span class="md:max-xmd:block hidden">md</span>
-            <span class="xmd:max-lg:block hidden">xmd</span>
+            <span class="hidden md:max-xmd:block">md</span>
+            <span class="hidden xmd:max-lg:block">xmd</span>
             <span class="hidden lg:max-xl:block">lg</span>
             <span class="hidden xl:max-2xl:block">xl</span>
             <span class="hidden 2xl:block">2xl</span>

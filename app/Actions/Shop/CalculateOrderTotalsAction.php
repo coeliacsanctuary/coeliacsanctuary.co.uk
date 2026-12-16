@@ -51,7 +51,7 @@ class CalculateOrderTotalsAction
                 ->where('shipping_method_id', $shippingMethod)
                 ->where('max_weight', '>=', $totalWeight)
                 ->orderBy('max_weight')
-                ->firstOr(fn () => throw new RuntimeException('Can not calculate postage'));
+                ->firstOr(fn (): never => throw new RuntimeException('Can not calculate postage'));
 
             $postage = $postagePrice->price;
         }

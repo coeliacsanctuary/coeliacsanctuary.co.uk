@@ -21,7 +21,7 @@ class LiveScope implements Scope
     public function apply(Builder $builder, Model $model): void
     {
         if ($this->field instanceof Closure) {
-            $builder->where(fn (Builder $builder) => call_user_func($this->field, $builder));
+            $builder->where(fn (Builder $builder): mixed => call_user_func($this->field, $builder));
 
             return;
         }

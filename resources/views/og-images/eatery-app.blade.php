@@ -5,7 +5,7 @@
 @vite('resources/js/app.ts')
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
 
-<div class="bg-primary-light relative flex h-[630px] w-[1200px] overflow-hidden object-cover">
+<div class="relative flex h-[630px] w-[1200px] overflow-hidden bg-primary-light object-cover">
     <div class="flex flex-1 flex-col">
         <div class="flex-1">
             <div class="relative z-20 flex w-full flex-col items-center justify-center space-x-6 p-6">
@@ -13,11 +13,11 @@
             </div>
         </div>
 
-        <div class="border-secondary ml-8 border-t-4">
-            <span class="font-coeliac mt-6 block w-full text-center text-3xl"> Our Eating Out app </span>
+        <div class="ml-8 border-t-4 border-secondary">
+            <span class="mt-6 block w-full text-center font-coeliac text-3xl"> Our Eating Out app </span>
 
             <div class="z-20 grid grid-cols-4 gap-4 p-6 font-sans">
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path d="M5.223 2.25c-.497 0-.974.198-1.325.55l-1.3 1.298A3.75 3.75 0 0 0 7.5 9.75c.627.47 1.406.75 2.25.75.844 0 1.624-.28 2.25-.75.626.47 1.406.75 2.25.75.844 0 1.623-.28 2.25-.75a3.75 3.75 0 0 0 4.902-5.652l-1.3-1.299a1.875 1.875 0 0 0-1.325-.549H5.223Z" />
                         <path
@@ -29,7 +29,7 @@
                     <span class="text-center text-3xl font-semibold"> {{ number_format($eateries) }} </span>
                     <span class="text-center text-xl"> Places to eat </span>
                 </div>
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path
                             fill-rule="evenodd"
@@ -40,7 +40,7 @@
                     <span class="text-center text-3xl font-semibold"> {{ number_format($attractions) }} </span>
                     <span class="text-center text-xl"> Attractions </span>
                 </div>
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path d="M19.006 3.705a.75.75 0 1 0-.512-1.41L6 6.838V3a.75.75 0 0 0-.75-.75h-1.5A.75.75 0 0 0 3 3v4.93l-1.006.365a.75.75 0 0 0 .512 1.41l16.5-6Z" />
                         <path
@@ -52,7 +52,7 @@
                     <span class="text-center text-3xl font-semibold"> {{ number_format($hotels) }} </span>
                     <span class="text-center text-xl"> Hotels / B&Bs </span>
                 </div>
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path
                             fill-rule="evenodd"
