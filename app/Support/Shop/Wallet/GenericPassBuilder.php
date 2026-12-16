@@ -37,7 +37,7 @@ class GenericPassBuilder extends BaseGenericPassBuilder
         return $this;
     }
 
-    public function setHeroImageUrl(string $url): self
+    public function setHeroImageUrl(string $url): static
     {
         $this->hero = Image::fromUrl($url);
 

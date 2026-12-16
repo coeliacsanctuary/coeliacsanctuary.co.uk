@@ -23,7 +23,7 @@ class WteNationwideImport implements Import, WithHeadingRow
 
     /**
      * @param  Collection<int, Collection<array-key, mixed>>  $collection
-     * @return Collection<int, Collection<int|string, mixed>>
+     * @return Collection<int, Collection<string, mixed>>
      */
     public function collection(Collection $collection): Collection
     {
@@ -46,6 +46,7 @@ class WteNationwideImport implements Import, WithHeadingRow
         });
     }
 
+    /** @param  array<string, mixed>  $item */
     protected function findLatLng(array &$item): void
     {
         /** @var LatLng $result */
@@ -55,6 +56,7 @@ class WteNationwideImport implements Import, WithHeadingRow
         $item['lng'] = $result->lng;
     }
 
+    /** @param  array<string, mixed>  $item */
     protected function findCountry(array &$item): void
     {
         $countryName = $item['country']['name'];
@@ -70,6 +72,7 @@ class WteNationwideImport implements Import, WithHeadingRow
         ];
     }
 
+    /** @param  array<string, mixed>  $item */
     protected function findCounty(array &$item): void
     {
         $countyName = $item['county']['name'];
@@ -100,6 +103,7 @@ class WteNationwideImport implements Import, WithHeadingRow
         ];
     }
 
+    /** @param  array<string, mixed>  $item */
     protected function findTown(array &$item): void
     {
         $townName = $item['town']['name'];
@@ -134,6 +138,7 @@ class WteNationwideImport implements Import, WithHeadingRow
         ];
     }
 
+    /** @param  array<string, mixed>  $item */
     protected function findArea(array &$item): void
     {
         $areaName = $item['area']['name'];
