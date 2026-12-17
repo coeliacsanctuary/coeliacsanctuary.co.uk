@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * @mixin Model
  * @property int $id
- * @method array{_rankingInfo: array{userScore: int, firstMatchedWord: int}} scoutMetadata()
+ * @method array{_rankingInfo: array{userScore: int, firstMatchedWord: int, nbExactWords: int}} scoutMetadata()
  */
 interface IsSearchable
 {

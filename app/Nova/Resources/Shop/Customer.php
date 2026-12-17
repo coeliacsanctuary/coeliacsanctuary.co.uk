@@ -11,6 +11,7 @@ use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopCustomer> */
 /**
@@ -21,8 +22,10 @@ class Customer extends Resource
     /** @var class-string<ShopCustomer> */
     public static string $model = ShopCustomer::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $search = ['id', 'name', 'email'];
 
     public function fields(NovaRequest $request)

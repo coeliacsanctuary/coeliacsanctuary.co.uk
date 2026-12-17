@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryReview;
 use App\Models\EatingOut\NationwideBranch;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryReview>
  */
 class EateryReviewFactory extends Factory
 {
+    #[Override]
     protected $model = EateryReview::class;
 
     public function definition()

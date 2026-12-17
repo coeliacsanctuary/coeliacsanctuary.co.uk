@@ -9,9 +9,11 @@ use Laravel\Nova\Fields\Repeater\Repeatable;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class Faq extends Repeatable
 {
+    #[Override]
     public static $model = FaqModel::class;
 
     /**

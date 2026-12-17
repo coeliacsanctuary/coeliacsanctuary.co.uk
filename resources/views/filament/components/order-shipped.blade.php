@@ -7,7 +7,12 @@
         @if ($state === \App\Enums\Shop\OrderState::PAID)
             <span>No, order not printed yet</span>
         @elseif ($state === \App\Enums\Shop\OrderState::READY)
-            <x-filament::button color="success" size="sm" :style="'width: ' . $width" x-on:click.stop="{{ $shipAction }}">
+            <x-filament::button
+                color="success"
+                size="sm"
+                :style="'width: ' . $width"
+                x-on:click.stop="{{ $shipAction }}"
+            >
                 Mark As Shipped
             </x-filament::button>
         @endif

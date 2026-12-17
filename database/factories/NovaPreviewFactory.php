@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\NovaPreview;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\NovaPreview>
  */
 class NovaPreviewFactory extends Factory
 {
+    #[Override]
     protected $model = NovaPreview::class;
 
     public function definition(): array

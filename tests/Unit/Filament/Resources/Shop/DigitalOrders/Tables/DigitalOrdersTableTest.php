@@ -119,7 +119,7 @@ class DigitalOrdersTableTest extends TestCase
     public function itCanBeSearchedById(): void
     {
         $order = $this->build(ShopOrder::class)->asPaid()->create(['is_digital_only' => true]);
-        $other = $this->build(ShopOrder::class)->asPaid()->create(['is_digital_only' => true]);
+        $other = $this->build(ShopOrder::class)->asPaid()->create(['is_digital_only' => true, 'order_key' => 'other-order']);
 
         Livewire::test(ListDigitalOrders::class)
             ->searchTable((string) $order->id)

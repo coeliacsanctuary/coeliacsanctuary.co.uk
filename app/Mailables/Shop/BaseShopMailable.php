@@ -10,9 +10,11 @@ use App\Mailables\BaseMailable;
 use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopProduct;
 use Carbon\Carbon;
+use Override;
 
 abstract class BaseShopMailable extends BaseMailable
 {
+    #[Override]
     protected string $emailKey = '';
 
     public function __construct(protected ShopOrder $order, ?string $emailKey = null)

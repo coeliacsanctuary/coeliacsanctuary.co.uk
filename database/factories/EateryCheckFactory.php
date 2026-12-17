@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryCheck;
 use Carbon\CarbonInterface;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryCheck>
  */
 class EateryCheckFactory extends Factory
 {
+    #[Override]
     protected $model = EateryCheck::class;
 
     public function definition(): array

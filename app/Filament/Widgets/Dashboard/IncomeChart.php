@@ -8,11 +8,14 @@ use App\Enums\Shop\OrderState;
 use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopPaymentRefund;
 use Filament\Support\RawJs;
+use Override;
 
 class IncomeChart extends DashboardChart
 {
+    #[Override]
     protected ?string $heading = 'Income';
 
+    #[Override]
     protected string $defaultDateRange = 'lastYear';
 
     protected function getType(): string

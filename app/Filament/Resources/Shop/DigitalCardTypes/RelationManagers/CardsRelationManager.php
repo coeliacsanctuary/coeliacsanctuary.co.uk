@@ -9,11 +9,14 @@ use App\Models\Shop\ShopDigitalCard;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class CardsRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'cards';
 
+    #[Override]
     protected static ?string $relatedResource = DigitalCardResource::class;
 
     public function table(Table $table): Table

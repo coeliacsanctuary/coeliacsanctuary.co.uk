@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Announcement;
 use Carbon\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Announcement>
  */
 class AnnouncementFactory extends Factory
 {
+    #[Override]
     protected $model = Announcement::class;
 
     public function definition(): array

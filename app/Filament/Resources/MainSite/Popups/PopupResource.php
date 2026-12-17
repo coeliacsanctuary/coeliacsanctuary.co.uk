@@ -15,13 +15,17 @@ use BackedEnum;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class PopupResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = Popup::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;
 
+    #[Override]
     protected static ?string $modelLabel = 'Site Popup';
 
     public static function form(Schema $schema): Schema

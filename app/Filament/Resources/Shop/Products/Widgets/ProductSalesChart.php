@@ -12,18 +12,23 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
+use Override;
 
 class ProductSalesChart extends ChartWidget
 {
     #[Locked]
     public ?Model $record = null;
 
+    #[Override]
     public ?string $filter = '7';
 
+    #[Override]
     protected ?string $heading = 'Sales';
 
+    #[Override]
     protected ?string $maxHeight = '300px';
 
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     protected function getType(): string
@@ -47,7 +52,7 @@ class ProductSalesChart extends ChartWidget
     {
         $sales = $this->salesPerDay();
 
-        return 'Latest: ' . number_format((int) end($sales)) . ' / Total: ' . number_format(array_sum($sales));
+        return 'Latest: ' . number_format((int) array_last($sales)) . ' / Total: ' . number_format(array_sum($sales));
     }
 
     /** @return array<string, mixed> */

@@ -9,12 +9,14 @@ use App\Models\Collections\CollectionGroupItem;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
 use App\Models\Recipes\Recipe;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Collections\CollectionGroupItem>
  */
 class CollectionGroupItemFactory extends Factory
 {
+    #[Override]
     protected $model = CollectionGroupItem::class;
 
     public function definition(): array

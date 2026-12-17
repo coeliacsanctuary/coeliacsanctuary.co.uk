@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Search\Search;
 use App\Models\SearchHistory;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\SearchHistory>
  */
 class SearchHistoryFactory extends Factory
 {
+    #[Override]
     protected $model = SearchHistory::class;
 
     public function definition(): array

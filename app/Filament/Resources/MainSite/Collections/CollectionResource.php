@@ -17,13 +17,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class CollectionResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = Collection::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolderOpen;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function getEloquentQuery(): Builder

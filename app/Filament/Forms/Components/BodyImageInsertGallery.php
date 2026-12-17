@@ -11,9 +11,11 @@ use Filament\Support\Components\Attributes\ExposedLivewireMethod;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Override;
 
 class BodyImageInsertGallery extends Field
 {
+    #[Override]
     protected string $view = 'filament.forms.components.body-image-insert-gallery';
 
     protected string $collection = 'body';

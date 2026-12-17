@@ -8,12 +8,14 @@ use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryReview;
 use App\Models\EatingOut\EateryReviewImage;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryReviewImage>
  */
 class EateryReviewImageFactory extends Factory
 {
+    #[Override]
     protected $model = EateryReviewImage::class;
 
     public function definition()

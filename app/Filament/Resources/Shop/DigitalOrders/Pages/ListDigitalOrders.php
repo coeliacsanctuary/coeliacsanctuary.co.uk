@@ -9,9 +9,11 @@ use App\Filament\Widgets\ShopIncomeStat;
 use App\Filament\Widgets\ShopSalesStat;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Widgets\WidgetConfiguration;
+use Override;
 
 class ListDigitalOrders extends ListRecords
 {
+    #[Override]
     protected static string $resource = DigitalOrderResource::class;
 
     /** @return array<int, WidgetConfiguration> */

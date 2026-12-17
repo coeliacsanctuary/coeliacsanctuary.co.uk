@@ -7,9 +7,11 @@ namespace App\ResourceCollections\Recipes;
 use App\Resources\Recipes\RecipeApiResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Override;
 
 class RecipeApiCollection extends ResourceCollection
 {
+    #[Override]
     public $collects = RecipeApiResource::class;
 
     /** @return array{data: mixed} */

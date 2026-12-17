@@ -20,6 +20,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -28,8 +29,10 @@ class PlaceReports extends Resource
 {
     public static $model = EateryReport::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $tableStyle = 'tight';
 
     public function authorizedToView(Request $request): bool

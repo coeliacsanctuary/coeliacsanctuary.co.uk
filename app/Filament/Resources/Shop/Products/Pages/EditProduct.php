@@ -7,9 +7,11 @@ namespace App\Filament\Resources\Shop\Products\Pages;
 use App\Filament\Resources\Pages\BaseEditRecord;
 use App\Filament\Resources\Shop\Products\ProductResource;
 use App\Models\Shop\ShopProduct;
+use Override;
 
 class EditProduct extends BaseEditRecord
 {
+    #[Override]
     protected static string $resource = ProductResource::class;
 
     protected function afterSave(): void

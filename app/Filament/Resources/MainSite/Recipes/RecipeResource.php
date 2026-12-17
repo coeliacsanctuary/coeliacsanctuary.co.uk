@@ -19,13 +19,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class RecipeResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = Recipe::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCake;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
     public static function getEloquentQuery(): Builder

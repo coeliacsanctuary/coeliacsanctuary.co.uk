@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopPostageCountryArea> */
 /**
@@ -22,6 +23,7 @@ class PostageArea extends Resource
     /** @var class-string<ShopPostageCountryArea> */
     public static string $model = ShopPostageCountryArea::class;
 
+    #[Override]
     public static $title = 'area';
 
     public function fields(NovaRequest $request)

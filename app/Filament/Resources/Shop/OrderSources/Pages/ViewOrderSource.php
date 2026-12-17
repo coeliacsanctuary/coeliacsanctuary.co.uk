@@ -8,9 +8,11 @@ use App\Filament\Resources\Shop\OrderSources\OrderSourceResource;
 use App\Filament\Resources\Shop\OrderSources\Widgets\OtherAnswersWidget;
 use App\Models\Shop\ShopSource;
 use Filament\Resources\Pages\ViewRecord;
+use Override;
 
 class ViewOrderSource extends ViewRecord
 {
+    #[Override]
     protected static string $resource = OrderSourceResource::class;
 
     protected function getFooterWidgets(): array

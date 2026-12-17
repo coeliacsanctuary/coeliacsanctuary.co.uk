@@ -11,11 +11,14 @@ use App\Models\EatingOut\EateryReview;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryReviewResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = EateryReview::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedStar;
 
     public static function table(Table $table): Table

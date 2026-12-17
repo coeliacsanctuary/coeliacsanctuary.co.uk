@@ -43,7 +43,7 @@ class IdentifySearchAreasWithAiActionTest extends TestCase
     #[Test]
     public function itReturnsNullIfTheAgentThrowsAnException(): void
     {
-        SearchAreasAgent::fake(fn () => throw new RuntimeException('Agent failed'));
+        SearchAreasAgent::fake(fn (): never => throw new RuntimeException('Agent failed'));
 
         $this->assertNull(app(IdentifySearchAreasWithAiAction::class)->handle($this->create(Search::class)));
     }

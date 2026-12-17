@@ -35,6 +35,7 @@ use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
 use Throwable;
+use Override;
 
 /** @extends resource<RecipeModel> */
 /**
@@ -44,8 +45,10 @@ class Recipe extends Resource
 {
     public static string $model = RecipeModel::class;
 
+    #[Override]
     public static $title = 'title';
 
+    #[Override]
     public static $search = ['id', 'title'];
 
     public function authorizedToView(Request $request): bool

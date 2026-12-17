@@ -12,9 +12,11 @@ use App\Models\EatingOut\EateryCounty;
 use App\Models\EatingOut\EateryMagicRouteRecord;
 use App\Models\EatingOut\EateryTown;
 use Filament\Resources\Pages\CreateRecord;
+use Override;
 
 class CreateEateryMagicRoute extends CreateRecord
 {
+    #[Override]
     protected static string $resource = EateryMagicRouteResource::class;
 
     /** @param array{resolver_type: EateryMagicRouteType|string, location_type: class-string<EateryCounty|EateryTown|EateryArea>, location_id: int|string} $data */

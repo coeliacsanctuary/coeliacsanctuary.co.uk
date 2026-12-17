@@ -22,16 +22,20 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class TravelCardSearchTerms extends Resource
 {
     /** @var class-string<TravelCardSearchTerm> */
     public static string $model = TravelCardSearchTerm::class;
 
+    #[Override]
     public static $search = ['term'];
 
+    #[Override]
     public static $title = 'term';
 
+    #[Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

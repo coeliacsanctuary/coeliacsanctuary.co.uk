@@ -14,9 +14,11 @@ use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Resources\Pages\ListRecords;
 use Livewire\Component;
+use Override;
 
 class ListOrders extends ListRecords
 {
+    #[Override]
     protected static string $resource = OrderResource::class;
 
     protected function getHeaderActions(): array

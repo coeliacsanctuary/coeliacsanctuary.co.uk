@@ -27,6 +27,7 @@ use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -35,12 +36,15 @@ class Reviews extends Resource
 {
     public static $model = EateryReview::class;
 
+    #[Override]
     public static $title = 'name';
 
+    #[Override]
     public static $search = [
         'id',
     ];
 
+    #[Override]
     public static $clickAction = 'detail';
 
     public function authorizedToView(Request $request): bool

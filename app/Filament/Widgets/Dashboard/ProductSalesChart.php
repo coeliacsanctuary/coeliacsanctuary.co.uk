@@ -11,13 +11,17 @@ use App\Models\Shop\ShopProduct;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Collection;
+use Override;
 
 class ProductSalesChart extends DashboardChart
 {
+    #[Override]
     protected ?string $heading = 'Product Sales';
 
+    #[Override]
     protected string $defaultDateRange = 'lastMonth';
 
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     /** @var array<int, string> */

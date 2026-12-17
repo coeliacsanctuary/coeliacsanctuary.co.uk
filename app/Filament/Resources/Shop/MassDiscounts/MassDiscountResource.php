@@ -16,15 +16,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class MassDiscountResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = ShopMassDiscount::class;
 
+    #[Override]
     protected static ?string $modelLabel = 'Mass Discount';
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
     /** @param ShopMassDiscount $record */

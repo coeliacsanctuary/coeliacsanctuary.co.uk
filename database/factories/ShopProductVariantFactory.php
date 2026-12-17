@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopProduct;
 use App\Models\Shop\ShopProductVariant;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopProductVariant>
  */
 class ShopProductVariantFactory extends Factory
 {
+    #[Override]
     protected $model = ShopProductVariant::class;
 
     public function definition()

@@ -18,13 +18,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class BasketResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = ShopOrder::class;
 
+    #[Override]
     protected static ?string $modelLabel = 'Basket';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingCart;
 
     public static function canCreate(): bool

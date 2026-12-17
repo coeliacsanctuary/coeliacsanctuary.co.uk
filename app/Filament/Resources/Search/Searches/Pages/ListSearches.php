@@ -7,9 +7,11 @@ namespace App\Filament\Resources\Search\Searches\Pages;
 use App\Filament\Resources\Search\Searches\SearchResource;
 use App\Filament\Resources\Search\Searches\Widgets\TopSearchesWidget;
 use Filament\Resources\Pages\ListRecords;
+use Override;
 
 class ListSearches extends ListRecords
 {
+    #[Override]
     protected static string $resource = SearchResource::class;
 
     /** @return array<int, class-string> */

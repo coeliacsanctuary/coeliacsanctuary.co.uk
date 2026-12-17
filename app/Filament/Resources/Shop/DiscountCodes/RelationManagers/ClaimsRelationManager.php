@@ -12,11 +12,14 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ClaimsRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'orders';
 
+    #[Override]
     protected static ?string $title = 'Claims';
 
     public function isReadOnly(): bool

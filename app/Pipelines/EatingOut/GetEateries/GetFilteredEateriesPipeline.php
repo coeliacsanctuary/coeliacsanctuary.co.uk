@@ -31,7 +31,7 @@ use Illuminate\Support\Arr;
 class GetFilteredEateriesPipeline
 {
     /**
-     * @param  array{categories: string[] | null, features: string[] | null, venueTypes: string [] | null, county: string | int | null }  $filters
+     * @param  array{categories: string[] | null, features: string[] | null, venueTypes: string [] | null, county: string | int | null, search?: string, range?: int, lat?: float, lng?: float}  $filters
      * @param  class-string<JsonResource>  $jsonResource
      * @return LengthAwarePaginator<int, JsonResource>
      */

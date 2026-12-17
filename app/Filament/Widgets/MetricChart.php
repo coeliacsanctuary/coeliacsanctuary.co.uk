@@ -12,13 +12,16 @@ use Filament\Widgets\ChartWidget;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
+use Override;
 
 abstract class MetricChart extends ChartWidget
 {
     public ?Model $record = null;
 
+    #[Override]
     public ?string $filter = 'last14';
 
+    #[Override]
     protected ?string $maxHeight = '200px';
 
     /** @return literal-string */

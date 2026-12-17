@@ -12,12 +12,14 @@ use App\Models\Shop\ShopPaymentResponse;
 use App\Models\Shop\ShopShippingAddress;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopOrder>
  */
 class ShopOrderFactory extends Factory
 {
+    #[Override]
     protected $model = ShopOrder::class;
 
     public function definition()

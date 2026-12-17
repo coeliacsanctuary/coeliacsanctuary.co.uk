@@ -6,8 +6,10 @@ namespace App\ResourceCollections\EatingOut;
 
 use App\Resources\EatingOut\EateryListResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Override;
 
 class EateryListCollection extends ResourceCollection
 {
+    #[Override]
     public $collects = EateryListResource::class;
 }

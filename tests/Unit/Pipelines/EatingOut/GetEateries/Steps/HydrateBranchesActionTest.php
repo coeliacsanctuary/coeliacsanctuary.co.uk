@@ -8,9 +8,11 @@ use PHPUnit\Framework\Attributes\Test;
 use App\Models\EatingOut\EateryReview;
 use App\Models\EatingOut\NationwideBranch;
 use Illuminate\Support\Collection;
+use Override;
 
 class HydrateBranchesActionTest extends GetEateriesTestCase
 {
+    #[Override]
     protected int $eateriesToCreate = 1;
 
     #[Test]

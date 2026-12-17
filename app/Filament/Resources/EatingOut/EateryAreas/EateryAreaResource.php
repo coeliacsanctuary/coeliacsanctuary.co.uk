@@ -18,19 +18,26 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class EateryAreaResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = EateryArea::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'area';
 
+    #[Override]
     protected static ?string $recordRouteKeyName = 'id';
 
+    #[Override]
     protected static ?string $modelLabel = 'area';
 
+    #[Override]
     protected static ?string $navigationLabel = 'London Areas';
 
     public static function resolveRecordRouteBinding(int|string $key, ?Closure $modifyQuery = null): ?Model

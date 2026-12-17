@@ -11,13 +11,17 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class TownsRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'towns';
 
+    #[Override]
     protected static ?string $relatedResource = EateryTownResource::class;
 
+    #[Override]
     protected static ?string $title = 'Towns';
 
     public function table(Table $table): Table

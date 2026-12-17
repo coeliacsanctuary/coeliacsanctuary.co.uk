@@ -16,11 +16,14 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ReviewsRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'reviews';
 
+    #[Override]
     protected static ?string $title = 'Reviews';
 
     public function isReadOnly(): bool

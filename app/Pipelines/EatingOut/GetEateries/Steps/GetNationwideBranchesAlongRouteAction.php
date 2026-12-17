@@ -32,7 +32,8 @@ class GetNationwideBranchesAlongRouteAction implements GetEateriesPipelineAction
         }
 
         $radius = Helpers::milesToMeters($pipelineData->routeRadius);
-        $chunks = $pipelineData->route->chunks($radius);
+        $route = $pipelineData->route;
+        $chunks = $route->chunks($radius);
 
         $venueType = DB::raw('(select venue_type_id from wheretoeat where wheretoeat.id = wheretoeat_nationwide_branches.wheretoeat_id) as venue_type_id');
 
@@ -64,7 +65,7 @@ class GetNationwideBranchesAlongRouteAction implements GetEateriesPipelineAction
         $branches = $query->get();
 
         $pendingEateries = $branches
-            ->map(fn (NationwideBranch $branch): array => [$branch, $pipelineData->route->locate($chunks, (float) $branch->lat, (float) $branch->lng)])
+            ->map(fn (NationwideBranch $branch): array => [$branch, $route->locate($chunks, (float) $branch->lat, (float) $branch->lng)])
             ->filter(fn (array $located): bool => $located[1]['distance'] <= $radius)
             ->map(fn (array $located): PendingEatery => new PendingEatery(
                 id: $located[0]->wheretoeat_id,

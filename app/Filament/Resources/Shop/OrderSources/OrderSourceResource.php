@@ -17,15 +17,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class OrderSourceResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = ShopSource::class;
 
+    #[Override]
     protected static ?string $modelLabel = 'Order Source';
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'source';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMegaphone;
 
     public static function canCreate(): bool

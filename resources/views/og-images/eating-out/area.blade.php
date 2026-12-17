@@ -5,7 +5,7 @@
 @vite('resources/js/app.ts')
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
 
-<div class="from-primary to-primary-light relative flex h-[630px] w-[1200px] flex-col overflow-hidden bg-linear-to-b object-cover">
+<div class="relative flex h-[630px] w-[1200px] flex-col overflow-hidden bg-linear-to-b from-primary to-primary-light object-cover">
     <div class="absolute h-full w-full object-cover opacity-15">
         <img
             src="{{ $area->image ?? $area->town?->image ?? $area->town?->county?->image ?? $area->town?->county?->country?->image }}"
@@ -22,12 +22,12 @@
     </div>
 
     <div class="grid grid-cols-2">
-        <div class="font-coeliac p-8 text-center text-6xl">
+        <div class="p-8 text-center font-coeliac text-6xl">
             Eating out Gluten Free in {{ $area->area }}, {{ $area->town?->town }}
         </div>
         <div class="grid gap-4 font-sans p-6 z-20 @if($width === 4) grid-cols-4 @elseif($width === 3) grid-cols-3 @else grid-cols-2 @endif">
             @if ($eateries > 0)
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path d="M5.223 2.25c-.497 0-.974.198-1.325.55l-1.3 1.298A3.75 3.75 0 0 0 7.5 9.75c.627.47 1.406.75 2.25.75.844 0 1.624-.28 2.25-.75.626.47 1.406.75 2.25.75.844 0 1.623-.28 2.25-.75a3.75 3.75 0 0 0 4.902-5.652l-1.3-1.299a1.875 1.875 0 0 0-1.325-.549H5.223Z" />
                         <path
@@ -41,7 +41,7 @@
                 </div>
             @endif
             @if ($attractions > 0)
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path
                             fill-rule="evenodd"
@@ -54,7 +54,7 @@
                 </div>
             @endif
             @if ($hotels > 0)
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path d="M19.006 3.705a.75.75 0 1 0-.512-1.41L6 6.838V3a.75.75 0 0 0-.75-.75h-1.5A.75.75 0 0 0 3 3v4.93l-1.006.365a.75.75 0 0 0 .512 1.41l16.5-6Z" />
                         <path
@@ -70,7 +70,7 @@
                 </div>
             @endif
             @if ($reviews > 0)
-                <div class="bg-secondary flex flex-col items-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center space-y-3 rounded-lg bg-secondary p-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path
                             fill-rule="evenodd"

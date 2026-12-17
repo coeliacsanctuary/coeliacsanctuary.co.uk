@@ -20,19 +20,26 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class EateryTownResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = EateryTown::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'town';
 
+    #[Override]
     protected static ?string $recordRouteKeyName = 'id';
 
+    #[Override]
     protected static ?string $modelLabel = 'town';
 
+    #[Override]
     protected static ?string $navigationLabel = 'Towns';
 
     public static function getEloquentQuery(): Builder

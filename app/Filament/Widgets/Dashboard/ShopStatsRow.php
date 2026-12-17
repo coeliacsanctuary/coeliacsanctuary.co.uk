@@ -10,9 +10,11 @@ use App\Models\Shop\ShopPaymentRefund;
 use Carbon\CarbonImmutable;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ShopStatsRow extends DashboardStatsRow
 {
+    #[Override]
     protected ?string $heading = 'Shop';
 
     /** @return array<Stat> */

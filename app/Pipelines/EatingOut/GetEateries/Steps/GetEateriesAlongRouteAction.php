@@ -29,7 +29,8 @@ class GetEateriesAlongRouteAction implements GetEateriesPipelineActionContract
         }
 
         $radius = Helpers::milesToMeters($pipelineData->routeRadius);
-        $chunks = $pipelineData->route->chunks($radius);
+        $route = $pipelineData->route;
+        $chunks = $route->chunks($radius);
 
         $query = Eatery::query()
             ->select(['id', 'lat', 'lng', 'type_id', 'venue_type_id'])
@@ -57,7 +58,7 @@ class GetEateriesAlongRouteAction implements GetEateriesPipelineActionContract
         $eateries = $query->get();
 
         $pendingEateries = $eateries
-            ->map(fn (Eatery $eatery): array => [$eatery, $pipelineData->route->locate($chunks, (float) $eatery->lat, (float) $eatery->lng)])
+            ->map(fn (Eatery $eatery): array => [$eatery, $route->locate($chunks, (float) $eatery->lat, (float) $eatery->lng)])
             ->filter(fn (array $located): bool => $located[1]['distance'] <= $radius)
             ->map(fn (array $located): PendingEatery => new PendingEatery(
                 id: $located[0]->id,

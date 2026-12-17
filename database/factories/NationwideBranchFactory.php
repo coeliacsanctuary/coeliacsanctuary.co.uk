@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\NationwideBranch>
  */
 class NationwideBranchFactory extends Factory
 {
+    #[Override]
     protected $model = NationwideBranch::class;
 
     public function definition()

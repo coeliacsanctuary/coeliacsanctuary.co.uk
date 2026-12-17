@@ -20,6 +20,7 @@ use Laravel\Nova\Fields\Slug;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopCategory> */
 /**
@@ -30,6 +31,7 @@ class Categories extends Resource
     /** @var class-string<ShopCategory> */
     public static string $model = ShopCategory::class;
 
+    #[Override]
     public static $title = 'title';
 
     public function fields(NovaRequest $request)

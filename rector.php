@@ -22,6 +22,7 @@ return static function (RectorConfig $rectorConfig): void {
         __DIR__ . '/bootstrap/app.php',
         __DIR__ . '/tests',
         __DIR__ . '/database',
+        __DIR__ . '/config',
     ]);
 
     $rectorConfig->sets([
@@ -30,7 +31,7 @@ return static function (RectorConfig $rectorConfig): void {
         SetList::CODING_STYLE,
         SetList::TYPE_DECLARATION,
         SetList::PRIVATIZATION,
-        LevelSetList::UP_TO_PHP_84,
+        LevelSetList::UP_TO_PHP_85,
         LaravelSetList::COMPOSER_BASED,
     ]);
 

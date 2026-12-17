@@ -11,13 +11,17 @@ use App\Models\EatingOut\EateryRecommendation;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryRecommendationResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = EateryRecommendation::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;
 
+    #[Override]
     protected static ?string $navigationLabel = 'Place Recommendations';
 
     public static function table(Table $table): Table

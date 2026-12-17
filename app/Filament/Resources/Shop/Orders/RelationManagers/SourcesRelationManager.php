@@ -9,11 +9,14 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class SourcesRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'sources';
 
+    #[Override]
     protected static ?string $title = 'Where did you find us?';
 
     public function isReadOnly(): bool

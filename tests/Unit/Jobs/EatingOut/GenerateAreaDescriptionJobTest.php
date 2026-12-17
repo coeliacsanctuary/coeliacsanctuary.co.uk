@@ -167,6 +167,6 @@ class GenerateAreaDescriptionJobTest extends TestCase
     #[Test]
     public function itIsDelayed(): void
     {
-        $this->assertNotNull((new GenerateAreaDescriptionJob($this->area))->delay);
+        $this->assertNotNull(new GenerateAreaDescriptionJob($this->area)->delay);
     }
 }

@@ -10,14 +10,17 @@ use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class AcceptAndImplementEdit extends Action
 {
+    #[Override]
     public $name = 'Accept and Implement';
 
+    #[Override]
     public $withoutActionEvents = true;
 
     /**

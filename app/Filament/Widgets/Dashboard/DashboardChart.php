@@ -8,6 +8,7 @@ use App\Filament\Widgets\Dashboard\Concerns\InteractsWithDateRange;
 use Filament\Schemas\Schema;
 use Filament\Widgets\ChartWidget;
 use Filament\Widgets\ChartWidget\Concerns\HasFiltersForm;
+use Override;
 
 abstract class DashboardChart extends ChartWidget
 {
@@ -16,10 +17,12 @@ abstract class DashboardChart extends ChartWidget
 
     protected bool $hasDeferredFilters = true;
 
+    #[Override]
     protected int|string|array $columnSpan = ['default' => 1, 'lg' => 3];
 
     protected string $defaultDateRange = 'last14';
 
+    #[Override]
     protected ?string $pollingInterval = null;
 
     public function filtersForm(Schema $schema): Schema

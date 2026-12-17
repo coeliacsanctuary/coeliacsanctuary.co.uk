@@ -9,11 +9,14 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class CategoriesRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'categories';
 
+    #[Override]
     protected static ?string $title = 'Categories';
 
     public function isReadOnly(): bool

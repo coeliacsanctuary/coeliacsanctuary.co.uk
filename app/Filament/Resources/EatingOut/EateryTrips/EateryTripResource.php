@@ -11,13 +11,17 @@ use App\Models\EatingOut\EateryTrip;
 use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Override;
 
 class EateryTripResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = EateryTrip::class;
 
+    #[Override]
     protected static ?string $modelLabel = 'Trip';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;
 
     public static function canCreate(): bool

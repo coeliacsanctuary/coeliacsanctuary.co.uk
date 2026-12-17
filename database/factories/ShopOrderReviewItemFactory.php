@@ -9,12 +9,14 @@ use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopOrderReview;
 use App\Models\Shop\ShopOrderReviewItem;
 use App\Models\Shop\ShopProduct;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopOrderReviewItem>
  */
 class ShopOrderReviewItemFactory extends Factory
 {
+    #[Override]
     protected $model = ShopOrderReviewItem::class;
 
     public function definition()

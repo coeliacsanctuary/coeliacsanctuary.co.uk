@@ -7,6 +7,7 @@ namespace App\Nova\Filters;
 use App\Models\Shop\ShopProduct;
 use Laravel\Nova\Filters\Filter;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -16,6 +17,7 @@ class ProductQuantity extends Filter
     /**
      * @var string
      */
+    #[Override]
     public $component = 'select-filter';
 
     /**

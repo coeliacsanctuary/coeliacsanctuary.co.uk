@@ -25,6 +25,7 @@ use Laravel\Nova\Fields\KeyValue;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -33,6 +34,7 @@ class SuggestedEdits extends Resource
 {
     public static $model = EaterySuggestedEdit::class;
 
+    #[Override]
     public static $clickAction = 'preview';
 
     public function authorizedToView(Request $request): bool

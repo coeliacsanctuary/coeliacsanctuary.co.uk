@@ -24,7 +24,7 @@
     </div>
 
     <div class="grid max-h-[250px] grid-cols-2">
-        <div class="font-coeliac p-8 text-center text-6xl">{{ $eatery->full_name }}</div>
+        <div class="p-8 text-center font-coeliac text-6xl">{{ $eatery->full_name }}</div>
 
         <div class="z-20 grid max-h-[250px] grid-cols-3 gap-4 p-6 font-sans">
             <div class="overflow-hidden rounded-lg object-cover">
@@ -36,7 +36,7 @@
                 @if ($eatery->reviewImages->count() > 1)
                     <img src="{{ $eatery->reviewImages->second()->path }}" class="h-full w-full object-cover" />
                 @elseif ($eatery->county_id === 1 && $eatery->nationwide_branches_count > 0)
-                    <div class="bg-secondary flex h-full flex-col items-center justify-center space-y-3 rounded-lg p-4">
+                    <div class="flex h-full flex-col items-center justify-center space-y-3 rounded-lg bg-secondary p-4">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                             <path fill-rule="evenodd" d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd" />
                         </svg>
@@ -50,7 +50,7 @@
                 @endif
             </div>
             @if ($eatery->reviews->count())
-                <div class="bg-secondary flex flex-col items-center justify-center space-y-3 rounded-lg p-4">
+                <div class="flex flex-col items-center justify-center space-y-3 rounded-lg bg-secondary p-4">
                     <div class="text-xl">Rated</div>
                     <div class="flex items-center space-x-2 text-4xl font-bold">
                         <span>{{ $eatery->average_rating }}</span>

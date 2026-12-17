@@ -15,9 +15,11 @@ use App\Models\EatingOut\EateryVenueType;
 use App\Models\EatingOut\NationwideBranch;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\Attributes\Test;
+use Override;
 
 class GetNationwideBranchesFromQueryBuilderConfigurationActionTest extends GetEateriesTestCase
 {
+    #[Override]
     protected int $eateriesToCreate = 1;
 
     #[Test]

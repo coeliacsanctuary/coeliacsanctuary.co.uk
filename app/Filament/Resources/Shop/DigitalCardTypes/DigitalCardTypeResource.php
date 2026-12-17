@@ -18,15 +18,20 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class DigitalCardTypeResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = ShopDigitalCardType::class;
 
+    #[Override]
     protected static ?string $modelLabel = 'Digital Card Type';
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function canCreate(): bool

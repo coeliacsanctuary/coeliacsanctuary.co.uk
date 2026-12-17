@@ -12,17 +12,23 @@ use BackedEnum;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class AskSealiacChatResource extends BaseResource
 {
+    #[Override]
     protected static ?string $model = AskSealiacChat::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
+    #[Override]
     protected static ?string $modelLabel = 'Chat';
 
+    #[Override]
     protected static ?string $pluralModelLabel = 'Chats';
 
+    #[Override]
     protected static bool $isGloballySearchable = false;
 
     public static function getEloquentQuery(): Builder

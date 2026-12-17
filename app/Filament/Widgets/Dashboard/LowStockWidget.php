@@ -12,11 +12,14 @@ use Carbon\CarbonImmutable;
 use Filament\Widgets\Widget;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Collection;
+use Override;
 
 class LowStockWidget extends Widget
 {
+    #[Override]
     protected string $view = 'filament.widgets.dashboard.low-stock';
 
+    #[Override]
     protected int|string|array $columnSpan = 'full';
 
     /** @return array{variants: Collection<int, array{title: string, quantity: int, perWeek: float, weeksLeft: float, colour: string, url: string}>} */

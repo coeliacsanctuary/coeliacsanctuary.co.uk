@@ -18,11 +18,14 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Override;
 
 class ItemsRelationManager extends RelationManager
 {
+    #[Override]
     protected static string $relationship = 'items';
 
+    #[Override]
     protected static ?string $title = 'Items';
 
     public function isReadOnly(): bool

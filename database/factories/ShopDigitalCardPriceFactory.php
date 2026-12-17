@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopDigitalCard;
 use App\Models\Shop\ShopDigitalCardPrice;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopDigitalCardPrice>
  */
 class ShopDigitalCardPriceFactory extends Factory
 {
+    #[Override]
     protected $model = ShopDigitalCardPrice::class;
 
     public function definition()

@@ -25,6 +25,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Override;
 
 /**
  * @property-read Schema $form
@@ -33,8 +34,10 @@ class NationwideBranchImport extends Page implements HasTable
 {
     use InteractsWithTable;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowUpTray;
 
+    #[Override]
     protected static ?string $title = 'Nationwide Branch Import';
 
     public string $step = 'upload';
@@ -124,7 +127,7 @@ class NationwideBranchImport extends Page implements HasTable
 
         $csv = $importer->toCollection($data['csv']);
 
-        $this->items = $importer->collection($csv->first())
+        $this->items = $importer->collection($csv->firstOrFail())
             ->values()
             ->mapWithKeys(fn ($item, int $index): array => [$index + 1 => $item->toArray()])
             ->all();

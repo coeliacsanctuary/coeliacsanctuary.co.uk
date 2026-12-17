@@ -14,17 +14,21 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 class AskSealiacChatResource extends Resource
 {
     public static $model = AskSealiacChat::class;
 
+    #[Override]
     public static $title = 'id';
 
+    #[Override]
     public static $search = [
         'id', 'session_id', 'chat_id',
     ];
 
+    #[Override]
     public static $clickAction = 'detail';
 
     public function fields(Request $request): array

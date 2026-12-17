@@ -39,6 +39,7 @@ use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 /** @extends resource<ShopProduct> */
 /**
@@ -49,12 +50,16 @@ class Products extends Resource
     /** @var class-string<ShopProduct> */
     public static string $model = ShopProduct::class;
 
+    #[Override]
     public static $title = 'title';
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $perPageViaRelationship = 20;
 
+    #[Override]
     public static $search = ['title'];
 
     public function fields(NovaRequest $request)

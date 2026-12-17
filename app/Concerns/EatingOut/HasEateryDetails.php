@@ -172,7 +172,7 @@ trait HasEateryDetails
         });
     }
 
-    /** @return Attribute<''|(numeric-string&uppercase-string)|null, never> */
+    /** @return Attribute<''|'-INF'|'INF'|'NAN'|(numeric-string&uppercase-string)|null, never> */
     public function averageRating(): Attribute
     {
         return Attribute::get(function (): ?string {
