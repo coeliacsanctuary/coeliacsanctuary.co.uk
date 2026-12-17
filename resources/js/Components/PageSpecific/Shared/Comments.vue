@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import Card from '@/Components/Card.vue';
-import { Comment } from '@/types/Types';
+import { Comment, Honeypot } from '@/types/Types';
 import { PaginatedResponse } from '@/types/GenericTypes';
 import FormInput from '@/Components/Forms/FormInput.vue';
 import { useForm } from '@inertiajs/vue3';
@@ -23,6 +23,7 @@ const props = withDefaults(
     comments: PaginatedResponse<Comment>;
     module: 'blog' | 'recipe';
     id: number;
+    honeypot: Honeypot;
     isLoading?: boolean;
     hasLoadedMore?: boolean;
   }>(),
@@ -38,6 +39,8 @@ const form = useForm({
   name: '',
   email: '',
   comment: '',
+  [props.honeypot.nameFieldName]: '',
+  [props.honeypot.validFromFieldName]: props.honeypot.encryptedValidFrom,
 });
 
 const hasSubmitted = ref(false);
@@ -231,6 +234,24 @@ useJourneyTracking().logWhenVisible(
       class="mt-4 flex flex-col space-y-4"
       @submit.prevent="submitComment()"
     >
+      <div
+        v-if="honeypot.enabled"
+        :name="`${honeypot.nameFieldName}_wrap`"
+        style="display: none"
+      >
+        <input
+          :id="honeypot.nameFieldName"
+          v-model="form[honeypot.nameFieldName]"
+          type="text"
+          :name="honeypot.nameFieldName"
+        />
+        <input
+          v-model="form[honeypot.validFromFieldName]"
+          type="text"
+          :name="honeypot.validFromFieldName"
+        />
+      </div>
+
       <FormInput
         id="name"
         v-model="form.name"

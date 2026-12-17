@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Shop\ShopPayment;
 use App\Models\Shop\ShopPaymentRefund;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopPaymentRefund>
  */
 class ShopPaymentRefundFactory extends Factory
 {
+    #[Override]
     protected $model = ShopPaymentRefund::class;
 
     public function definition()

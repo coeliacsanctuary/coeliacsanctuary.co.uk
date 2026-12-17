@@ -1,8 +1,8 @@
 @vite('resources/js/app.ts')
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet" />
 
-<div class="from-primary to-primary-light relative flex h-[630px] w-[1200px] flex-col overflow-hidden bg-linear-to-b object-cover">
-    <div class="bg-secondary/20 to-secondary/5 absolute top-[30px] right-[-50px] h-full w-1/2 scale-140 rotate-15 bg-gradient-to-bl from-white">
+<div class="relative flex h-[630px] w-[1200px] flex-col overflow-hidden bg-linear-to-b from-primary to-primary-light object-cover">
+    <div class="absolute top-[30px] right-[-50px] h-full w-1/2 scale-140 rotate-15 bg-secondary/20 bg-gradient-to-bl from-white to-secondary/5">
         <img
             src="{{ asset('images/misc/eating-out-map-colour.png') }}"
             alt=""
@@ -17,13 +17,13 @@
     </div>
 
     <div class="z-10 w-full">
-        <span class="font-coeliac block w-full max-w-[44.444%] pl-7 text-4xl">
+        <span class="block w-full max-w-[44.444%] pl-7 font-coeliac text-4xl">
             My coeliac friendly gluten free eating out guide
         </span>
 
         <div class="z-20 grid grid-cols-3 gap-4 p-6 font-sans">
             <div class="col-span-2">
-                <div class="bg-secondary-light flex w-3/4 items-center space-x-4 rounded-lg px-3 py-4">
+                <div class="flex w-3/4 items-center space-x-4 rounded-lg bg-secondary-light px-3 py-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12">
                         <path d="M5.223 2.25c-.497 0-.974.198-1.325.55l-1.3 1.298A3.75 3.75 0 0 0 7.5 9.75c.627.47 1.406.75 2.25.75.844 0 1.624-.28 2.25-.75.626.47 1.406.75 2.25.75.844 0 1.623-.28 2.25-.75a3.75 3.75 0 0 0 4.902-5.652l-1.3-1.299a1.875 1.875 0 0 0-1.325-.549H5.223Z" />
                         <path
@@ -40,7 +40,7 @@
                 </div>
             </div>
 
-            <div class="bg-secondary relative row-start-2 flex items-center space-x-4 overflow-hidden rounded-lg p-3">
+            <div class="relative row-start-2 flex items-center space-x-4 overflow-hidden rounded-lg bg-secondary p-3">
                 <div class="z-10 flex flex-col space-y-1">
                     <span class="text-2xl font-semibold"> {{ number_format($england) }} </span>
                     <span class="text-xl"> Places in England </span>
@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <div class="bg-secondary relative row-start-2 flex items-center space-x-4 overflow-hidden rounded-lg p-3">
+            <div class="relative row-start-2 flex items-center space-x-4 overflow-hidden rounded-lg bg-secondary p-3">
                 <div class="flex flex-col space-y-1">
                     <span class="text-2xl font-semibold"> {{ number_format($wales) }} </span>
                     <span class="text-xl"> Places in Wales </span>
@@ -179,7 +179,7 @@
                 </div>
             </div>
 
-            <div class="bg-secondary relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg p-3">
+            <div class="relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg bg-secondary p-3">
                 <div class="flex flex-col space-y-1">
                     <span class="text-2xl font-semibold"> {{ number_format($scotland) }} </span>
                     <span class="text-xl"> Places in Scotland </span>
@@ -200,7 +200,7 @@
                 </div>
             </div>
 
-            <div class="bg-secondary relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg p-3">
+            <div class="relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg bg-secondary p-3">
                 <div class="flex flex-col space-y-1">
                     <span class="text-2xl font-semibold"> {{ number_format($ni) }} </span>
                     <span class="text-xl"> Places in Northern Ireland </span>
@@ -220,7 +220,7 @@
                 </div>
             </div>
 
-            <div class="bg-secondary relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg p-3">
+            <div class="relative row-start-3 flex items-center space-x-4 overflow-hidden rounded-lg bg-secondary p-3">
                 <div class="flex flex-col space-y-1">
                     <span class="text-2xl font-semibold"> {{ number_format($roi) }} </span>
                     <span class="text-xl"> Places in Republic of Ireland </span>

@@ -1,0 +1,41 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@plugin '@tailwindcss/typography';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-body-images-field .filepond--item {
+  display: none;
+}
+
+.fi-topbar {
+  @apply bg-[#80CCFC] dark:bg-[#80CCFC];
+}
+
+.fi-sidebar-nav-groups {
+  @apply gap-y-2;
+}
+
+.fi-sidebar-group[data-section] {
+  &:not(:first-child) {
+    @apply mt-5;
+  }
+
+  &::before {
+    content: attr(data-section);
+    @apply mb-1 block px-2 text-lg text-gray-700 dark:text-gray-200;
+  }
+}
+
+.fi-sidebar-group-btn {
+  @apply py-1;
+}
+
+.fi-sidebar-group-label {
+  @apply text-xs font-bold tracking-wide uppercase;
+}
+
+.fi-sidebar-item-btn {
+  @apply py-1.5;
+}

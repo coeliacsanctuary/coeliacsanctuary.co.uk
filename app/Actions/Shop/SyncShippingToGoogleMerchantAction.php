@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Actions\Shop;
 
+use App\Enums\Shop\PostageArea;
+use App\Models\Shop\ShopPostageCountry;
 use App\Models\Shop\ShopPostagePrice;
 use App\Models\Shop\ShopShippingMethod;
 use App\Services\GoogleMerchant\GoogleMerchantShippingManager;
@@ -16,6 +18,7 @@ use Google\Shopping\Merchant\Accounts\V1\Service;
 use Google\Shopping\Merchant\Accounts\V1\ShippingSettings;
 use Google\Shopping\Merchant\Accounts\V1\Table;
 use Google\Shopping\Merchant\Accounts\V1\Value;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 class SyncShippingToGoogleMerchantAction
@@ -30,22 +33,25 @@ class SyncShippingToGoogleMerchantAction
             return;
         }
 
-        $methods = ShopShippingMethod::query()
-            ->with(['prices' => fn ($q) => $q->orderBy('max_weight')->with('area.countries')])
+        $shippingMethods = ShopShippingMethod::query()
+            ->with(['prices' => fn (HasMany $pricesQuery) => $pricesQuery
+                ->where('postage_country_area_id', PostageArea::UK->value)
+                ->orderBy('max_weight')
+                ->with('area.countries')])
             ->get();
 
-        $services = $methods->flatMap(
-            fn (ShopShippingMethod $method) => $method->prices
+        $services = $shippingMethods->flatMap(
+            fn (ShopShippingMethod $shippingMethod) => $shippingMethod->prices
                 ->groupBy('postage_country_area_id')
-                ->flatMap(function (Collection $prices) use ($method) {
-                    $area = $prices->first()?->area;
+                ->flatMap(function (Collection $areaPrices) use ($shippingMethod) {
+                    $postageArea = $areaPrices->first()?->area;
 
-                    if ($area === null) {
+                    if ($postageArea === null) {
                         return [];
                     }
 
-                    return $area->countries->map(
-                        fn ($country): Service => $this->buildService($method, $country, $area->delivery_timescale, $prices)
+                    return $postageArea->countries->map(
+                        fn (ShopPostageCountry $country): Service => $this->buildService($shippingMethod, $country, $postageArea->delivery_timescale, $areaPrices)
                     );
                 })
         )->all();
@@ -59,7 +65,7 @@ class SyncShippingToGoogleMerchantAction
     }
 
     /** @param Collection<int, ShopPostagePrice> $prices */
-    protected function buildService(ShopShippingMethod $method, mixed $country, string $deliveryTimescale, Collection $prices): Service
+    protected function buildService(ShopShippingMethod $method, ShopPostageCountry $country, string $deliveryTimescale, Collection $prices): Service
     {
         $isoCode = mb_strtoupper($country->iso_code);
 

@@ -11,6 +11,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @extends Resource<ShopOrderReviewItem>
@@ -21,6 +22,7 @@ class OrderReviewItem extends Resource
     /** @var class-string<ShopOrderReviewItem> */
     public static string $model = ShopOrderReviewItem::class;
 
+    #[Override]
     public static $with = ['product'];
 
     public function fields(NovaRequest $request)

@@ -18,6 +18,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Line;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @extends Resource<ShopOrderReview>
@@ -28,6 +29,7 @@ class OrderReviews extends Resource
     /** @var class-string<ShopOrderReview> */
     public static string $model = ShopOrderReview::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
     public function fields(NovaRequest $request)

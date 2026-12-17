@@ -10,14 +10,17 @@ use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class IgnoreAndSendAddedToSmallBusinessBlog extends Action
 {
+    #[Override]
     public $name = 'Ignore and send added to small business blog email';
 
+    #[Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

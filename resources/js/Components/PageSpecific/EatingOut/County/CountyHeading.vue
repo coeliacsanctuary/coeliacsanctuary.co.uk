@@ -130,8 +130,8 @@ const linkCards = [
       v-if="image"
       :alt="`Gluten Free places to eat in ${name}`"
       :src="image"
-      class="mt-4 w-full shadow-sm"
-      loading="lazy"
+      class="mt-4 aspect-[1409/739] w-full object-cover shadow-sm"
+      fetchpriority="high"
     />
   </div>
 </template>

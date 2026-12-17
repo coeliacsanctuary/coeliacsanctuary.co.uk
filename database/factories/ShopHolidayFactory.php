@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Shop\ShopHoliday;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopHoliday>
  */
 class ShopHolidayFactory extends Factory
 {
+    #[Override]
     protected $model = ShopHoliday::class;
 
     public function definition()

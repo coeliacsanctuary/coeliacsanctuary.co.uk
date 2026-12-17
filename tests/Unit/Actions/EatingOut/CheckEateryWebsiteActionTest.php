@@ -158,7 +158,7 @@ class CheckEateryWebsiteActionTest extends TestCase
     public function itReturnsFailureForConnectionErrors(): void
     {
         Http::fake([
-            '*' => fn () => throw new ConnectionException('Connection timed out'),
+            '*' => fn (): never => throw new ConnectionException('Connection timed out'),
         ]);
 
         $result = $this->callAction(CheckEateryWebsiteAction::class, $this->eatery);

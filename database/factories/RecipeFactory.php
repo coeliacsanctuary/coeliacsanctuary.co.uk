@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Models\Recipes\Recipe;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Recipes\Recipe>
  */
 class RecipeFactory extends Factory
 {
+    #[Override]
     protected $model = Recipe::class;
 
     public function definition()

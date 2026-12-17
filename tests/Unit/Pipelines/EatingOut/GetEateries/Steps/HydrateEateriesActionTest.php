@@ -7,13 +7,17 @@ namespace Tests\Unit\Pipelines\EatingOut\GetEateries\Steps;
 use PHPUnit\Framework\Attributes\Test;
 use App\Models\EatingOut\Eatery;
 use Illuminate\Support\Collection;
+use Override;
 
 class HydrateEateriesActionTest extends GetEateriesTestCase
 {
+    #[Override]
     protected int $eateriesToCreate = 50;
 
+    #[Override]
     protected int $reviewsToCreate = 50;
 
+    #[Override]
     protected int $branchesToCreate = 50;
 
     #[Test]

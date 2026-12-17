@@ -22,12 +22,14 @@ class StoreController
             $payload['bias_lonlat'] = "{$request->float('lng')},{$request->float('lat')},5000";
         }
 
-        return Http::idealPostcodes()
+        /** @var Collection<int, array{id: string, suggestion: string}> $hits */
+        $hits = Http::idealPostcodes()
             ->get('/autocomplete/addresses', $payload)
-            ->collect('result.hits')
-            ->map(fn (array $result): array => [
-                'id' => Arr::get($result, 'id'),
-                'address' => Arr::get($result, 'suggestion'),
-            ]);
+            ->collect('result.hits');
+
+        return $hits->map(fn (array $result): array => [
+            'id' => Arr::get($result, 'id'),
+            'address' => Arr::get($result, 'suggestion'),
+        ]);
     }
 }

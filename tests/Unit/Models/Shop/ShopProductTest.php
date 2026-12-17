@@ -6,6 +6,7 @@ namespace Tests\Unit\Models\Shop;
 
 use App\Models\Shop\ShopCategory;
 use App\Models\Shop\ShopFeedback;
+use App\Models\Shop\ShopOrderItem;
 use App\Models\Shop\ShopOrderReview;
 use App\Models\Shop\ShopOrderReviewItem;
 use App\Models\Shop\ShopPrice;
@@ -95,6 +96,17 @@ class ShopProductTest extends TestCase
             ->create();
 
         $this->assertInstanceOf(Collection::class, $product->refresh()->variants);
+    }
+
+    #[Test]
+    public function itHasManyOrderItems(): void
+    {
+        $product = $this->create(ShopProduct::class);
+
+        $item = $this->build(ShopOrderItem::class)->inProduct($product)->createQuietly();
+        $this->build(ShopOrderItem::class)->createQuietly();
+
+        $this->assertSame([$item->id], $product->orderItems()->pluck('id')->all());
     }
 
     #[Test]

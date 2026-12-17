@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Models\Shop\ShopDigitalCard;
 use App\Models\Shop\ShopOrder;
 use App\Models\Shop\ShopOrderDigitalItem;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopOrderDigitalItem>
  */
 class ShopOrderDigitalItemFactory extends Factory
 {
+    #[Override]
     protected $model = ShopOrderDigitalItem::class;
 
     public function definition(): array

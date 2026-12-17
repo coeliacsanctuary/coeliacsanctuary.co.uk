@@ -349,7 +349,7 @@ class ConvertEateriesToNationwideCommandTest extends TestCase
             'town_id' => $this->town->id,
         ]);
 
-        NationwideBranch::creating(static fn () => throw new RuntimeException('Simulated failure'));
+        NationwideBranch::creating(static fn (): never => throw new RuntimeException('Simulated failure'));
 
         try {
             $this->runCommand($eatery)->run();

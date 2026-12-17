@@ -61,8 +61,9 @@ class SendingRulesTest extends TestCase
     {
         $rule = $this->rule('10 days');
 
-        $rule->minimumDate->addDay();
+        $nextDay = $rule->minimumDate->addDay();
 
+        $this->assertSame('2024-04-06 00:00:00', $nextDay->toDateTimeString());
         $this->assertSame('2024-04-05 00:00:00', $rule->minimumDate->toDateTimeString());
     }
 

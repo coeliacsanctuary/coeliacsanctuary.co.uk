@@ -14,6 +14,9 @@ defaults:
 jobs:
   phpunit:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
     services:
       mysql:
         image: mysql:8.0
@@ -23,7 +26,7 @@ jobs:
         ports:
           - 3306:3306
           # Before continuing, verify the mysql container is reachable from the ubuntu host
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+        options: --tmpfs /var/lib/mysql --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
     env:
       GOOGLE_MAP_SEARCH: ${{ secrets.GOOGLE_MAP_SEARCH }}
       MAILCOACH_API_ENDPOINT: "https://www.google.com"
@@ -38,7 +41,7 @@ jobs:
         uses: shivammathur/setup-php@v2
 
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: json, dom, curl, libxml, mbstring
 
       - name: Copy .env.example file to .env
@@ -51,15 +54,18 @@ jobs:
           key: composer-${{ hashFiles('composer.lock') }}
 
       - name: Composer Auth
-        if: steps.composer.outputs.cache-hit != 'true'
+        if: steps.composer-cache.outputs.cache-hit != 'true'
         run: echo '${{ secrets.COMPOSER_AUTH }}' > $GITHUB_WORKSPACE/auth.json
 
       - name: Install Composer
-        if: steps.composer.outputs.cache-hit != 'true'
+        if: steps.composer-cache.outputs.cache-hit != 'true'
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
 
       - name: Key
         run: php artisan key:generate
 
+      - name: Relax MySQL durability
+        run: mysql -h 127.0.0.1 -uroot -p"${{ secrets.MYSQL_TEST_PASS }}" -e "SET GLOBAL innodb_flush_log_at_trx_commit = 0; SET GLOBAL sync_binlog = 0;"
+
       - name: Run tests
-        run: composer run test
+        run: composer run test -- --shard=${{ matrix.shard }}/4

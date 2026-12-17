@@ -23,11 +23,18 @@ class StoreControllerTest extends TestCase
     }
 
     #[Test]
+    public function itErrorsWithAnEmailAddressLongerThan255Characters(): void
+    {
+        $this->post(route('newsletter.store'), ['email' => str_repeat('a', 252) . '@gmail.com'])
+            ->assertSessionHasErrors('email');
+    }
+
+    #[Test]
     public function itCallsTheSignUpToNewsletterAction(): void
     {
         $this->expectAction(SignUpToNewsletterAction::class);
 
-        $this->post(route('newsletter.store'), ['email' => 'foo@bar.com']);
+        $this->post(route('newsletter.store'), ['email' => 'foo@gmail.com']);
     }
 
     #[Test]
@@ -37,7 +44,7 @@ class StoreControllerTest extends TestCase
 
         $this
             ->from(route('about'))
-            ->post(route('newsletter.store'), ['email' => 'foo@bar.com'])
+            ->post(route('newsletter.store'), ['email' => 'foo@gmail.com'])
             ->assertRedirectToRoute('about');
     }
 }

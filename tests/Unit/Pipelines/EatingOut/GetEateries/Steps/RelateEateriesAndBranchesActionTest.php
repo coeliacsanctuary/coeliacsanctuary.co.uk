@@ -9,11 +9,14 @@ use App\DataObjects\EatingOut\GetEateriesPipelineData;
 use App\DataObjects\EatingOut\PendingEatery;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
+use Override;
 
 class RelateEateriesAndBranchesActionTest extends GetEateriesTestCase
 {
+    #[Override]
     protected int $eateriesToCreate = 1;
 
+    #[Override]
     protected int $branchesToCreate = 1;
 
     #[Test]

@@ -14,6 +14,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopPaymentRefund> */
 /**
@@ -24,8 +25,10 @@ class PaymentRefund extends Resource
     /** @var class-string<ShopPaymentRefund> */
     public static string $model = ShopPaymentRefund::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $searchable = false;
 
     public function fieldsForIndex(NovaRequest $request): array

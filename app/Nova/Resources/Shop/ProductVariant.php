@@ -19,6 +19,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -27,10 +28,13 @@ class ProductVariant extends Resource
 {
     public static $model = ShopProductVariant::class;
 
+    #[Override]
     public static $searchable = false;
 
+    #[Override]
     public static $title = 'title';
 
+    #[Override]
     public static $clickAction = 'view';
 
     public function authorizedToView(Request $request): bool

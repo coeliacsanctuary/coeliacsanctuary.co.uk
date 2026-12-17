@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends Resource<ShopShippingAddress> */
 /**
@@ -20,8 +21,10 @@ class ShippingAddress extends Resource
     /** @var class-string<ShopShippingAddress> */
     public static string $model = ShopShippingAddress::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $search = ['id', 'line1', 'town', 'postcode'];
 
     public function fields(NovaRequest $request)

@@ -12,6 +12,7 @@ use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Currency;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<ShopOrderDigitalItem> */
 class OrderDigitalItem extends Resource
@@ -19,8 +20,10 @@ class OrderDigitalItem extends Resource
     /** @var class-string<ShopOrderDigitalItem> */
     public static string $model = ShopOrderDigitalItem::class;
 
+    #[Override]
     public static $perPageViaRelationship = 10;
 
+    #[Override]
     public static $searchable = false;
 
     public function fields(NovaRequest $request)

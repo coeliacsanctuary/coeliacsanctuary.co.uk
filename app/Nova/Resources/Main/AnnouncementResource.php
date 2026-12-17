@@ -12,13 +12,16 @@ use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
+use Override;
 
 class AnnouncementResource extends Resource
 {
     public static $model = Announcement::class;
 
+    #[Override]
     public static $title = 'title';
 
+    #[Override]
     public static $search = [
         'id', 'title', 'text',
     ];

@@ -61,7 +61,7 @@ class SyncShippingToGoogleMerchantActionTest extends TestCase
     {
         $this->build(ShopPostagePrice::class)->create([
             'shipping_method_id' => ShippingMethod::LETTER->value,
-            'postage_country_area_id' => PostageArea::EUROPE->value,
+            'postage_country_area_id' => PostageArea::UK->value,
             'max_weight' => 100,
             'price' => 350,
         ]);
@@ -81,6 +81,36 @@ class SyncShippingToGoogleMerchantActionTest extends TestCase
         $this->callAction(SyncShippingToGoogleMerchantAction::class);
 
         $this->assertCount(1, $capturedSettings->getServices());
+    }
+
+    #[Test]
+    public function itOnlySendsUkShippingServices(): void
+    {
+        foreach ([PostageArea::UK, PostageArea::EUROPE, PostageArea::AMERICA] as $postageArea) {
+            $this->build(ShopPostagePrice::class)->create([
+                'shipping_method_id' => ShippingMethod::LETTER->value,
+                'postage_country_area_id' => $postageArea->value,
+                'max_weight' => 100,
+                'price' => 350,
+            ]);
+        }
+
+        $capturedSettings = null;
+
+        $this->mock(GoogleMerchantShippingManager::class)
+            ->shouldReceive('isEnabled')->andReturn(true)
+            ->shouldReceive('merchantId')->andReturn('12345')
+            ->shouldReceive('update')
+            ->withArgs(function (ShippingSettings $settings) use (&$capturedSettings): true {
+                $capturedSettings = $settings;
+
+                return true;
+            });
+
+        $this->callAction(SyncShippingToGoogleMerchantAction::class);
+
+        $this->assertCount(1, $capturedSettings->getServices());
+        $this->assertSame(['UK'], iterator_to_array($capturedSettings->getServices()[0]->getDeliveryCountries()));
     }
 
     #[Test]
@@ -219,7 +249,7 @@ class SyncShippingToGoogleMerchantActionTest extends TestCase
     {
         $this->build(ShopPostagePrice::class)->create([
             'shipping_method_id' => ShippingMethod::LETTER->value,
-            'postage_country_area_id' => PostageArea::EUROPE->value,
+            'postage_country_area_id' => PostageArea::UK->value,
             'max_weight' => 100,
             'price' => 350,
         ]);
@@ -240,8 +270,8 @@ class SyncShippingToGoogleMerchantActionTest extends TestCase
 
         $deliveryTime = $capturedSettings->getServices()[0]->getDeliveryTime();
 
-        $this->assertSame(5, $deliveryTime->getMinTransitDays());
-        $this->assertSame(7, $deliveryTime->getMaxTransitDays());
+        $this->assertSame(1, $deliveryTime->getMinTransitDays());
+        $this->assertSame(2, $deliveryTime->getMaxTransitDays());
         $this->assertSame(0, $deliveryTime->getMinHandlingDays());
         $this->assertSame(1, $deliveryTime->getMaxHandlingDays());
     }

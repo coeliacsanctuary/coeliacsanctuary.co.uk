@@ -20,6 +20,7 @@ use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -28,8 +29,10 @@ class MyPlaces extends Resource
 {
     public static $model = EateryRecommendation::class;
 
+    #[Override]
     public static $clickAction = 'preview';
 
+    #[Override]
     public static $search = ['place_name', 'place_location', 'place_details'];
 
     public function authorizedToView(Request $request): bool

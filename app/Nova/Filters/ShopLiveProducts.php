@@ -8,12 +8,14 @@ use App\Models\Shop\ShopProduct;
 use Illuminate\Database\Eloquent\Builder;
 use Laravel\Nova\Filters\BooleanFilter;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class ShopLiveProducts extends BooleanFilter
 {
+    #[Override]
     public $name = 'Live';
 
     /** @var Builder<ShopProduct> */

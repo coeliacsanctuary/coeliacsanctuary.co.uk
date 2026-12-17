@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Models\TemporaryFileUpload;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\TemporaryFileUpload>
  */
 class TemporaryFileUploadFactory extends Factory
 {
+    #[Override]
     protected $model = TemporaryFileUpload::class;
 
     public function definition(): array

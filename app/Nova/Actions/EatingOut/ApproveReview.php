@@ -11,14 +11,17 @@ use Illuminate\Support\Collection;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Fields\ActionFields;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
  */
 class ApproveReview extends Action
 {
+    #[Override]
     public $name = 'Approve';
 
+    #[Override]
     public $withoutActionEvents = true;
 
     public function handle(ActionFields $fields, Collection $models): void

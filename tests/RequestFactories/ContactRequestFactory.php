@@ -15,6 +15,7 @@ class ContactRequestFactory extends RequestFactory
             'email' => $this->faker->email(),
             'subject' => $this->faker->sentence(),
             'message' => $this->faker->paragraph(),
+            'g-recaptcha-response' => $this->faker->uuid(),
         ];
     }
 }

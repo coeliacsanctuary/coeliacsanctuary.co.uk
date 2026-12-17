@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\Search\Search;
 use App\Models\Search\SearchAiResponse;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Search\SearchAiResponse>
  */
 class SearchAiResponseFactory extends Factory
 {
+    #[Override]
     protected $model = SearchAiResponse::class;
 
     public function definition(): array

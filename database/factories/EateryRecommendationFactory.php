@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\EatingOut\EateryRecommendation;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryRecommendation>
  */
 class EateryRecommendationFactory extends Factory
 {
+    #[Override]
     protected $model = EateryRecommendation::class;
 
     public function definition()

@@ -42,8 +42,6 @@ class Collection extends Model implements HasMedia
 
     use LinkableModel;
 
-    protected $with = ['groups', 'groups.items'];
-
     protected static function booted(): void
     {
         static::addGlobalScope(new LiveScope());

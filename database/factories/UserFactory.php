@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\User;
 use Carbon\Carbon;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
  */
 class UserFactory extends Factory
 {
+    #[Override]
     protected $model = User::class;
 
     public function definition()

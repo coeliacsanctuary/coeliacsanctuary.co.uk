@@ -44,8 +44,8 @@ class WhereTest extends TestCase
     public function itAppliesAnOrWhereClauseToTheQueryBuilder(): void
     {
         $builder = DB::table('wheretoeat');
-        (new Where('foo', '=', 'bar'))($builder);
-        (new Where('baz', '=', 'bop', 'or'))($builder);
+        new Where('foo', '=', 'bar')($builder);
+        new Where('baz', '=', 'bop', 'or')($builder);
 
         $sql = $builder->toSql();
 

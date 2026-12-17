@@ -20,8 +20,10 @@ class LiveScope implements Scope
     /** @param Builder<covariant Model> $builder */
     public function apply(Builder $builder, Model $model): void
     {
-        if ($this->field instanceof Closure) {
-            $builder->where(fn (Builder $builder) => call_user_func($this->field, $builder));
+        $field = $this->field;
+
+        if ($field instanceof Closure) {
+            $builder->where(fn (Builder $builder): mixed => call_user_func($field, $builder));
 
             return;
         }

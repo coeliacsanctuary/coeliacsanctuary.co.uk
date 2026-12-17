@@ -13,6 +13,7 @@ use Laravel\Nova\Fields\Currency;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -21,6 +22,7 @@ class Price extends Resource
 {
     public static $model = ShopPrice::class;
 
+    #[Override]
     public static $searchable = false;
 
     public function fields(Request $request): array

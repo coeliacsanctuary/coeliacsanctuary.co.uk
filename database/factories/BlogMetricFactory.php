@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Models\Blogs\BlogMetric;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Blogs\BlogMetric>
  */
 class BlogMetricFactory extends Factory
 {
+    #[Override]
     protected $model = BlogMetric::class;
 
     public function definition(): array

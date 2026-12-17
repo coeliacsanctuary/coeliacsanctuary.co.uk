@@ -19,6 +19,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /**
  * @codeCoverageIgnore
@@ -27,8 +28,10 @@ class SealiacOverviews extends Resource
 {
     public static $model = SealiacOverview::class;
 
+    #[Override]
     public static $searchable = false;
 
+    #[Override]
     public static $clickAction = 'open';
 
     public function authorizedToView(Request $request): bool

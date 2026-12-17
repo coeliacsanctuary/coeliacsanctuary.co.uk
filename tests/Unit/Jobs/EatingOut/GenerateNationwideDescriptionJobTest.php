@@ -222,6 +222,6 @@ class GenerateNationwideDescriptionJobTest extends TestCase
     #[Test]
     public function itIsDelayed(): void
     {
-        $this->assertNotNull((new GenerateNationwideDescriptionJob($this->county))->delay);
+        $this->assertNotNull(new GenerateNationwideDescriptionJob($this->county)->delay);
     }
 }

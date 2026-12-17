@@ -23,14 +23,14 @@ class BuildRecipeIndexDescriptionAction
         }
 
         if ($features !== []) {
-            return $this->forFeature(reset($features));
+            return $this->forFeature(array_first($features));
         }
 
         if ($meals !== []) {
-            return $this->forMeal(reset($meals));
+            return $this->forMeal(array_first($meals));
         }
 
-        return $this->forAllergen((string) reset($freeFrom));
+        return $this->forAllergen((string) array_first($freeFrom));
     }
 
     protected function forFeature(string $slug): string

@@ -8,12 +8,14 @@ use App\Enums\Shop\DiscountCodeType;
 use App\Models\Shop\ShopDiscountCode;
 use App\Models\Shop\ShopDiscountCodesUsed;
 use App\Models\Shop\ShopOrder;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Shop\ShopDiscountCodesUsed>
  */
 class ShopDiscountCodesUsedFactory extends Factory
 {
+    #[Override]
     protected $model = ShopDiscountCodesUsed::class;
 
     public function definition()

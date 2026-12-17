@@ -12,13 +12,16 @@ use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
+use Override;
 
 class PopupResource extends Resource
 {
     public static $model = Popup::class;
 
+    #[Override]
     public static $with = ['media'];
 
+    #[Override]
     public static $searchable = false;
 
     public function fields(Request $request): array

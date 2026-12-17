@@ -10,7 +10,10 @@ return [
     'dont-track' => [
         'static/map/{latlng}',
         '/horizon/*',
+        '/cs-adm',
         '/cs-adm/*',
+        '/cs-adm-new',
+        '/cs-adm-new/*',
         'fallback',
         '/nova*',
         '/passkit/*',
@@ -48,5 +51,5 @@ return [
 
     'visit-threshold-minutes' => 15,
 
-    'queue' => env('JOURNEY_TRACKER_QUEUE', null),
+    'queue' => env('JOURNEY_TRACKER_QUEUE'),
 ];

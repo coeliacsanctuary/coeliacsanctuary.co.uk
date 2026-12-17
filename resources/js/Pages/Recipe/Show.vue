@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { PaginatedResponse } from '@/types/GenericTypes';
-import { Comment } from '@/types/Types';
+import { Comment, Honeypot } from '@/types/Types';
 import { ref, Ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { RecipePage } from '@/types/RecipeTypes';
@@ -24,6 +24,7 @@ const props = defineProps<{
   recipe: RecipePage;
   comments: PaginatedResponse<Comment>;
   backLink: string;
+  honeypot: Honeypot;
 }>();
 
 const header = ref<HTMLElement>();
@@ -195,6 +196,7 @@ const handleCommentReset = () => {
     :id="recipe.id"
     :comments="allComments"
     module="recipe"
+    :honeypot="honeypot"
     class="mt-3"
     :is-loading="isLoadingComments"
     :has-loaded-more="hasLoadedMoreComments"

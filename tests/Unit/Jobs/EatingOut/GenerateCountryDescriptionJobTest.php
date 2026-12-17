@@ -171,6 +171,6 @@ class GenerateCountryDescriptionJobTest extends TestCase
     #[Test]
     public function itIsDelayed(): void
     {
-        $this->assertNotNull((new GenerateCountryDescriptionJob($this->country))->delay);
+        $this->assertNotNull(new GenerateCountryDescriptionJob($this->country)->delay);
     }
 }

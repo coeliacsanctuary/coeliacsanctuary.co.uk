@@ -20,6 +20,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Override;
 
 /** @extends resource<ShopProduct> */
 /**
@@ -30,10 +31,13 @@ class DigitalOrders extends Resource
     /** @var class-string<ShopOrder> */
     public static string $model = ShopOrder::class;
 
+    #[Override]
     public static $clickAction = 'view';
 
+    #[Override]
     public static $search = ['id', 'order_key', 'customer.name'];
 
+    #[Override]
     public static $perPageViaRelationship = 10;
 
     public function fields(NovaRequest $request)

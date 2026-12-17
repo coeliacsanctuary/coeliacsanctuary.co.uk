@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace Tests\Unit\Pipelines\EatingOut\GetEateries\Steps;
 
 use PHPUnit\Framework\Attributes\Test;
+use Override;
 
 class CheckForMissingEateriesActionTest extends GetEateriesTestCase
 {
+    #[Override]
     protected int $eateriesToCreate = 1;
 
+    #[Override]
     protected int $branchesToCreate = 9;
 
     #[Test]

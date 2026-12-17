@@ -7,12 +7,14 @@ namespace Database\Factories;
 use App\Contracts\Comments\HasComments;
 use App\Models\Comments\Comment;
 use App\Models\Comments\CommentReply;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Comments\CommentReply>
  */
 class CommentReplyFactory extends Factory
 {
+    #[Override]
     protected $model = CommentReply::class;
 
     public function definition()

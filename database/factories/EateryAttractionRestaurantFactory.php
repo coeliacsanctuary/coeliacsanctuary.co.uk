@@ -6,12 +6,14 @@ namespace Database\Factories;
 
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryAttractionRestaurant;
+use Override;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EatingOut\EateryAttractionRestaurant>
  */
 class EateryAttractionRestaurantFactory extends Factory
 {
+    #[Override]
     protected $model = EateryAttractionRestaurant::class;
 
     public function definition()

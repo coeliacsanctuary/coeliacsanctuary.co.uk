@@ -31,3 +31,6 @@ See `tests/Concerns/SeedsWebsite.php` for the full list.
 Mark test methods with the `#[Test]` attribute (and attributes for data providers) rather than a `test` prefix.
 
 Name them in camelCase, usually with an `it` prefix — `itDoesSomething()`. Drop the prefix where it reads better, e.g. `ifDataIsMissingItReturnsAValidationError()`.
+
+## No hardcoded internal URLs in tests
+Never hardcode internal URLs or paths in tests. Use `route('name', [...])` and route names wherever possible. For Filament, assert against Filament's own URL builders, e.g. `assertSame(BlogMetrics::getUrl(['record' => $blog]), BlogResource::getUrl('metrics', ['record' => $blog]))`, never a literal `/admin/...` or partial path.

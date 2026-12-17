@@ -41,6 +41,13 @@ export type CheckboxItem = SelectBoxItem & {
   originalIndex?: number;
 };
 
+export type Honeypot = {
+  enabled: boolean;
+  nameFieldName: string;
+  validFromFieldName: string;
+  encryptedValidFrom: string;
+};
+
 export type Comment = {
   name: string;
   comment: string;

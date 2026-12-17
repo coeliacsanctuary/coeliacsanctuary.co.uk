@@ -14,6 +14,7 @@ use App\Resources\Blogs\BlogShowResource;
 use App\Resources\Blogs\RelatedBlogSimpleCardViewResource;
 use App\Schema\FaqSchema;
 use Inertia\Response;
+use Spatie\Honeypot\Honeypot;
 
 class ShowController
 {
@@ -22,6 +23,7 @@ class ShowController
         Inertia $inertia,
         FindRelatedBlogsAction $findRelatedBlogsAction,
         GetCommentsForItemAction $commentsForItemAction,
+        Honeypot $honeypot,
     ): Response {
         return $inertia
             ->title($blog->title)
@@ -52,6 +54,7 @@ class ShowController
                     $findRelatedBlogsAction->handle($blog->tags, $blog->primaryTag, $blog->id)
                 ),
                 'comments' => fn (): CommentCollection => $commentsForItemAction->handle($blog),
+                'honeypot' => $honeypot,
             ]);
     }
 }

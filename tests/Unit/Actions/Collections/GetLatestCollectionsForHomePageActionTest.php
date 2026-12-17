@@ -116,10 +116,10 @@ class GetLatestCollectionsForHomePageActionTest extends TestCase
         DB::enableQueryLog();
 
         $this->callAction(GetLatestCollectionsForHomepageAction::class);
-        $this->assertCount(4, DB::getQueryLog());
+        $this->assertCount(3, DB::getQueryLog());
 
         $this->callAction(GetLatestCollectionsForHomepageAction::class);
 
-        $this->assertCount(4, DB::getQueryLog());
+        $this->assertCount(3, DB::getQueryLog());
     }
 }
