@@ -32,6 +32,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(['name' => null])->assertJsonValidationErrorFor('name');
         $this->makeRequest(['name' => true])->assertJsonValidationErrorFor('name');
         $this->makeRequest(['name' => 123])->assertJsonValidationErrorFor('name');
+        $this->makeRequest(['name' => str_repeat('a', 256)])->assertJsonValidationErrorFor('name');
     }
 
     #[Test]
@@ -41,6 +42,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(['email' => true])->assertJsonValidationErrorFor('email');
         $this->makeRequest(['email' => 123])->assertJsonValidationErrorFor('email');
         $this->makeRequest(['email' => 'foo'])->assertJsonValidationErrorFor('email');
+        $this->makeRequest(['email' => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', 63) . '.com'])->assertJsonValidationErrors(['email' => 'must not be greater than 255 characters']);
     }
 
     #[Test]
@@ -58,6 +60,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(['place.name' => null])->assertJsonValidationErrorFor('place.name');
         $this->makeRequest(['place.name' => true])->assertJsonValidationErrorFor('place.name');
         $this->makeRequest(['place.name' => 123])->assertJsonValidationErrorFor('place.name');
+        $this->makeRequest(['place.name' => str_repeat('a', 256)])->assertJsonValidationErrorFor('place.name');
     }
 
     #[Test]

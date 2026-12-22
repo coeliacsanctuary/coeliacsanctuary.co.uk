@@ -34,6 +34,18 @@ class CreatePlaceRecommendationActionTest extends TestCase
     }
 
     #[Test]
+    public function itStoresAWebAddressLongerThan255Characters(): void
+    {
+        $url = 'https://www.google.com/goto?url=' . str_repeat('a', 250);
+
+        $data = EateryRecommendAPlaceRequestFactory::new()->create(['place.url' => $url]);
+
+        $this->callAction(CreatePlaceRecommendationAction::class, $data);
+
+        $this->assertSame($url, EateryRecommendation::query()->first()->place_web_address);
+    }
+
+    #[Test]
     public function itDispatchesTheSendToAiJob(): void
     {
         $data = EateryRecommendAPlaceRequestFactory::new()->create();

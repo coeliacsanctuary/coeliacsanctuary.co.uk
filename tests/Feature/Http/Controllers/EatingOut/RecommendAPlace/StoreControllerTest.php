@@ -26,6 +26,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['name' => null]))->assertSessionHasErrors('name');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['name' => 123]))->assertSessionHasErrors('name');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['name' => true]))->assertSessionHasErrors('name');
+        $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['name' => str_repeat('a', 256)]))->assertSessionHasErrors('name');
     }
 
     #[Test]
@@ -35,6 +36,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['email' => 123]))->assertSessionHasErrors('email');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['email' => true]))->assertSessionHasErrors('email');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['email' => 'foo']))->assertSessionHasErrors('email');
+        $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['email' => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', 63) . '.com']))->assertSessionHasErrors(['email' => 'The email field must not be greater than 255 characters.']);
     }
 
     #[Test]
@@ -43,6 +45,7 @@ class StoreControllerTest extends TestCase
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['place.name' => null]))->assertSessionHasErrors('place.name');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['place.name' => 123]))->assertSessionHasErrors('place.name');
         $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['place.name' => true]))->assertSessionHasErrors('place.name');
+        $this->makeRequest(EateryRecommendAPlaceRequestFactory::new()->create(['place.name' => str_repeat('a', 256)]))->assertSessionHasErrors('place.name');
     }
 
     #[Test]
