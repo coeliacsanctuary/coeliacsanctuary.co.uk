@@ -55,6 +55,30 @@ class EateryAlertsTableTest extends TestCase
     }
 
     #[Test]
+    public function itShowsAPendingStatus(): void
+    {
+        $alert = $this->build(EateryAlert::class)->on($this->eatery)->create();
+
+        Livewire::test(ListEateryAlerts::class)->assertTableColumnStateSet('status', 'Pending', $alert);
+    }
+
+    #[Test]
+    public function itShowsACompletedStatus(): void
+    {
+        $alert = $this->build(EateryAlert::class)->on($this->eatery)->completed()->create();
+
+        Livewire::test(ListEateryAlerts::class)->assertTableColumnStateSet('status', 'Completed', $alert);
+    }
+
+    #[Test]
+    public function itShowsAnIgnoredStatus(): void
+    {
+        $alert = $this->build(EateryAlert::class)->on($this->eatery)->ignored()->create();
+
+        Livewire::test(ListEateryAlerts::class)->assertTableColumnStateSet('status', 'Ignored', $alert);
+    }
+
+    #[Test]
     public function itFiltersByCompleted(): void
     {
         $completed = $this->build(EateryAlert::class)->on($this->eatery)->completed()->create();
