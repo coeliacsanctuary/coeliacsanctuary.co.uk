@@ -113,13 +113,10 @@ const hoverFromList = (eatery?: TripEatery) => {
   hoveredEatery.value = eatery;
 };
 const pulseElement: Ref<HTMLDivElement | undefined> = ref();
-const pulseOverlay = new Overlay({
-  positioning: 'center-center',
-  stopEvent: false,
-});
+const pulseOverlay: ShallowRef<Overlay | undefined> = shallowRef();
 
 watch(hoveredEatery, (eatery) => {
-  pulseOverlay.setPosition(
+  pulseOverlay.value?.setPosition(
     eatery ? fromLonLat([eatery.location.lng, eatery.location.lat]) : undefined,
   );
 
@@ -371,8 +368,13 @@ onMounted(() => {
   });
 
   if (pulseElement.value) {
-    pulseOverlay.setElement(pulseElement.value);
-    map.value.addOverlay(pulseOverlay);
+    pulseOverlay.value = new Overlay({
+      element: pulseElement.value,
+      positioning: 'center-center',
+      stopEvent: false,
+    });
+
+    map.value.addOverlay(pulseOverlay.value);
   }
 
   map.value.on('pointermove', (event) => {
