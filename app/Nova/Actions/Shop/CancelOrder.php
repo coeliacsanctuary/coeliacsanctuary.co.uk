@@ -24,6 +24,8 @@ class CancelOrder extends DestructiveAction implements ShouldQueue
     public function handle(ActionFields $fields, Collection $models): void
     {
         $models->each(function (ShopOrder $order): void {
+            $order->loadMissing('customer');
+
             app(CancelOrderAction::class)->handle($order);
         });
     }

@@ -32,6 +32,8 @@ class RefundOrder extends DestructiveAction
         /** @var ShopOrder $order */
         $order = $models->first();
 
+        $order->loadMissing(['payment', 'customer']);
+
         $dto = new RefundOrderDto(
             $fields->integer('amount', $order->payment->total),
             $fields->string('note')->toString(),

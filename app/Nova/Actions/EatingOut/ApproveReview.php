@@ -31,6 +31,8 @@ class ApproveReview extends Action
                 return;
             }
 
+            $review->loadMissing('eatery.sealiacOverview');
+
             $review->update(['approved' => true]);
 
             $review->eatery->sealiacOverview?->update([

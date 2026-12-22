@@ -33,6 +33,8 @@ class AcceptAndImplementEdit extends Action
                 return;
             }
 
+            $edit->loadMissing('eatery');
+
             $fieldProcessor = app(SuggestedEditProcessor::class)->resolveEditableField($edit->field, $edit->value);
 
             $fieldProcessor->commitSuggestedValue($edit->eatery);

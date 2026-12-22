@@ -29,6 +29,8 @@ class IgnoreEateryAlertForSixMonths extends Action
                 return;
             }
 
+            $model->loadMissing('eatery');
+
             $model->update(['ignored' => true]);
 
             $model->eatery->check()->updateOrCreate(

@@ -24,6 +24,8 @@ class ShipOrder extends DestructiveAction implements ShouldQueue
     public function handle(ActionFields $fields, Collection $models): void
     {
         $models->each(function (ShopOrder $order): void {
+            $order->loadMissing('customer');
+
             app(ShipOrderAction::class)->handle($order);
         });
     }

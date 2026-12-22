@@ -24,6 +24,8 @@ class RegenerateMagicRouteBody extends Action
     {
         $record = $models->first();
 
+        $record->loadMissing('location');
+
         $agent = $record->resolver_type->agent([$record]);
 
         $record->update([
