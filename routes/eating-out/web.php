@@ -25,6 +25,7 @@ use App\Http\Controllers\EatingOut\TripPlanner\IndexController as TripPlannerInd
 use App\Http\Controllers\EatingOut\TripPlanner\ShowController as TripPlannerShowController;
 use App\Http\Controllers\EatingOut\TripPlanner\StoreController as TripPlannerStoreController;
 use App\Http\Controllers\EatingOut\TripPlanner\UpdateController as TripPlannerUpdateController;
+use App\Http\Middleware\RedirectLegacyEatingOutUrlsMiddleware;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
@@ -84,8 +85,10 @@ Route::prefix('wheretoeat')->group(function (): void {
 
     Route::get('coeliac-sanctuary-on-the-go', AppShowController::class)->name('eating-out.app');
 
-    Route::get('/{county}', CountyShowController::class)->name('eating-out.county');
-    Route::get('/{county}/{town}', TownShowController::class)->name('eating-out.town');
+    Route::middleware(RedirectLegacyEatingOutUrlsMiddleware::class)->group(function () use ($prefixedEateryRoutes): void {
+        Route::get('/{county}', CountyShowController::class)->name('eating-out.county');
+        Route::get('/{county}/{town}', TownShowController::class)->name('eating-out.town');
 
-    Route::prefix('/{county}/{town}/{eatery}')->group($prefixedEateryRoutes('eating-out.show'));
+        Route::prefix('/{county}/{town}/{eatery}')->group($prefixedEateryRoutes('eating-out.show'));
+    });
 });

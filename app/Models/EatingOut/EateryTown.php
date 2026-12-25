@@ -99,7 +99,7 @@ class EateryTown extends Model implements HasMedia, HasOpenGraphImageContract
             }
 
             /** @var Builder<static> $return */
-            $return = $county->towns()->where('slug', $value)->getQuery();
+            $return = $county->towns()->where(fn (Builder $builder) => $builder->where('slug', $value)->orWhere('legacy', $value))->getQuery();
 
             if ($return->count() === 0) {
                 $return = $return->withoutGlobalScopes();

@@ -158,6 +158,17 @@ class EateryCounty extends Model implements HasMedia, HasOpenGraphImageContract
         });
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @param  string  $value
+     * @param  ?string  $field
+     * @return Builder<static>
+     */
+    public function resolveRouteBindingQuery($query, $value, $field = null)
+    {
+        return $query->where(fn (Builder $builder) => $builder->where('slug', $value)->orWhere('legacy', $value));
+    }
+
     public function link(): string
     {
         return '/' . implode('/', [
