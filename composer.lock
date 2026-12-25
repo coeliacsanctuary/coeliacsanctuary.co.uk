@@ -4183,16 +4183,16 @@
         },
         {
             "name": "journey-tracker/journey-tracker-laravel",
-            "version": "v1.0.0-RC3",
+            "version": "v1.0.0-RC4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/journey-tracker-cloud/journey-tracker-laravel.git",
-                "reference": "af67a2d1c990fb33cfe284b4f0c2351dea6bacab"
+                "reference": "4f17967bb186520b0633337bc692d3791ff68f53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/journey-tracker-cloud/journey-tracker-laravel/zipball/af67a2d1c990fb33cfe284b4f0c2351dea6bacab",
-                "reference": "af67a2d1c990fb33cfe284b4f0c2351dea6bacab",
+                "url": "https://api.github.com/repos/journey-tracker-cloud/journey-tracker-laravel/zipball/4f17967bb186520b0633337bc692d3791ff68f53",
+                "reference": "4f17967bb186520b0633337bc692d3791ff68f53",
                 "shasum": ""
             },
             "require": {
@@ -4291,11 +4291,11 @@
                 "issues": "https://github.com/journey-tracker-cloud/journey-tracker-laravel/issues",
                 "source": "https://github.com/journey-tracker-cloud/journey-tracker-laravel"
             },
-            "time": "2026-12-14T09:13:38+00:00"
+            "time": "2026-12-24T11:39:12+00:00"
         },
         {
             "name": "jpeters8889/address-field",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/AddressField",
@@ -4331,7 +4331,7 @@
         },
         {
             "name": "jpeters8889/apex-charts",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ApexCharts",
@@ -4367,7 +4367,7 @@
         },
         {
             "name": "jpeters8889/body",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/Body",
@@ -4403,7 +4403,7 @@
         },
         {
             "name": "jpeters8889/collection-builder",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/CollectionBuilder",
@@ -4444,7 +4444,7 @@
         },
         {
             "name": "jpeters8889/collection-item-search",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/CollectionItemSearch",
@@ -4485,7 +4485,7 @@
         },
         {
             "name": "jpeters8889/country-icon",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/CountryIcon",
@@ -4521,7 +4521,7 @@
         },
         {
             "name": "jpeters8889/custom-styles",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/CustomStyles",
@@ -4557,7 +4557,7 @@
         },
         {
             "name": "jpeters8889/eatery-collections-query-builder",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/EateryCollectionsQueryBuilder",
@@ -4598,7 +4598,7 @@
         },
         {
             "name": "jpeters8889/eatery-location-search",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/EateryLocationSearch",
@@ -4639,7 +4639,7 @@
         },
         {
             "name": "jpeters8889/eatery-opening-times",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/EateryOpeningTimes",
@@ -4675,7 +4675,7 @@
         },
         {
             "name": "jpeters8889/eatery-recommendation-ai-status",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/EateryRecommendationAiStatus",
@@ -4716,7 +4716,7 @@
         },
         {
             "name": "jpeters8889/eatery-recommendation-eligibility",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/EateryRecommendationEligibility",
@@ -4757,7 +4757,7 @@
         },
         {
             "name": "jpeters8889/hidden-writable-field",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/HiddenWritableField",
@@ -4798,7 +4798,7 @@
         },
         {
             "name": "jpeters8889/order-dispatch-slip",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/OrderDispatchSlip",
@@ -4834,7 +4834,7 @@
         },
         {
             "name": "jpeters8889/polymorphic-panel",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/PolymorphicPanel",
@@ -4870,7 +4870,7 @@
         },
         {
             "name": "jpeters8889/preview-button",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/PreviewButton",
@@ -4907,7 +4907,7 @@
         },
         {
             "name": "jpeters8889/print-all-orders",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/PrintAllOrders",
@@ -4943,7 +4943,7 @@
         },
         {
             "name": "jpeters8889/refresh-ads-txt",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/RefreshAdsTxt",
@@ -4984,7 +4984,7 @@
         },
         {
             "name": "jpeters8889/related-recipes-search",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/RelatedRecipesSearch",
@@ -5025,7 +5025,7 @@
         },
         {
             "name": "jpeters8889/shop-daily-stock",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ShopDailyStock",
@@ -5061,7 +5061,7 @@
         },
         {
             "name": "jpeters8889/shop-generate-resend-slip-button",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ShopGenerateResendSlipButton",
@@ -5102,7 +5102,7 @@
         },
         {
             "name": "jpeters8889/shop-order-open-dispatch-slip",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ShopOrderOpenDispatchSlip",
@@ -5138,7 +5138,7 @@
         },
         {
             "name": "jpeters8889/shop-order-shipping-action",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ShopOrderShippingAction",
@@ -5174,7 +5174,7 @@
         },
         {
             "name": "jpeters8889/view-ai-recommendation-data",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/ViewAiRecommendationData",
@@ -5215,7 +5215,7 @@
         },
         {
             "name": "jpeters8889/wte-nationwide-branch-import",
-            "version": "dev-feature/php-85",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "./nova-components/WteNationwideBranchImport",
