@@ -29,6 +29,8 @@ class ResendOrder extends Action
         /** @var ShopOrder $order */
         $order = $models->first();
 
+        $order->loadMissing(['items', 'customer']);
+
         $overrides = $fields->collect()
             ->reject(fn ($item): bool => $item === null)
             ->mapwithKeys(fn ($quantity, $key): array => [

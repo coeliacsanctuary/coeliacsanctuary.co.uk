@@ -13,10 +13,10 @@ class RecommendAPlaceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string'],
-            'email' => ['required', 'email'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
             'place' => ['required', 'array'],
-            'place.name' => ['required', 'string'],
+            'place.name' => ['required', 'string', 'max:255'],
             'place.location' => ['required', 'string'],
             'place.url' => ['bail', 'nullable', 'url'],
             'place.venueType' => ['bail', 'nullable', 'numeric', 'int', Rule::exists(EateryVenueType::class, 'id')],

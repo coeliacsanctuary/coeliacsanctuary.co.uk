@@ -57,4 +57,26 @@ class SendReviewInvitationJobTest extends TestCase
 
         $this->assertTrue($order->reviewInvitation->sent);
     }
+
+    #[Test]
+    public function itDoesNotNotifyTheCustomerIfTheInvitationHasAlreadyBeenSent(): void
+    {
+        /** @var ShopOrder $order */
+        $order = $this->build(ShopOrder::class)->asPaid()->create();
+
+        $this->build(ShopOrderReviewInvitation::class)->forOrder($order)->create(['sent' => true]);
+
+        new SendReviewInvitationJob($order, 'foo')->handle();
+
+        Notification::assertNothingSent();
+    }
+
+    #[Test]
+    public function itIsUniqueToTheOrder(): void
+    {
+        /** @var ShopOrder $order */
+        $order = $this->build(ShopOrder::class)->asPaid()->create();
+
+        $this->assertEquals($order->id, new SendReviewInvitationJob($order, 'foo')->uniqueId());
+    }
 }

@@ -113,6 +113,23 @@ class ShowControllerTest extends TestCase
             );
     }
 
+    #[Test]
+    public function itRedirectsLondonToTheLondonPage(): void
+    {
+        $london = $this->create(EateryCounty::class, ['county' => 'London', 'slug' => 'london']);
+        $town = $this->create(EateryTown::class, ['county_id' => $london->id]);
+
+        $this->build(Eatery::class)
+            ->create([
+                'town_id' => $town->id,
+                'county_id' => $london->id,
+            ]);
+
+        $this->get(route('eating-out.county', ['county' => 'London']))
+            ->assertMovedPermanently()
+            ->assertRedirectToRoute('eating-out.london');
+    }
+
     protected function visitCounty(): TestResponse
     {
         return $this->get(route('eating-out.county', ['county' => $this->county]));

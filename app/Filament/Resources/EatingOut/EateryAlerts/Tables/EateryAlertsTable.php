@@ -11,7 +11,12 @@ use App\Filament\Resources\EatingOut\EateryAlerts\Actions\IgnoreAlertForSixMonth
 use App\Models\EatingOut\EateryAlert;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
-use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\IconPosition;
+use Filament\Support\Enums\TextSize;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -41,43 +46,77 @@ class EateryAlertsTable
                     ->orderByDesc('created_at');
             })
             ->columns([
-                TextColumn::make('eatery_name')
-                    ->label('Eatery')
-                    ->state(fn (EateryAlert $record): string => $record->eatery->full_name)
-                    ->url(fn (EateryAlert $record): string => EateryResource::getUrl('view', ['record' => $record->wheretoeat_id])),
+                Stack::make([
+                    Split::make([
+                        TextColumn::make('eatery_name')
+                            ->label('Eatery')
+                            ->state(fn (EateryAlert $record): string => $record->eatery->full_name)
+                            ->url(fn (EateryAlert $record): string => EateryResource::getUrl('view', ['record' => $record->wheretoeat_id]))
+                            ->size(TextSize::Large)
+                            ->weight(FontWeight::Bold),
 
-                TextColumn::make('type')
-                    ->label('Check Type'),
+                        TextColumn::make('type')
+                            ->badge()
+                            ->color('gray')
+                            ->alignEnd()
+                            ->grow(false),
 
-                TextColumn::make('details'),
+                        TextColumn::make('status')
+                            ->state(fn (EateryAlert $record): string => match (true) {
+                                $record->completed => 'Completed',
+                                $record->ignored => 'Ignored',
+                                default => 'Pending',
+                            })
+                            ->badge()
+                            ->color(fn (string $state): string => match ($state) {
+                                'Completed' => 'success',
+                                'Ignored' => 'gray',
+                                default => 'danger',
+                            })
+                            ->alignEnd()
+                            ->grow(false),
+                    ]),
 
-                TextColumn::make('eatery.website')
-                    ->label('Website')
-                    ->url(fn (EateryAlert $record): ?string => $record->eatery->website)
-                    ->openUrlInNewTab(),
+                    Split::make([
+                        TextColumn::make('eatery.website')
+                            ->icon(Heroicon::OutlinedGlobeAlt)
+                            ->url(fn (EateryAlert $record): ?string => $record->eatery->website, shouldOpenInNewTab: true)
+                            ->color('gray')
+                            ->size(TextSize::Small)
+                            ->grow(false),
 
-                IconColumn::make('completed')->boolean(),
+                        TextColumn::make('created_at')
+                            ->prefix('Created ')
+                            ->dateTime()
+                            ->color('gray')
+                            ->size(TextSize::Small)
+                            ->grow(false),
+                    ])->from('md'),
 
-                IconColumn::make('ignored')->boolean(),
-
-                TextColumn::make('created_at')
-                    ->label('Created')
-                    ->dateTime(),
+                    TextColumn::make('details')
+                        ->wrap(),
+                ])->space(3),
             ])
+            ->contentGrid(['md' => 1])
             ->filters([
                 TernaryFilter::make('completed'),
                 TernaryFilter::make('ignored'),
             ])
             ->recordActions([
-                ActionGroup::make([
-                    CompleteAlertAction::make(),
+                CompleteAlertAction::make()->button(),
 
+                ActionGroup::make([
                     IgnoreAlertAction::make(),
 
                     IgnoreAlertForSixMonthsAction::make(),
 
                     DeleteAction::make(),
-                ]),
+                ])
+                    ->label('More')
+                    ->icon(Heroicon::OutlinedChevronDown)
+                    ->iconPosition(IconPosition::After)
+                    ->color('gray')
+                    ->button(),
             ]);
     }
 }

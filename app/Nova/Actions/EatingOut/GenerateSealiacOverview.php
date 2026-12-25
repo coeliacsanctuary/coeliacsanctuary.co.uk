@@ -24,8 +24,12 @@ class GenerateSealiacOverview extends Action
             $branch = null;
 
             if ($model instanceof NationwideBranch) {
+                $model->loadMissing(['eatery.sealiacOverview', 'sealiacOverview']);
+
                 $eatery = $model->eatery;
                 $branch = $model;
+            } else {
+                $model->loadMissing('sealiacOverview');
             }
 
             $eatery->sealiacOverview?->update(['invalidated' => true]);

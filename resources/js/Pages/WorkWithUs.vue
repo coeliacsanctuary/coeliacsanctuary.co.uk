@@ -30,7 +30,7 @@ import Heading from '@/Components/Heading.vue';
           target="_blank"
           >Facebook</a
         >
-        community of 35,000+, and 15,000+
+        community of 55,000, and 15,000
         <a
           href="https://www.instagram.com/coeliacsanctuary"
           target="_blank"

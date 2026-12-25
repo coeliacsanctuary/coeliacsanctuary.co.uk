@@ -29,6 +29,8 @@ class ConvertRecommendationToEatery extends Action
         /** @var EateryRecommendation $recommendation */
         $recommendation = $models->first();
 
+        $recommendation->loadMissing('aiData');
+
         /** @var EateryRecommendationAiData | null $aiData */
         $aiData = $recommendation->aiData;
 
