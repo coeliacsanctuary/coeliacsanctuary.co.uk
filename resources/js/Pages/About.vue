@@ -86,6 +86,7 @@ import SubHeading from '@/Components/SubHeading.vue';
         <div class="ml-4 hidden w-60 shrink-0 flex-col space-y-2 md:flex">
           <ArticleImage
             src="/images/misc/coeliac-v1.jpg"
+            width="100"
             title="First version of Coeliac Sanctuary, August 2014"
             position="right"
             class="max-w-60!"
@@ -93,6 +94,7 @@ import SubHeading from '@/Components/SubHeading.vue';
 
           <ArticleImage
             src="/images/misc/coeliac-v2.jpg"
+            width="100"
             title="Second version of Coeliac Sanctuary, September 2015"
             position="right"
             class="max-w-60!"
@@ -100,6 +102,7 @@ import SubHeading from '@/Components/SubHeading.vue';
 
           <ArticleImage
             src="/images/misc/coeliac-v3.jpg"
+            width="100"
             title="Third version of Coeliac Sanctuary, August 2018"
             position="right"
             class="max-w-60!"
@@ -107,6 +110,7 @@ import SubHeading from '@/Components/SubHeading.vue';
 
           <ArticleImage
             src="/images/misc/coeliac-v4.jpg"
+            width="100"
             title="Fourth version of Coeliac Sanctuary, November 2020"
             position="right"
             class="max-w-60!"
