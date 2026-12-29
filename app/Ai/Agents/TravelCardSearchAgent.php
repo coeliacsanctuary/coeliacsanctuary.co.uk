@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Ai\Agents;
 
 use Illuminate\Contracts\JsonSchema\JsonSchema;
-use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Illuminate\Support\Collection;
@@ -13,7 +13,7 @@ use Laravel\Ai\Promptable;
 use Laravel\Ai\Responses\StructuredAgentResponse;
 use Stringable;
 
-#[Model('gpt-4o-mini')]
+#[UseCheapestModel]
 class TravelCardSearchAgent implements Agent, HasStructuredOutput
 {
     use Promptable;

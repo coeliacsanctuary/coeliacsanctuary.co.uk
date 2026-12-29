@@ -8,12 +8,12 @@ use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\EateryReview;
 use App\Models\EatingOut\NationwideBranch;
 use Illuminate\Support\Collection;
-use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Promptable;
 use Stringable;
 
-#[Model('gpt-4o-mini')]
+#[UseCheapestModel]
 class SealiacEateryOverviewAgent implements Agent
 {
     use Promptable;

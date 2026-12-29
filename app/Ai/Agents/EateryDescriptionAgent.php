@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Ai\Agents;
 
 use App\Models\EatingOut\Eatery;
-use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Promptable;
 use Stringable;
 
-#[Model('gpt-4o-mini')]
+#[UseCheapestModel]
 class EateryDescriptionAgent implements Agent
 {
     use Promptable;
