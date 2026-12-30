@@ -12,6 +12,7 @@ use App\Models\Collections\CollectionGroupItem;
 use App\Models\EatingOut\Eatery;
 use App\Models\EatingOut\NationwideBranch;
 use App\Models\Recipes\Recipe;
+use App\ResourceCollections\Collections\CollectionApiCollection;
 use App\ResourceCollections\Collections\CollectionListCollection;
 use App\Resources\Collections\CollectionDetailCardViewResource;
 use Database\Seeders\EateryScaffoldingSeeder;
@@ -148,6 +149,34 @@ class GetCollectionsForIndexTest extends TestCase
         ]);
 
         $this->assertEquals(0, $this->firstCollection()->blogs_count);
+    }
+
+    #[Test]
+    public function itCanReturnADifferentResourceCollection(): void
+    {
+        $this->assertInstanceOf(
+            CollectionApiCollection::class,
+            $this->callAction(GetCollectionsForIndexAction::class, resource: CollectionApiCollection::class),
+        );
+    }
+
+    #[Test]
+    public function itCanBeSearchedByTitle(): void
+    {
+        Collection::query()->first()->update(['title' => 'Test Collection Yay']);
+
+        $this->assertCount(1, $this->callAction(GetCollectionsForIndexAction::class, search: 'test collection'));
+    }
+
+    #[Test]
+    public function itCanBeSearchedById(): void
+    {
+        $collection = $this->create(Collection::class, ['id' => 999, 'title' => 'Gluten Free Baking']);
+
+        $collections = $this->callAction(GetCollectionsForIndexAction::class, search: '999');
+
+        $this->assertCount(1, $collections);
+        $this->assertTrue($collections->resource->first()->resource->is($collection));
     }
 
     protected function group(): CollectionGroup

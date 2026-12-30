@@ -11,12 +11,18 @@ use App\Models\EatingOut\NationwideBranch;
 use App\Models\Recipes\Recipe;
 use App\ResourceCollections\Collections\CollectionListCollection;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class GetCollectionsForIndexAction
 {
-    public function handle(int $perPage = 12): CollectionListCollection
+    /**
+     * @template T of ResourceCollection
+     * @param  class-string<T>  $resource
+     * @return T
+     */
+    public function handle(int $perPage = 12, string $resource = CollectionListCollection::class, ?string $search = null): ResourceCollection
     {
-        return new CollectionListCollection(
+        return new $resource(
             Collection::query()
                 ->with(['media'])
                 ->without(['groups', 'groups.items'])
@@ -25,6 +31,11 @@ class GetCollectionsForIndexAction
                     'items as blogs_count' => fn (Builder $query) => $query->whereHasMorph('item', Blog::class),
                     'items as eateries_count' => fn (Builder $query) => $query->whereHasMorph('item', [Eatery::class, NationwideBranch::class]),
                 ])
+                ->when($search, fn (Builder $builder) => $builder->where(
+                    fn (Builder $builder) => $builder
+                        ->where('id', $search)
+                        ->orWhereLike('title', "%{$search}%")
+                ))
                 ->latest('updated_at')
                 ->paginate($perPage)
         );

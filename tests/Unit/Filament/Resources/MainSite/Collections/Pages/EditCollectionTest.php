@@ -271,6 +271,14 @@ class EditCollectionTest extends TestCase
         Livewire::test(EditCollection::class, ['record' => $collection->getRouteKey()])->assertOk();
     }
 
+    #[Test]
+    public function itCanEditADraftCollection(): void
+    {
+        $collection = $this->create(Collection::class, ['live' => false, 'draft' => true]);
+
+        Livewire::test(EditCollection::class, ['record' => $collection->getRouteKey()])->assertOk();
+    }
+
     protected function groupWithItems(int $count): CollectionGroup
     {
         $group = $this->create(CollectionGroup::class, ['collection_id' => $this->collection->id]);

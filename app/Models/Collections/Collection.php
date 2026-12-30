@@ -14,10 +14,12 @@ use App\Enums\Collections\CollectionDisplayType;
 use App\Jobs\OpenGraphImages\CreateCollectionIndexPageOpenGraphImageJob;
 use App\Models\Media;
 use App\Scopes\LiveScope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Http\Request;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -53,6 +55,16 @@ class Collection extends Model implements HasMedia
 
             CreateCollectionIndexPageOpenGraphImageJob::dispatch();
         });
+    }
+
+    /** @param Builder<static> $query */
+    public function resolveRouteBindingQuery($query, $value, $field = null)
+    {
+        if (app(Request::class)->wantsJson()) {
+            return $query->where('draft', false)->where('id', $value);
+        }
+
+        return parent::resolveRouteBindingQuery($query, $value, $field);
     }
 
     public function registerMediaCollections(): void
