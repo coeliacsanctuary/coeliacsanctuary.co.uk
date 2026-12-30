@@ -144,6 +144,7 @@ onUnmounted(() => {
   <template v-if="screenIsGreaterThanOrEqualTo('xmd')">
     <div
       ref="stickyColumn"
+      class="max-xmd:hidden"
       :class="{ 'xmd:sticky xmd:h-fit': fixed }"
       :style="fixed ? { top: `${top}px` } : undefined"
     >
