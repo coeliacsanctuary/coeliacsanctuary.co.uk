@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7eaab4cebd8af2aaf2925302c26a6b21",
+    "content-hash": "689bef8b44a715c853411534d87af02a",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -4215,12 +4215,12 @@
             "type": "library",
             "extra": {
                 "laravel": {
-                    "providers": [
-                        "JourneyTracker\\JourneyTrackerLaravel\\JourneyTrackerServiceProvider"
-                    ],
                     "aliases": {
                         "JourneyTracker": "JourneyTracker\\JourneyTrackerLaravel\\Facades\\JourneyTracker"
-                    }
+                    },
+                    "providers": [
+                        "JourneyTracker\\JourneyTrackerLaravel\\JourneyTrackerServiceProvider"
+                    ]
                 }
             },
             "autoload": {
@@ -4228,46 +4228,7 @@
                     "JourneyTracker\\JourneyTrackerLaravel\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "phpstan": [
-                    "@composer run stan"
-                ],
-                "stan": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "vendor/bin/phpstan analyse --memory-limit 4048M"
-                ],
-                "pint": [
-                    "vendor/bin/pint"
-                ],
-                "test": [
-                    "vendor/bin/pest"
-                ],
-                "type-coverage": [
-                    "php -d memory_limit=-1 ./vendor/bin/pest --type-coverage --min=100"
-                ],
-                "coverage": [
-                    "php -d memory_limit=-1 ./vendor/bin/pest --coverage --min=100"
-                ],
-                "rector": [
-                    "vendor/bin/rector process"
-                ],
-                "rector-dry": [
-                    "vendor/bin/rector process --dry-run"
-                ],
-                "pre-commit": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "composer run rector-dry",
-                    "composer run pint",
-                    "composer run stan",
-                    "composer run type-coverage",
-                    "composer run test"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],

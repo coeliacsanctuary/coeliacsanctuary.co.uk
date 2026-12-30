@@ -23,7 +23,7 @@
         "inertiajs/inertia-laravel": "^3.8.0",
         "intervention/image": "^4.4.4",
         "josiasmontag/laravel-recaptchav3": "^1.0.5",
-        "journey-tracker/journey-tracker-laravel": "^1.0.0-RC1",
+        "journey-tracker/journey-tracker-laravel": "^1.0.0",
         "jpeters8889/address-field": "@dev",
         "jpeters8889/apex-charts": "@dev",
         "jpeters8889/body": "@dev",
@@ -143,10 +143,6 @@
                     "reference": "1.1.1"
                 }
             }
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/journey-tracker-cloud/journey-tracker-laravel.git"
         },
         {
             "type": "composer",
