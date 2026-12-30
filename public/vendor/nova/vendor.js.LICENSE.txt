@@ -468,7 +468,7 @@
 
 /*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
 
-/*! Axios v1.22.0 Copyright (c) 2026 Matt Zabriskie and contributors */
+/*! Axios v1.23.0 Copyright (c) 2026 Matt Zabriskie and contributors */
 
 /*! Hammer.JS - v2.0.10 - 2026-11-26
  * https://hammerjs.github.io/
@@ -479,31 +479,31 @@
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
 
 /**
-* @vue/compiler-core v3.5.47
+* @vue/compiler-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
 
 /**
-* @vue/compiler-dom v3.5.47
+* @vue/compiler-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
 
 /**
-* @vue/runtime-core v3.5.47
+* @vue/runtime-core v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
 
 /**
-* @vue/runtime-dom v3.5.47
+* @vue/runtime-dom v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/
 
 /**
-* @vue/shared v3.5.47
+* @vue/shared v3.5.48
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
 * @license MIT
 **/

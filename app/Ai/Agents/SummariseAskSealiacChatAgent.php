@@ -6,14 +6,14 @@ namespace App\Ai\Agents;
 
 use App\Models\AskSealiacChat;
 use App\Models\AskSealiacChatMessage;
-use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Messages\Message;
 use Laravel\Ai\Promptable;
 use Stringable;
 
-#[Model('gpt-4o-mini')]
+#[UseCheapestModel]
 class SummariseAskSealiacChatAgent implements Agent, Conversational
 {
     use Promptable;

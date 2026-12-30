@@ -144,7 +144,15 @@ class OrdersTableTest extends TestCase
     public function itCanBeSearchedById(): void
     {
         $order = $this->build(ShopOrder::class)->asPaid()->create();
-        $other = $this->build(ShopOrder::class)->asPaid()->create();
+        $other = $this->build(ShopOrder::class)->asPaid()->create(['order_key' => 'other-order']);
+
+        /** @var ShopCustomer $customer */
+        $customer = $other->customer;
+        $customer->update(['name' => 'Other Name']);
+
+        /** @var ShopShippingAddress $address */
+        $address = $other->address;
+        $address->update(['line_1' => 'Other Street', 'town' => 'Othertown', 'postcode' => 'OTHER']);
 
         Livewire::test(ListOrders::class)
             ->searchTable((string) $order->id)

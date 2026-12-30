@@ -10,13 +10,11 @@ use App\Support\Helpers;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use Laravel\Ai\Attributes\Model;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
 use Stringable;
 
-#[Model('gpt-5.2')]
 class TravelCardCountryScoringAgent implements Agent, HasStructuredOutput
 {
     use Promptable;
