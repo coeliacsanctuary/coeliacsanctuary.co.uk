@@ -23,6 +23,8 @@ use App\Http\Api\V1\Controllers\EatingOut\Eatery\Summary\GetController as Eating
 use App\Http\Api\V1\Controllers\EatingOut\Explore\IndexController as EatingOutExploreController;
 use App\Http\Api\V1\Controllers\EatingOut\Filters\GetController as EatingOutFiltersController;
 use App\Http\Api\V1\Controllers\EatingOut\Geocode\GetController as EatingOutGeocodeController;
+use App\Http\Api\V1\Controllers\EatingOut\Lookup\GetController as EatingOutLookupGetController;
+use App\Http\Api\V1\Controllers\EatingOut\Lookup\IndexController as EatingOutLookupIndexController;
 use App\Http\Api\V1\Controllers\EatingOut\Nationwide\IndexController as EatingOutNationwideIndexController;
 use App\Http\Api\V1\Controllers\EatingOut\Nearby\IndexController as EatingOutNearbyController;
 use App\Http\Api\V1\Controllers\EatingOut\RecommendAPlace\Check\StoreController as EatingOutRecommendAPlaceCheckStoreController;
@@ -60,6 +62,11 @@ Route::prefix('/eating-out')->name('eating-out.')->group(function (): void {
     Route::get('marker/{typeId}/{venueTypeId?}', MarkerGetController::class)
         ->whereNumber(['typeId', 'venueTypeId'])
         ->name('marker.get');
+
+    Route::prefix('lookup')->name('lookup.')->group(function (): void {
+        Route::post('/', EatingOutLookupIndexController::class)->name('index');
+        Route::get('/{placeId}', EatingOutLookupGetController::class)->name('get');
+    });
 
     Route::prefix('trip-planner')->name('trip-planner.')->group(function (): void {
         Route::post('/', EatingOutTripPlannerStoreController::class)->name('store');
