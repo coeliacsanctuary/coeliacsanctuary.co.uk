@@ -27,6 +27,8 @@ use App\Http\Api\V1\Controllers\EatingOut\Nationwide\IndexController as EatingOu
 use App\Http\Api\V1\Controllers\EatingOut\Nearby\IndexController as EatingOutNearbyController;
 use App\Http\Api\V1\Controllers\EatingOut\RecommendAPlace\Check\StoreController as EatingOutRecommendAPlaceCheckStoreController;
 use App\Http\Api\V1\Controllers\EatingOut\RecommendAPlace\StoreController as EatingOutRecommendAPlaceStoreController;
+use App\Http\Api\V1\Controllers\EatingOut\TripPlanner\GetController as EatingOutTripPlannerGetController;
+use App\Http\Api\V1\Controllers\EatingOut\TripPlanner\StoreController as EatingOutTripPlannerStoreController;
 use App\Http\Api\V1\Controllers\EatingOut\VenueTypes\IndexController as EatingOutVenueTypesIndexController;
 use App\Http\Api\V1\Controllers\Recipes\IndexController as RecipeIndexController;
 use App\Http\Api\V1\Controllers\ShopCta\GetController as ShopCtaGetController;
@@ -58,6 +60,11 @@ Route::prefix('/eating-out')->name('eating-out.')->group(function (): void {
     Route::get('marker/{typeId}/{venueTypeId?}', MarkerGetController::class)
         ->whereNumber(['typeId', 'venueTypeId'])
         ->name('marker.get');
+
+    Route::prefix('trip-planner')->name('trip-planner.')->group(function (): void {
+        Route::post('/', EatingOutTripPlannerStoreController::class)->name('store');
+        Route::get('/{eateryTrip}', EatingOutTripPlannerGetController::class)->name('get');
+    });
 
     Route::prefix('/{eatery}')->name('details.')->group(function (): void {
         Route::get('/opening-times', EatingOutOpeningTimesController::class)->name('opening-times');

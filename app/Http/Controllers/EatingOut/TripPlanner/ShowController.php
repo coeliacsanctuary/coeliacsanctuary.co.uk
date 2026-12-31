@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\EatingOut\TripPlanner;
 
-use App\Models\EatingOut\EateryTown;
-use App\Actions\EatingOut\TripPlanner\FindNearestTownAction;
 use App\Actions\EatingOut\TripPlanner\GetTripStopsAction;
+use App\Actions\EatingOut\TripPlanner\GetTripTownsAction;
 use App\Actions\OpenGraphImages\GetOpenGraphImageForRouteAction;
 use App\Concerns\FormatsMarkdown;
 use App\Http\Response\Inertia;
 use App\Models\EatingOut\EateryTrip;
 use App\Models\OpenGraphImage;
 use App\Pipelines\EatingOut\GetEateries\TripEateriesPipeline;
+use App\Resources\EatingOut\TripResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -29,7 +29,7 @@ class ShowController
         Inertia $inertia,
         TripEateriesPipeline $tripEateriesPipeline,
         GetTripStopsAction $getTripStopsAction,
-        FindNearestTownAction $findNearestTownAction,
+        GetTripTownsAction $getTripTownsAction,
         GetOpenGraphImageForRouteAction $getOpenGraphImageForRouteAction,
     ): Response {
         $ogImage = $getOpenGraphImageForRouteAction->handle('eatery-trip-planner', function (string $url, OpenGraphImage $image) {
@@ -59,17 +59,7 @@ class ShowController
             ->metaImage($ogImage)
             ->doNotTrack()
             ->render('EatingOut/TripPlanner', [
-                'trip' => [
-                    'key' => $eateryTrip->key,
-                    'points' => $eateryTrip->points,
-                    'distance' => $eateryTrip->distance,
-                    'stopInterval' => $eateryTrip->stop_interval,
-                    'route' => [
-                        'geometry' => $eateryTrip->geometry,
-                        'distance' => $eateryTrip->route_distance,
-                        'duration' => $eateryTrip->route_duration,
-                    ],
-                ],
+                'trip' => new TripResource($eateryTrip),
                 'stops' => fn (): array => $getTripStopsAction->handle($eateryTrip->toTripRoute(), $eateryTrip->points, $eateryTrip->stop_interval),
                 'summary' => fn (): array => [
                     'status' => $eateryTrip->ai_summary_status?->value,
@@ -78,21 +68,7 @@ class ShowController
                         ->mapWithKeys(fn (array $stop): array => [$stop['number'] => (string) $this->formatMarkdown($stop['summary'])])
                         ->all(),
                 ],
-                'towns' => fn (): array => collect($eateryTrip->points)
-                    ->map(function (array $point, int $index) use ($findNearestTownAction): ?array {
-                        if ($index === 0) {
-                            return null;
-                        }
-
-                        $town = $findNearestTownAction->handle($point['lat'], $point['lng']);
-
-                        if ( ! $town instanceof EateryTown || (float) $town->getAttribute('distance') > 8046.72) {
-                            return null;
-                        }
-
-                        return ['name' => $town->town, 'link' => $town->link()];
-                    })
-                    ->all(),
+                'towns' => fn (): array => $getTripTownsAction->handle($eateryTrip->points),
                 'canEdit' => $eateryTrip->canBeEditedWith($token),
                 'eateries' => fn (): Collection => $tripEateriesPipeline->run(
                     route: $eateryTrip->toTripRoute(),
