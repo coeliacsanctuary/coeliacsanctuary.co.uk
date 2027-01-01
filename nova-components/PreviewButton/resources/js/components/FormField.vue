@@ -117,28 +117,33 @@ export default {
     },
 
     getBodyImages() {
+      const savedImages = this.field.body_images ?? [];
       const input = document.getElementById('__media__body');
 
-      if (!input) {
-        return this.field.body_images ?? [];
-      }
-
-      let el = input.parentElement;
+      let el = input?.parentElement;
 
       while (el && el !== document.body) {
-        const imgs = el.querySelectorAll('img.gallery-image');
+        const images = Array.from(el.querySelectorAll('img.gallery-image'));
 
-        if (imgs.length > 0) {
-          return Array.from(imgs).map((img) => ({
-            file_name: img.alt,
-            url: img.src || null,
-          }));
+        if (images.length > 0) {
+          const unsavedImages = images
+            .filter((img) => img.src.startsWith('data:'))
+            .map((img) => ({ file_name: img.alt, url: img.src }));
+
+          const unsavedFileNames = unsavedImages.map((image) => image.file_name);
+
+          return [
+            ...savedImages.filter(
+              (image) => !unsavedFileNames.includes(image.file_name),
+            ),
+            ...unsavedImages,
+          ];
         }
 
         el = el.parentElement;
       }
 
-      return this.field.body_images ?? [];
+      return savedImages;
     },
 
     getFieldValue(attribute) {
