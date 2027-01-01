@@ -34,6 +34,6 @@ class RedirectFallbackResolver implements RouteFallbackResolverContract
     {
         throw_unless($this->redirect instanceof Redirect, new RuntimeException('Redirect not found.'));
 
-        return app(HandleRedirectResponseAction::class)->handle($this->redirect);
+        return app(HandleRedirectResponseAction::class)->handle($this->redirect, $request->path());
     }
 }

@@ -21,7 +21,7 @@ class AddRouteModelBindingFallbacksMiddleware
                 $redirect = app(CheckForRouteRedirectAction::class)->handle($request->path());
 
                 if ($redirect) {
-                    return app(HandleRedirectResponseAction::class)->handle($redirect);
+                    return app(HandleRedirectResponseAction::class)->handle($redirect, $request->path());
                 }
 
                 throw $exception;

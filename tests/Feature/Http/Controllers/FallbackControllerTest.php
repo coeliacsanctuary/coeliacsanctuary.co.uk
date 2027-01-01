@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Http\Controllers;
 
 use App\Contracts\RouteFallbackResolverContract;
+use App\Models\Redirect;
 use App\Support\MagicRouting\Resolvers\HundredPercentGlutenFreeEateriesFallbackResolver;
 use App\Support\MagicRouting\Resolvers\RedirectFallbackResolver;
 use PHPUnit\Framework\Attributes\Test;
@@ -77,5 +78,18 @@ class FallbackControllerTest extends TestCase
         $this->mockResolversToReject($handlersToReject);
 
         $this->get('foobar')->assertNotFound();
+    }
+
+    #[Test]
+    public function itRedirectsAUrlThatMatchesAWildcardRedirectAndKeepsTheMatchedPart(): void
+    {
+        $this->create(Redirect::class, [
+            'from' => '/old-section/*',
+            'to' => '/new-section/*',
+        ]);
+
+        $this->get('old-section/foo-bar')
+            ->assertPermanentRedirect()
+            ->assertRedirect('/new-section/foo-bar');
     }
 }

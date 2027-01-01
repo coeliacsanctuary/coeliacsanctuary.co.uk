@@ -54,8 +54,9 @@ class RedirectFallbackResolverTest extends TestCase
 
         $this->mock(HandleRedirectResponseAction::class)
             ->shouldReceive('handle')
-            ->withArgs(function ($redirectArg) use ($redirect): true {
+            ->withArgs(function ($redirectArg, $pathArg) use ($redirect): true {
                 $this->assertTrue($redirect->is($redirectArg));
+                $this->assertSame(request()->path(), $pathArg);
 
                 return true;
             })
