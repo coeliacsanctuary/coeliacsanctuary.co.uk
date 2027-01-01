@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Models\EatingOut;
 
+use App\Actions\EatingOut\TripPlanner\GenerateTripKeyAction;
 use App\DataObjects\EatingOut\LatLng;
 use App\Models\EatingOut\EateryTrip;
-use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class EateryTripTest extends TestCase
 {
     #[Test]
-    public function itGeneratesAnEightCharacterAlphanumericKey(): void
+    public function itGeneratesAnEasyToTypeEightCharacterKey(): void
     {
         $trip = $this->create(EateryTrip::class);
 
-        $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{8}$/', $trip->key);
+        $this->assertMatchesRegularExpression('/^[2-9BCDFGHJKMNPQRSTVWXYZ]{8}$/', $trip->key);
     }
 
     #[Test]
@@ -33,15 +33,11 @@ class EateryTripTest extends TestCase
     {
         $this->create(EateryTrip::class)->forceFill(['key' => 'TAKEN123'])->saveQuietly();
 
-        $attempts = ['TAKEN123', 'FREE1234'];
-
-        Str::createRandomStringsUsing(function (int $length) use (&$attempts): string {
-            return $length === 8 ? array_shift($attempts) : str_repeat('a', $length);
-        });
+        $this->expectAction(GenerateTripKeyAction::class, once: false, then: fn ($mock) => $mock
+            ->twice()
+            ->andReturn('TAKEN123', 'FREE1234'));
 
         $trip = $this->create(EateryTrip::class);
-
-        Str::createRandomStringsNormally();
 
         $this->assertSame('FREE1234', $trip->key);
     }
@@ -52,6 +48,14 @@ class EateryTripTest extends TestCase
         $trip = $this->create(EateryTrip::class);
 
         $this->assertSame($trip->key, $trip->getRouteKey());
+    }
+
+    #[Test]
+    public function itIsFoundByItsKeyInLowerCase(): void
+    {
+        $trip = $this->create(EateryTrip::class);
+
+        $this->assertTrue($trip->is(new EateryTrip()->resolveRouteBinding(mb_strtolower($trip->key))));
     }
 
     #[Test]

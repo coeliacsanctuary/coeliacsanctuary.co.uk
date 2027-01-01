@@ -70,6 +70,7 @@ class ShowController
                 ],
                 'towns' => fn (): array => $getTripTownsAction->handle($eateryTrip->points),
                 'canEdit' => $eateryTrip->canBeEditedWith($token),
+                'showCode' => config()->boolean('coeliac.trip_codes_enabled'),
                 'eateries' => fn (): Collection => $tripEateriesPipeline->run(
                     route: $eateryTrip->toTripRoute(),
                     radius: $eateryTrip->distance,

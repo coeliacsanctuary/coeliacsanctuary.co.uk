@@ -15,6 +15,9 @@ export const formatDuration = (seconds: number): string => {
   return `${minutes} min${minutes === 1 ? '' : 's'}`;
 };
 
+export const formatTripCode = (key: string): string =>
+  `${key.slice(0, 4)} ${key.slice(4)}`.toUpperCase();
+
 export const suggestedStops = (stops: TripStop[]): TripStop[] =>
   stops.filter((stop) => stop.type === 'suggested');
 

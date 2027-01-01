@@ -21,6 +21,7 @@ return [
     'recaptcha_enabled' => (bool) env('RECAPTCHA_ENABLED', false),
 
     'digital_cards_enabled' => (bool) env('DIGITAL_CARDS_ENABLED', false),
+    'trip_codes_enabled' => (bool) env('TRIP_CODES_ENABLED', false),
 
     'enable_web_access' => (bool) env('ENABLE_WEB_ACCESS', false),
     'enable_api_access' => (bool) env('ENABLE_API_ACCESS', false),

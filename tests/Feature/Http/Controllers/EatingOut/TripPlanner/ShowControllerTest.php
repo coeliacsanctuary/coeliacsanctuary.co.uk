@@ -109,6 +109,22 @@ class ShowControllerTest extends TestCase
     }
 
     #[Test]
+    public function itDoesNotShowTheTripCodeWhenTripCodesAreDisabled(): void
+    {
+        config()->set('coeliac.trip_codes_enabled', false);
+
+        $this->visitPage()->assertInertia(fn (Assert $page): Assert => $page->where('showCode', false)->etc());
+    }
+
+    #[Test]
+    public function itShowsTheTripCodeWhenTripCodesAreEnabled(): void
+    {
+        config()->set('coeliac.trip_codes_enabled', true);
+
+        $this->visitPage()->assertInertia(fn (Assert $page): Assert => $page->where('showCode', true)->etc());
+    }
+
+    #[Test]
     public function itIncludesTheTripsStopInterval(): void
     {
         $this->trip->update(['stop_interval' => 120]);

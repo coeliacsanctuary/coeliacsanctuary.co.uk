@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\EatingOut;
 
 use App\Actions\EatingOut\TripPlanner\DecodePolylineAction;
+use App\Actions\EatingOut\TripPlanner\GenerateTripKeyAction;
 use App\DataObjects\EatingOut\TripRoute;
 use App\Enums\EatingOut\TripSummaryStatus;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -39,7 +40,7 @@ class EateryTrip extends Model
     {
         static::creating(static function (self $trip): void {
             do {
-                $key = Str::random(8);
+                $key = app(GenerateTripKeyAction::class)->handle();
             } while (static::query()->where('key', $key)->exists());
 
             $trip->key = $key;

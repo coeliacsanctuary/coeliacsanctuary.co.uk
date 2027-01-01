@@ -5,12 +5,14 @@ import Modal from '@/Components/Overlays/Modal.vue';
 import CoeliacButton from '@/Components/CoeliacButton.vue';
 import FormInput from '@/Components/Forms/FormInput.vue';
 import useJourneyTracking from '@/composables/useJourneyTracking';
+import { formatTripCode } from '@/support/eating-out/trip-planner/format';
 
 const props = defineProps<{
   open: boolean;
   tripKey: string;
   title: string;
   canEdit: boolean;
+  showCode: boolean;
 }>();
 
 defineEmits(['close']);
@@ -108,6 +110,29 @@ const sendEmail = () => {
           theme="light"
           :label="copied ? 'Copied!' : 'Copy link'"
           @click="copyLink()"
+        />
+      </div>
+
+      <div
+        v-if="showCode"
+        class="flex flex-col space-y-2 border-t border-grey-off pt-4"
+      >
+        <h4 class="font-semibold">Open it in the app</h4>
+
+        <p class="text-sm text-grey-dark">
+          Type this code into the
+          <a
+            href="/wheretoeat/coeliac-sanctuary-on-the-go"
+            target="_blank"
+            class="font-semibold text-primary-dark hover:underline"
+            >Gluten Free On the Go</a
+          >
+          app to view your trip on your phone.
+        </p>
+
+        <p
+          class="text-center text-3xl font-bold tracking-widest"
+          v-text="formatTripCode(tripKey)"
         />
       </div>
 

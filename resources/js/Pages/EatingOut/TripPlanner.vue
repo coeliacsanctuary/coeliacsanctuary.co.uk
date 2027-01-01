@@ -56,6 +56,7 @@ defineOptions({
 const props = defineProps<{
   trip?: Trip;
   canEdit?: boolean;
+  showCode?: boolean;
   eateries?: TripEatery[];
   stops?: TripStop[];
   summary?: TripSummary;
@@ -532,6 +533,7 @@ onMounted(() => {
     :trip-key="trip.key"
     :title="`Gluten free places from ${shareTitle}`"
     :can-edit="!!canEdit"
+    :show-code="!!showCode"
     @close="showShare = false"
   />
 
